@@ -44,6 +44,7 @@ GAMES = {
     "unpacking.html": {"appid": 1135690, "kind": "sections", "name": "Unpacking"},
     "escapists-2.html": {"appid": 641990, "kind": "sections", "name": "The Escapists 2"},
     "cod-mw1-remastered.html": {"appid": 393080, "kind": "sections", "name": "Call of Duty: Modern Warfare Remastered"},
+    "lego-incredibles.html": {"appid": 818320, "kind": "sections", "name": "LEGO The Incredibles"},
 }
 FLAT = {"sot-missables.html"}  # these store { id: true } instead of { got: { id: true } }
 

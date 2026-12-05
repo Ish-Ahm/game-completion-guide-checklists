@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#081420">
+<title>PowerWash Simulator 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #081420; --bg-2: #0b1a29; --card: #0f2133; --card-2: #152c42; --ink: #eef7fc; --ink-soft: #a6bfcf;
+    --accent: #1ea4ff; --accent-ink: #021422; --gold: #ffcf6b; --green: #b2d957; --blue: #9fdcf3; --violet: #c4b4ff; --orange: #ff9c6b; --warn: #ff8c8c;
+    --line: rgba(166, 191, 207, .2); --done-bg: rgba(178, 217, 87, .08);
+    --check-line: #3b5670; --task-line: #24394f; --kbd-bg: #152c42; --kbd-line: #2f4a64; --header-ink: #e8f4fb; --desc-ink: #d8e8f2; --totop-bg: rgba(21, 44, 66, .92);
+    /* from the card: the logo's water-drop blue, the van's pale blue, the cat's orange, the lawn green */
+    --c-base: var(--accent);
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(11,10,9,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  /* tabs: top on wide screens, fixed bottom bar on phones */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: var(--accent-ink); }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+
+  /* ---- parts: every element with data-p takes its part colour ---- */
+  [data-p="base"] { --pc: var(--c-base); }   
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  /* header: title text shown only until a logo image is embedded */
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds and helpers */
+  .kind.k-ach { color: var(--orange); } .kind.k-story { color: var(--blue); } .kind.k-soap { color: var(--green); } .kind.k-bucket { color: var(--violet); } .kind.k-gold { color: var(--gold); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+/* Filter buttons stretch to fill the row; text stays centred with equal padding either side */
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+/* guide screenshots: full width, tap to enlarge; tables that hold screenshots stack as cards */
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight (iOS tab bar style) ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  /* the hub only lifts its "All games" pill over bars touching the bottom edge; this bar floats, so place the pill above it */
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  /* drag the highlight along the bar; it snaps to the nearest tab on release */
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+
+/* spoilers: story text sits behind a bar until tapped; "Show all spoilers" in the settings reveals everything */
+.spoil { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body:not(.spoilers) .spoil:not(.shown) * { visibility: hidden; }
+div.spoil { display: block; border-radius: 4px; }
+body:not(.spoilers) div.spoil:not(.shown) { position: relative; max-height: 3rem; overflow: hidden; }
+body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: .9rem; font-weight: 600; }
+
+
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/powerwash-simulator.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/powerwash-simulator.webp" alt="PowerWash Simulator" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">PowerWash Simulator</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 40 base-game achievements, a three-run plan from a blind Career Mode to Challenge Mode golds, and a 100% guide by job with trackers for the soaps, the Ancient Statue buckets and your five gold medals. One achievement can glitch if left too late; it is flagged. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoilers" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names and descriptions from Steam (PowerWash Simulator, app 1290000, base game set of 40 achievements; none ticked, as the Steam page was saved signed out). Strategies, screenshots and videos come from HuntingFever's PSNProfiles trophy guide, linked in every section, reworded. The PlayStation platinum isn't part of the Steam list. DLC sets aren't covered yet.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "powerwash-simulator-checklist-v1";
+
+/* Game parts, in display order. Colours come from --c-<key> in the CSS. */
+const PARTS = [{"key": "base", "label": "PowerWash Simulator", "short": "Base game"}];
+
+/* Achievement categories. Each achievement object starts id, name, desc, pct (Steam sync reads these). */
+const SECTIONS = [
+{ id: "career", game: "base", title: "Career and stars", src: "https://psnprofiles.com/guide/16057-powerwash-simulator-trophy-guide",
+  intro: "Earned by playing through Career Mode. Each new washer unlocks at a star count.",
+  items: [
+  { id: "stars5", name: "Starting Out", desc: "Earn 5 Stars in Career Mode", pct: 83.99, tags: ["story"], runs: ["r1"] },
+  { id: "stars50", name: "Raking It In", desc: "Earn 50 Stars Career Mode", pct: 28.51, tags: ["story"], runs: ["r1"] },
+  { id: "stars100", name: "Big Business", desc: "Earn 100 Stars in Career Mode", pct: 23.87, tags: ["story"], runs: ["r1"] },
+  { id: "stars150", name: "Super Star", desc: "Earn 150 Stars in Career Mode", pct: 19.1, tags: ["story"], runs: ["r1"] },
+  { id: "career", name: "As It Was Foretold...", desc: "Complete Career Mode", pct: 15.87, tags: ["story"], runs: ["r1"] }
+  ] },
+{ id: "shop", game: "base", title: "Shop and gear", src: "https://psnprofiles.com/guide/16057-powerwash-simulator-trophy-guide",
+  intro: "Soaps, washers and their attachments, and clothes. Buy the soaps early.",
+  items: [
+  { id: "soap", name: "Soap Connoisseur", desc: "Own all cleaning liquids at the same time", pct: 37.96, tags: ["missable"], runs: ["r1"] },
+  { id: "pv1500", name: "Fully Equipped", desc: "Own the Prime Vista 1500 and three of its attachments", pct: 48.93, tags: [], runs: ["r1"] },
+  { id: "urbanx", name: "Urban Xpert", desc: "Own the UrbanX U2 and four of its attachments", pct: 26.93, tags: [], runs: ["r1"] },
+  { id: "pv3000", name: "Heavy Hitter", desc: "Own the Prime Vista 3000 and five of its attachments", pct: 21.59, tags: [], runs: ["r1"] },
+  { id: "pvpro", name: "Unlimited Powerwash", desc: "Own the Prime Vista PRO and six of its attachments", pct: 17.62, tags: [], runs: ["r1"] },
+  { id: "fashion", name: "Fashionista", desc: "Equip a new outfit, gloves and washer modification at the same time", pct: 28.94, tags: [], runs: ["r1"] }
+  ] },
+{ id: "jobs", game: "base", title: "Job tasks", src: "https://psnprofiles.com/guide/16057-powerwash-simulator-trophy-guide",
+  intro: "One task per job, mostly 'clean this part first' or 'last'. Any job can be replayed in Free Play, and only the host earns these in co-op.",
+  items: [
+  { id: "purist", name: "Powerful Pressure Purist", desc: "Completely clean the Van using only the red nozzle", pct: 25.31, tags: [], runs: ["r2"] },
+  { id: "steps", name: "First Steps", desc: "In the Back Garden, complete all 12 stepping stones first", pct: 30.83, tags: [], runs: ["r2"] },
+  { id: "stego", name: "StegoScore", desc: "In the Playground, roll the football up the stegoslide", pct: 23.45, tags: [], runs: ["r2"] },
+  { id: "gutted", name: "Gutted", desc: "Complete the Bungalow gutters last", pct: 22.92, tags: [], runs: ["r2"] },
+  { id: "pave", name: "Pave the Way", desc: "In the Detached House, complete the Pathway, Driveway and Driveway Edges first", pct: 26.42, tags: [], runs: ["r2"] },
+  { id: "sole", name: "Sole Task", desc: "Complete the sole of the Shoe House last", pct: 22.05, tags: [], runs: ["r2"] },
+  { id: "tall", name: "Tall Order", desc: "Completely clean the Fire Station job without standing on the scaffolding", pct: 20.97, tags: [], runs: ["r2"] },
+  { id: "melon", name: "Watermelon Shot", desc: "In the Skatepark, push the ball out of the bowl", pct: 24.84, tags: [], runs: ["r2"] },
+  { id: "clearly", name: "I Can See Clearly Now", desc: "Complete the Fire Truck windows, windscreen and wing mirrors first", pct: 21.22, tags: [], runs: ["r2"] },
+  { id: "penny", name: "Impeccable Balance", desc: "Stand on the Penny Farthing for 10 seconds", pct: 23.18, tags: ["timed"], runs: ["r2"] },
+  { id: "lantern", name: "Lantern Hunter", desc: "In the Treehouse, complete all of the lanterns first", pct: 19.96, tags: [], runs: ["r2"] },
+  { id: "blade", name: "Live by the Blade", desc: "Complete the Fire Helicopter blades first", pct: 20.41, tags: [], runs: ["r2"] },
+  { id: "carousel", name: "Merrily Go Round", desc: "Completely clean the Carousel without turning it off", pct: 20.35, tags: [], runs: ["r2"] },
+  { id: "gnome", name: "Gnome Sweet Gnome", desc: "In the Temple, ensure the gnome is on the tower roof once the job is complete", pct: 18.9, tags: [], runs: ["r2"] },
+  { id: "toilets", name: "Delaying the Inevitable", desc: "In the Washroom, complete the toilets, toilet seats and toilet lids last", pct: 18.29, tags: [], runs: ["r2"] },
+  { id: "shine", name: "Shine Bright", desc: "On the Helter Skelter, complete the objects that have lightbulbs before anything else", pct: 17.91, tags: [], runs: ["r2"] },
+  { id: "jet", name: "Suspicious Modifications", desc: "Complete the Private Jet laser and anti-gravity parts first", pct: 17.92, tags: [], runs: ["r2"] },
+  { id: "tyres", name: "Tyresome", desc: "Complete the Monster Truck tyres first", pct: 18.06, tags: [], runs: ["r2"] },
+  { id: "buds", name: "Best Buds", desc: "Ride around the Big Wheel with a gnome", pct: 18.21, tags: ["timed"], runs: ["r2"] },
+  { id: "adverts", name: "Blast from the Past", desc: "In the Subway Platform, complete the advertising boards first", pct: 17.73, tags: [], runs: ["r2"] },
+  { id: "buckets", name: "Bucket List", desc: "At the Ancient Statue, knock over four buckets", pct: 17.24, tags: ["collect"], runs: ["r2"] },
+  { id: "white", name: "Delicate Excavation", desc: "Completely clean the Ancient Monument using only the white nozzle", pct: 16.38, tags: [], runs: ["r2"] },
+  { id: "boat", name: "All Hands on Deck", desc: "Complete the Fishing Boat bow, steps and main deck first", pct: 16.85, tags: [], runs: ["r2"] },
+  { id: "coconut", name: "Coconut Dodge", desc: "At the Fairground, knock over all of the coconuts", pct: 18.45, tags: [], runs: ["r2"] },
+  { id: "drill", name: "Head First", desc: "Complete the Drill head and tip first", pct: 20.03, tags: [], runs: ["r2"] },
+  { id: "dings", name: "Good Dings to Come", desc: "Clean 95% of any job without completing any tasks", pct: 16.39, tags: [], runs: ["r2"] }
+  ] },
+{ id: "extra", game: "base", title: "Bonus Jobs and Challenge Mode", src: "https://psnprofiles.com/guide/16057-powerwash-simulator-trophy-guide",
+  intro: "The quickest Bonus Job and five gold medals, the hardest part of the list.",
+  items: [
+  { id: "bonus", name: "Side Hustle", desc: "Complete a Bonus Job", pct: 31.24, tags: [], runs: ["r3"] },
+  { id: "gold1", name: "Going for Gold", desc: "Get one gold medal in Challenge Mode", pct: 14.64, tags: [], runs: ["r3"] },
+  { id: "gold5", name: "Gold Standard", desc: "Get five gold medals in Challenge Mode", pct: 11.97, tags: [], runs: ["r3"] }
+  ] }
+];
+
+/* Achievements already unlocked on Steam when this was made: ticked in a fresh save. */
+const PRE = ["adverts", "stars150", "pv3000", "urbanx", "pv1500", "tyres", "jet", "toilets", "gnome", "carousel", "drill", "stars100", "fashion", "purist", "penny", "blade", "clearly", "tall", "pave", "steps", "stego", "stars50", "melon", "sole", "bonus", "soap", "stars5"];
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {"stars5": "<p>Your first 5 stars. It comes in the opening jobs.</p>", "stars50": "<p>50 stars. See Super Star.</p>", "stars100": "<p>100 stars. See Super Star.</p>", "stars150": "<p>150 stars. These come naturally if you finish every job in Career Mode.</p><p>If you get stuck hunting the last bits of dirt: open the job's details list to see every part and its percentage (picking an unfinished part makes it glow until it's clean), keep an eye on the dirt gauge next to your crosshair, work around each object in a set pattern, and always use your strongest washer. Auto-fire saves your trigger finger on long sessions.</p>", "career": "<p>Finish Career Mode. Earning stars opens up the later jobs, and the achievement pops when you finish the last one, Clean the Lost City Palace.</p><p>Stuck on a job? Stuff+ has a walkthrough of every one: <a href=\"https://www.youtube.com/playlist?list=PLdsTktsb06lr1ynZrpemZ4qGCdfZO5WCC\" target=\"_blank\" rel=\"noopener\">Career Mode playlist ↗</a></p>", "soap": "<p>Own all six cleaning liquids at once, $10 each from the Cleaning Liquids tab in the shop: glass, metal, plastic, stone, multi-purpose and wood. You can buy them over time.</p><p><b>Do it early.</b> If you haven't bought all six by the time you finish Clean the Lost City Palace, the achievement glitches and needs a brand new save. The two empty slots on the soap wheel are leftovers from Early Access, not missing soaps.</p>", "pv1500": "<p>The Prime Vista 1500 is yours from the start; buy any three of its attachments.</p><table><thead><tr><th>Attachment</th><th>Cost</th></tr></thead><tbody><tr><td>Turbo Nozzle</td><td>$15</td></tr><tr><td>Short Extension</td><td>$25</td></tr><tr><td>Long Extension</td><td>$50</td></tr><tr><td>Soap Nozzle</td><td>$75</td></tr><tr><td>Extra Long Extension (unlocks when you start the Mayor's Mansion job)</td><td>Free</td></tr></tbody></table>", "urbanx": "<p>The UrbanX U2 unlocks at 15 stars for $900. Buy it and four of its attachments.</p><table><thead><tr><th>Attachment</th><th>Cost</th></tr></thead><tbody><tr><td>Turbo Nozzle</td><td>$75</td></tr><tr><td>Short Extension</td><td>$125</td></tr><tr><td>Long Extension</td><td>$250</td></tr><tr><td>Soap Nozzle</td><td>$375</td></tr><tr><td>Extra Long Extension (unlocks when you start the Mayor's Mansion job)</td><td>$500</td></tr></tbody></table>", "pv3000": "<p>The Prime Vista 3000 unlocks at 40 stars for $2,000. Buy it and all five of its attachments.</p><table><thead><tr><th>Attachment</th><th>Cost</th></tr></thead><tbody><tr><td>Turbo Nozzle</td><td>$180</td></tr><tr><td>Short Extension</td><td>$200</td></tr><tr><td>Long Extension</td><td>$400</td></tr><tr><td>Soap Nozzle</td><td>$600</td></tr><tr><td>Extra Long Extension (unlocks when you start the Mayor's Mansion job)</td><td>$800</td></tr></tbody></table>", "pvpro": "<p>The Prime Vista PRO unlocks at 90 stars for $5,000. Buy it and all six of its attachments; the last one, the Triple Tip Nozzle, only unlocks at 165 stars.</p><table><thead><tr><th>Attachment</th><th>Cost</th></tr></thead><tbody><tr><td>Turbo Nozzle</td><td>$180</td></tr><tr><td>Short Extension</td><td>$300</td></tr><tr><td>Long Extension</td><td>$400</td></tr><tr><td>Soap Nozzle</td><td>$600</td></tr><tr><td>Extra Long Extension (unlocks when you start the Mayor's Mansion job)</td><td>$1,200</td></tr><tr><td>Triple Tip Nozzle (165 stars)</td><td>$2,400</td></tr></tbody></table>", "fashion": "<p>Possible once you've finished your first job. Buy one outfit, one pair of gloves and one washer modification from the Clothes tab of the shop (all cosmetic; the cheapest are $50, $50 and $25 for the Prime Vista 1500 Space Cadet look). In a job, open the tablet: set the modification on the Power Washer page, then switch outfit and gloves on the Clothing page. Free seasonal sets may already be in your shop from the free updates.</p><p><a href=\"https://www.youtube.com/watch?v=Sb7LB3hfK3Y\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "purist": "<p><b>Clean the Van.</b> Pick the red (0°) nozzle before you fire a single drop, then don't touch the nozzle-switch buttons until the van hits 100%. Changing extensions is fine.</p><p><a href=\"https://www.youtube.com/watch?v=DmxGAUsnlj8\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "steps": "<p><b>Clean the Back Garden.</b> The 12 stepping stones are to the left of the patio where you start. Clean all 12 to 100% before touching anything else.</p><p><img data-img=\"s_steps\" alt=\"Back Garden stepping stones\"></p>", "stego": "<p><b>Clean the Playground.</b> Push the football up the dinosaur slide and over the top. The ball physics are unpredictable, so be patient: use the red (0°) nozzle to steer it round to the front of the slide, crouch, turn on auto-fire and aim at the bottom of the ball to drive it up. Once it's on the slide you can also push it with your body.</p><p><img data-img=\"s_stego\" alt=\"Playground football and stegoslide\"></p><p><a href=\"https://www.youtube.com/watch?v=Dz_RoV9Sfe4\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "gutted": "<p><b>Clean the Bungalow.</b> The gutters must be the last thing to reach 100%. Partly cleaning them is fine. Switch to the yellow (15°) nozzle or the red (0°) nozzle near them so you don't finish them by accident; when it's working, the to-do list shows only the gutters left.</p><p><img data-img=\"s_gutters\" alt=\"Bungalow to-do list with only the gutters left\"></p>", "pave": "<p><b>Clean the Detached House.</b> Clean the pathway, driveway and driveway edges before anything on the house.</p><p><a href=\"https://www.youtube.com/watch?v=ZpR5fpZbUBo\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "sole": "<p><b>Clean the Shoe House.</b> The sole is the strip along the very bottom of the shoe, and it must be the last part to reach 100%. Use the yellow (15°) nozzle or the red (0°) nozzle near it; partial cleaning is fine.</p><p><img data-img=\"s_sole\" alt=\"The Shoe House sole\"></p><p><img data-img=\"s_solelist\" alt=\"To-do list with only the sole left\"></p><p><a href=\"https://www.youtube.com/watch?v=r48EggVfLOY\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "tall": "<p><b>Clean the Fire Station</b> without ever standing on the scaffolding. The awkward part is the top of the drill tower, where the ladder won't fit.</p><p><b>Glitch:</b> keep your ladder away from the drill tower entirely; carrying it there is thought to make the game decide you used the scaffolding.</p><p>What helps: the stepladder plus jumping while you fire; the Long or Extra Long Extension with the Turbo Nozzle; standing on the invisible ledges the loose collision gives you. If it's still out of reach, finish the job normally and come back with the Prime Vista PRO and its Extra Long Extension.</p><p><a href=\"https://www.youtube.com/watch?v=RcpoRvuIQDo\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "melon": "<p><b>Clean the Skatepark.</b> The ball sits in the bowl at the back. Bring your strongest washer with the red (0°) nozzle, get into the bowl, crouch a few feet from the ball at an angle, turn on auto-fire and aim at the bottom of the ball to lift it over the lip.</p><p><img data-img=\"s_bowl\" alt=\"Skatepark bowl with the ball\"></p><p><a href=\"https://www.youtube.com/watch?v=fjQ33nQcQmM\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "clearly": "<p><b>Clean the Fire Truck.</b> First finish the six side windows (three each side), both wing mirrors and the windscreen. The yellow (15°) nozzle or the red (0°) nozzle stops you overspraying the bodywork.</p><p><a href=\"https://www.youtube.com/watch?v=EUTSsbln_KI\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "penny": "<p><b>Clean the Penny Farthing.</b> Set the stepladder down next to the bike (rotate it to face the right way), climb up onto the Penny Farthing and leave the controls alone for 10 seconds.</p><p><img data-img=\"s_penny\" alt=\"Standing on the Penny Farthing\"></p>", "lantern": "<p><b>Clean the Tree House.</b> Clean all 12 lanterns before anything else: one on the tree behind the research table, one on the handrail at the foot of the spiral staircase, two on the handrails at the foot of the normal staircase, and eight hanging from the building at the top. Stick to the yellow (15°) nozzle and the red (0°) nozzle.</p><p><a href=\"https://www.youtube.com/watch?v=X-Ej1c6mArc\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "blade": "<p><b>Clean the Fire Helicopter.</b> Blades first. The tail rotor and the undersides of the main blades reach from the ground with a long extension; for the tops, climb the scaffolding and jump onto the helicopter.</p><p><a href=\"https://www.youtube.com/watch?v=8qfU4ZJXY0Q\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "carousel": "<p><b>Clean the Carousel</b> without pressing the big red button on the pillar nearby, which stops it.</p><p>Let the ride do the work on the horses: stand on the fixed floor inside or outside, angle yourself, aim ahead with the green or yellow nozzle and an extension, and nudge your aim up or down each lap. Then finish the leftovers up close. Long extensions with the Turbo Nozzle cover the high parts.</p><p><a href=\"https://www.youtube.com/watch?v=yMfQOLsauV4\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "gnome": "<p><b>Clean the Temple.</b> The gnome must still be on the very top of the roof when the job ends. Climb up with the scaffolding and a ladder, use the yellow (15°) nozzle on the stubby washer and fire short bursts round him, stopping if he wobbles. To clean the grime under him, pick him up, set him down beside the spot, clean it, then put him back.</p><p>If he falls: finishing every roof task and then reloading puts him back on the roof, so leave one off-roof task for last and finish the job after a reload.</p><p><img data-img=\"s_gnome\" alt=\"Gnome on the Temple roof\"></p>", "toilets": "<p><b>Clean the Washroom.</b> The four toilets, their seats and their lids must be the last parts to reach 100%. Partial cleaning is fine; tap-fire with the yellow (15°) nozzle or the red (0°) nozzle near them. Easiest after the story, with unlimited soap.</p><p><img data-img=\"s_toilets\" alt=\"To-do list with only toilets, lids and seats left\"></p><p><a href=\"https://www.youtube.com/watch?v=hFrVvl77pDQ\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "shine": "<p><b>Clean the Helter Skelter.</b> First finish everything with lightbulbs: the top ring frame, the sign and the 16 channel lights. Leave auto-fire off so you don't overspray, and use the stepladder and long extensions for the top.</p><p><a href=\"https://www.youtube.com/watch?v=q2N5rKJhUFo\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "jet": "<p><b>Clean the Private Jet.</b> Start with the laser (under the wing mount behind the front wheel), both anti-gravity boosters (under each wing) and both anti-gravity panels (on top of each wing). The laser <i>mount</i> isn't part of it but will break the achievement if you finish it first.</p><p><a href=\"https://www.youtube.com/watch?v=dopvAeJGVoI\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "tyres": "<p><b>Clean the Monster Truck.</b> All four tyres to 100% before anything else.</p>", "buds": "<p><b>Clean the Ferris Wheel.</b> Pick up the gnome at the top of the Helter Skelter stairs, get into a Ferris Wheel pod and stay in for a full turn. Don't put the gnome down while you ride.</p><p><img data-img=\"s_ferris\" alt=\"Gnome at the top of the Helter Skelter stairs\"></p><p><a href=\"https://www.youtube.com/watch?v=VvjY6q1-ZRY\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "adverts": "<p><b>Clean the Subway Platform.</b> Clean the eight advertising boards first, four on each side wall. Nothing nearby can spoil it, so spray freely.</p><p><img data-img=\"s_ad1\" alt=\"Advertising board\"></p><p><img data-img=\"s_ad2\" alt=\"Advertising board\"></p><p><img data-img=\"s_ad3\" alt=\"Advertising board\"></p><p><img data-img=\"s_ad4\" alt=\"Advertising board\"></p><p><a href=\"https://www.youtube.com/watch?v=HpSg9wKinHs\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "buckets": "<p><b>Clean the Ancient Statue.</b> Knock over four buckets. There are five, but only these four count; you may need a few angles before one tips. Tick them in the 100% Guide.</p><p>1: under the canopy to the left of where you start.</p><p><img data-img=\"s_b1\" alt=\"Bucket 1\"></p><p>2: a short walk north, under a canopy on the left.</p><p><img data-img=\"s_b2\" alt=\"Bucket 2\"></p><p>3: up the hill to the right of bucket 2, under a canopy behind the ramp to the platform behind the statue's head.</p><p><img data-img=\"s_b3\" alt=\"Bucket 3\"></p><p>4: on that platform behind the head.</p><p><img data-img=\"s_b4\" alt=\"Bucket 4\"></p><p><a href=\"https://www.youtube.com/watch?v=ztohGQel_eo\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "white": "<p><b>Clean the Ancient Monument.</b> Pick the white (40°) nozzle before anything else and never switch nozzle; swap extensions as often as you like to reach the gaps. With care you can earn Good Dings to Come in the same job.</p><p><a href=\"https://www.youtube.com/watch?v=GYXf5ZT6xwM\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "boat": "<p><b>Clean the Fishing Boat.</b> First the bow (the front deck), the steps on either side of it and the main deck. Use the yellow (15°) nozzle or the red (0°) nozzle near the anchor gear and the cabin trim.</p><p><a href=\"https://www.youtube.com/watch?v=8Zv9gaJUo0k\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "coconut": "<p><b>Clean the Fortune Teller's Wagon.</b> The coconut shy is beside the Space Race ride, across the fairground from the wagon. Use the stubby washer with the green (25°) nozzle to knock all five coconuts off.</p><p><img data-img=\"s_coconut\" alt=\"Coconut shy\"></p>", "drill": "<p><b>Clean the Drill.</b> Clean everything in front of the front gripper (the metal ring behind the drill head) first. The yellow (15°) nozzle or the red (0°) nozzle on your strongest washer.</p><p><img data-img=\"s_drill\" alt=\"Drill head and front gripper\"></p><p><a href=\"https://www.youtube.com/watch?v=17cMKrbrmhc\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "dings": "<p>Get any job to 95% without finishing a single part: the job's total climbs but no task ticks off. Players report it working on the Van, Shoe House, Skatepark, Golf Cart, Penny Farthing, Drill and Ancient Monument.</p><p>Take your time (there's no clock), use the green (25°) nozzle or a weaker washer so nothing tips over to 100%, keep auto-fire off, and check the details list often.</p><p><a href=\"https://www.youtube.com/watch?v=ULxvEz5ybu0\" target=\"_blank\" rel=\"noopener\">Penny Farthing method ↗</a> · <a href=\"https://www.youtube.com/watch?v=EyGjopxvBVw\" target=\"_blank\" rel=\"noopener\">Second video ↗</a></p>", "bonus": "<p>Finish any Bonus Job (money, no stars). Clean the Mars Rover is the quickest: follow the alien footprints to find the Mystery Hatch, which completes the job.</p><p><img data-img=\"s_hatch\" alt=\"Mars Rover Mystery Hatch\"></p><p><a href=\"https://www.youtube.com/watch?v=sZVgvwoAz1o\" target=\"_blank\" rel=\"noopener\">Video reference ↗</a></p>", "gold1": "<p>One gold medal in Challenge Mode. See Gold Standard.</p>", "gold5": "<p>Gold in five different challenges; repeating one doesn't count. The limits are strict and the water's hit detection is fussy, so expect retries. Track your golds in the 100% Guide.</p><p><b>Water challenges</b> have no clock: tap-fire in half-second bursts and sweep fast, since moving quickly uses less water per area. <b>Time challenges</b>: keep moving and pause (tablet or details list) to change nozzles, as the quick wheel doesn't stop the clock. Stick to the red, yellow, green and soap nozzles with the stubby or short extension. Clean in a set pattern, and step away if it's winding you up.</p><p>The guide writer's five easiest:</p><table><thead><tr><th>Challenge</th><th>Gold</th><th>Video</th></tr></thead><tbody><tr><td>Van (water)</td><td>15.00 L</td><td><a href=\"https://www.youtube.com/watch?v=8p8c_ghmHpg\" target=\"_blank\" rel=\"noopener\">Watch ↗</a></td></tr><tr><td>Vintage Car (water)</td><td>15.50 L</td><td><a href=\"https://www.youtube.com/watch?v=RUnIRGewGlw\" target=\"_blank\" rel=\"noopener\">Watch ↗</a></td></tr><tr><td>Van (time)</td><td>3:00</td><td><a href=\"https://www.youtube.com/watch?v=u9H2wXepI5o\" target=\"_blank\" rel=\"noopener\">Watch ↗</a></td></tr><tr><td>Golf Cart (time)</td><td>1:45</td><td><a href=\"https://www.youtube.com/watch?v=zhrLzTlx6RM\" target=\"_blank\" rel=\"noopener\">Watch ↗</a></td></tr><tr><td>Vintage Car (time)</td><td>6:30</td><td><a href=\"https://www.youtube.com/watch?v=LKlSqPgmGDs\" target=\"_blank\" rel=\"noopener\">Watch ↗</a></td></tr></tbody></table>"};
+
+/* Playthroughs. */
+const RUNS = [{"id": "r1", "game": "base", "n": "Run 1", "title": "Blind Career Mode", "mode": "Career Mode · solo", "summary": "Play the career your own way. Stars, washers and clothes come naturally. One thing to do early, for a glitch rather than a spoiler: buy all six cleaning liquids before the last job. If you want a job task while you're there, look it up first; otherwise leave them all for Run 2.", "tasks": [["All six cleaning liquids", "Before the last job, or Soap Connoisseur breaks"], ["New outfit, gloves and washer modification", "Fashionista"], ["Each new washer and its attachments as stars allow", "Four achievements"], ["Finish Career Mode", "As It Was Foretold..."]]}, {"id": "r2", "game": "base", "n": "Run 2", "title": "Free Play clean-up", "mode": "Free Play · solo", "summary": "Unlimited soap after the story turns the soap nozzle into a shortcut. Replay each job for its task; those that don't need the job finished, like Watermelon Shot or StegoScore, can be quit the moment they pop.", "tasks": [["Order tasks: first or last parts of a job", "Most of this run"], ["Physics tasks: StegoScore, Watermelon Shot, Coconut Dodge, Bucket List", ""], ["Single-nozzle jobs: Van (red) and Ancient Monument (white)", ""], ["Fire Station without the scaffolding", "Tall Order"], ["95% of a job with no task finished", "Good Dings to Come"]]}, {"id": "r3", "game": "base", "n": "Run 3", "title": "Bonus Job and Challenge Mode", "mode": "Bonus Jobs · Challenge Mode", "summary": "Clean the Mars Rover for the Bonus Job, then five gold medals in different challenges.", "tasks": [["Clean the Mars Rover", "Side Hustle"], ["Five different gold medals", "Gold Standard"]]}];
+
+/* Reference boxes. */
+const BOXES = {};
+
+/* 100% Guide chapters: grouped by job type. */
+const COLL = [{"key": "career", "game": "base", "title": "Career Mode", "obj": "Stars unlock jobs and washers: UrbanX U2 at 15, Prime Vista 3000 at 40, Prime Vista PRO at 90, Triple Tip Nozzle at 165.", "sections": [{"title": "", "items": [{"k": "story", "ach": "stars5", "note": "5 stars."}, {"k": "story", "ach": "stars50", "note": "50 stars."}, {"k": "story", "ach": "stars100", "note": "100 stars."}, {"k": "story", "ach": "stars150", "note": "150 stars."}, {"k": "story", "ach": "career", "note": "Finish Clean the Lost City Palace."}]}]}, {"key": "shop", "game": "base", "title": "Shop", "obj": "Buy all six soaps before the last career job.", "sections": [{"title": "Cleaning liquids ($10 each)", "items": [{"key": "soap_glass", "k": "soap", "title": "Glass Cleaner", "loc": ""}, {"key": "soap_metal", "k": "soap", "title": "Metal Cleaner", "loc": ""}, {"key": "soap_plastic", "k": "soap", "title": "Plastic Cleaner", "loc": ""}, {"key": "soap_stone", "k": "soap", "title": "Stone Cleaner", "loc": ""}, {"key": "soap_multi", "k": "soap", "title": "Multi-Purpose Cleaner", "loc": ""}, {"key": "soap_wood", "k": "soap", "title": "Wood Cleaner", "loc": ""}]}, {"title": "Achievements here", "items": [{"k": "ach", "ach": "soap", "note": "All six at once."}, {"k": "ach", "ach": "pv1500", "note": "Three attachments."}, {"k": "ach", "ach": "urbanx", "note": "Washer and four attachments."}, {"k": "ach", "ach": "pv3000", "note": "Washer and five attachments."}, {"k": "ach", "ach": "pvpro", "note": "Washer and six attachments."}, {"k": "ach", "ach": "fashion", "note": "Outfit, gloves and modification."}]}]}, {"key": "vehicles", "game": "base", "title": "Vehicles", "obj": "", "sections": [{"title": "Clean the Van", "items": [{"k": "ach", "ach": "purist", "note": "Red nozzle only."}]}, {"title": "Clean the Fire Truck", "items": [{"k": "ach", "ach": "clearly", "note": "Windows, windscreen and mirrors first."}]}, {"title": "Clean the Penny Farthing", "items": [{"k": "ach", "ach": "penny", "note": "Stand on it for 10 seconds."}]}, {"title": "Clean the Monster Truck", "items": [{"k": "ach", "ach": "tyres", "note": "Tyres first."}]}, {"title": "Clean the Fire Helicopter", "items": [{"k": "ach", "ach": "blade", "note": "Blades first."}]}, {"title": "Clean the Drill", "items": [{"k": "ach", "ach": "drill", "note": "Head and tip first."}]}, {"title": "Clean the Private Jet", "items": [{"k": "ach", "ach": "jet", "note": "Laser and anti-gravity parts first."}]}, {"title": "Clean the Fishing Boat", "items": [{"k": "ach", "ach": "boat", "note": "Bow, steps and main deck first."}]}]}, {"key": "homes", "game": "base", "title": "Homes and gardens", "obj": "", "sections": [{"title": "Clean the Back Garden", "items": [{"k": "ach", "ach": "steps", "note": "12 stepping stones first."}]}, {"title": "Clean the Bungalow", "items": [{"k": "ach", "ach": "gutted", "note": "Gutters last."}]}, {"title": "Clean the Detached House", "items": [{"k": "ach", "ach": "pave", "note": "Paths and driveway first."}]}, {"title": "Clean the Shoe House", "items": [{"k": "ach", "ach": "sole", "note": "Sole last."}]}, {"title": "Clean the Tree House", "items": [{"k": "ach", "ach": "lantern", "note": "12 lanterns first."}]}, {"title": "Clean the Washroom", "items": [{"k": "ach", "ach": "toilets", "note": "Toilets, seats and lids last."}]}]}, {"key": "parks", "game": "base", "title": "Parks and the fairground", "obj": "", "sections": [{"title": "Clean the Playground", "items": [{"k": "ach", "ach": "stego", "note": "Ball up the slide."}]}, {"title": "Clean the Skatepark", "items": [{"k": "ach", "ach": "melon", "note": "Ball out of the bowl."}]}, {"title": "Clean the Carousel", "items": [{"k": "ach", "ach": "carousel", "note": "Never press the red button."}]}, {"title": "Clean the Helter Skelter", "items": [{"k": "ach", "ach": "shine", "note": "Lightbulb parts first."}]}, {"title": "Clean the Ferris Wheel", "items": [{"k": "ach", "ach": "buds", "note": "A full turn holding the gnome."}]}, {"title": "Clean the Fortune Teller's Wagon", "items": [{"k": "ach", "ach": "coconut", "note": "All five coconuts."}]}]}, {"key": "landmarks", "game": "base", "title": "Landmarks", "obj": "", "sections": [{"title": "Clean the Fire Station", "items": [{"k": "ach", "ach": "tall", "note": "No scaffolding."}]}, {"title": "Clean the Subway Platform", "items": [{"k": "ach", "ach": "adverts", "note": "Eight advertising boards first."}]}, {"title": "Clean the Temple", "items": [{"k": "ach", "ach": "gnome", "note": "Gnome stays on the roof."}]}, {"title": "Clean the Ancient Statue", "items": [{"k": "ach", "ach": "buckets", "note": "Four buckets."}, {"key": "bucket1", "k": "bucket", "title": "Bucket 1", "loc": "Under the canopy left of the start.", "html": "<img data-img=\"s_b1\" alt=\"Bucket 1\">"}, {"key": "bucket2", "k": "bucket", "title": "Bucket 2", "loc": "Short walk north, canopy on the left.", "html": "<img data-img=\"s_b2\" alt=\"Bucket 2\">"}, {"key": "bucket3", "k": "bucket", "title": "Bucket 3", "loc": "Up the hill, behind the ramp to the head platform.", "html": "<img data-img=\"s_b3\" alt=\"Bucket 3\">"}, {"key": "bucket4", "k": "bucket", "title": "Bucket 4", "loc": "On the platform behind the statue's head.", "html": "<img data-img=\"s_b4\" alt=\"Bucket 4\">"}]}, {"title": "Clean the Ancient Monument", "items": [{"k": "ach", "ach": "white", "note": "White nozzle only."}]}]}, {"key": "extra", "game": "base", "title": "Bonus Jobs and Challenge Mode", "obj": "Gold in five different challenges. Any five different challenges count; the suggestions are the guide writer's easiest.", "sections": [{"title": "Any job", "items": [{"k": "ach", "ach": "dings", "note": "95% with no task finished."}]}, {"title": "Bonus Jobs", "items": [{"k": "ach", "ach": "bonus", "note": "Clean the Mars Rover."}]}, {"title": "Gold medals", "items": [{"k": "ach", "ach": "gold1", "note": "One gold."}, {"k": "ach", "ach": "gold5", "note": "Five different golds."}, {"key": "g1", "k": "gold", "title": "Gold medal 1", "loc": "Suggested: Van, water (15.00 L)"}, {"key": "g2", "k": "gold", "title": "Gold medal 2", "loc": "Suggested: Vintage Car, water (15.50 L)"}, {"key": "g3", "k": "gold", "title": "Gold medal 3", "loc": "Suggested: Van, time (3:00)"}, {"key": "g4", "k": "gold", "title": "Gold medal 4", "loc": "Suggested: Golf Cart, time (1:45)"}, {"key": "g5", "k": "gold", "title": "Gold medal 5", "loc": "Suggested: Vintage Car, time (6:30)"}]}]}];
+
+/* Totals that tick an achievement automatically. */
+const AUTO = [{"ach": "soap", "kind": "soap", "label": "Cleaning liquids"}, {"ach": "buckets", "kind": "bucket", "label": "Buckets knocked over"}, {"ach": "gold5", "kind": "gold", "label": "Gold medals"}, {"ach": "gold1", "kind": "gold", "label": "Gold medals", "min": 1}];
+
+/* Guide images (WebP files in ../img/guides/powerwash-simulator/). */
+const IMGS = {"s_steps": "../img/guides/powerwash-simulator/powerwash-simulator-back-garden-stepping-stones.webp", "s_stego": "../img/guides/powerwash-simulator/powerwash-simulator-playground-football-stegoslide.webp", "s_gutters": "../img/guides/powerwash-simulator/powerwash-simulator-bungalow-gutters-last-todo.webp", "s_sole": "../img/guides/powerwash-simulator/powerwash-simulator-shoe-house-sole.webp", "s_solelist": "../img/guides/powerwash-simulator/powerwash-simulator-shoe-house-sole-last-todo.webp", "s_bowl": "../img/guides/powerwash-simulator/powerwash-simulator-skatepark-bowl-ball.webp", "s_penny": "../img/guides/powerwash-simulator/powerwash-simulator-penny-farthing-stepladder.webp", "s_gnome": "../img/guides/powerwash-simulator/powerwash-simulator-temple-roof-gnome.webp", "s_toilets": "../img/guides/powerwash-simulator/powerwash-simulator-washroom-toilets-last-todo.webp", "s_ferris": "../img/guides/powerwash-simulator/powerwash-simulator-helter-skelter-stairs-gnome.webp", "s_ad1": "../img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-1.webp", "s_ad2": "../img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-2.webp", "s_ad3": "../img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-3.webp", "s_ad4": "../img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-4.webp", "s_b1": "../img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-1.webp", "s_b2": "../img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-2.webp", "s_b3": "../img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-3.webp", "s_b4": "../img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-4.webp", "s_coconut": "../img/guides/powerwash-simulator/powerwash-simulator-fairground-coconut-stall.webp", "s_drill": "../img/guides/powerwash-simulator/powerwash-simulator-drill-head-front-gripper.webp", "s_hatch": "../img/guides/powerwash-simulator/powerwash-simulator-mars-rover-mystery-hatch.webp"};
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Career", missable: "Missable", collect: "Collectable", timed: "Time limited" };
+const KIND_LABEL = { ach: "Achievement", story: "Career", soap: "Soap", bucket: "Bucket", gold: "Gold" };
+const KIND_PLURAL = { ach: "Achievements", story: "Career", soap: "Soaps", bucket: "Buckets", gold: "Gold medals" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (src.spoil === true) out.spoil = true;
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings, <span class="spoil"> in guide HTML, sp: "n" | "d" | "g" on achievements */
+const SP = h => `<span class="spoil" tabindex="0">${h}</span>`;
+const nm = a => a.sp === "n" ? SP(esc(a.name)) : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? SP(esc(a.desc)) : esc(a.desc);
+const plain = s => String(s).replace(/\|\|/g, "");
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\|\|(.+?)\|\|/g, (_, x) => SP(x));
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(t);
+}
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+/* PSN guide HTML: button tokens, trophy lists as jump chips, wide tables scroll inside their box */
+function rich(h) {
+  return buttons(h)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${nm(BY_ID[id])}</a>`).join("")}</div>`)
+    .replace(/<(span|div) class="spoil">/g, '<$1 class="spoil" tabindex="0">')
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, "</table></div>");
+}
+/* after inserting guide HTML: tables holding screenshots become labelled cards */
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && i.ch !== undefined && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part)).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${a.sp === "n" ? "this achievement" : esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button></span>
+      <span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">A blind Career Mode, then Free Play for each job\'s task, and finally the Bonus Job and Challenge Mode golds. Each run\'s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Run 2 onwards</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">Career and shop first, then every job with an achievement, grouped by type, and finally Bonus Jobs and Challenge Mode. Ticking the sixth soap, fourth bucket or fifth gold ticks its achievement for you.</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+  document.querySelector("#coll-top .intro").innerHTML = fmt(document.querySelector("#coll-top .intro").textContent);
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${a.sp === "n" ? "this achievement" : esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Collected: ${esc(plain(it.title))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { panel.innerHTML = BY_ID[id].sp ? `<div class="spoil" tabindex="0">${rich(GUIDES[id])}</div>` : rich(GUIDES[id]); panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+/* phone tab bar: slide the highlight under the selected tab */
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+function reveal(e) {
+  const sp = e.target.closest && e.target.closest(".spoil");
+  if (!sp || state.spoil || sp.classList.contains("shown")) return false;
+  e.preventDefault(); e.stopPropagation(); sp.classList.add("shown"); return true;
+}
+mainEl.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoil")) reveal(e); });
+mainEl.addEventListener("click", e => {
+  if (reveal(e)) return;
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.id === "spoilers") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+/* tap a screenshot to see it full size */
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", state.spoil);
+  const b = document.getElementById("spoilers"); if (b) { b.setAttribute("aria-pressed", String(state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers"; }
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm = document.getElementById("no-match"); if (!nm) { nm = document.createElement("p"); nm.id = "no-match"; nm.className = "empty"; document.getElementById("view-ach").appendChild(nm); } nm.hidden = !(query && n === 0); nm.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "powerwash-simulator-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as powerwash-simulator-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a powerwash-simulator-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

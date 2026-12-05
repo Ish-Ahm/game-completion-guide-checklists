@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.19";
+const CACHE = "checklists-v1.4.20";
 const FILES = [
   "./",
   "manifest.json",
@@ -85,7 +85,29 @@ const FILES = [
   "img/guides/escapists-2/escapists-2-transport-hms-orca-escape-point.webp",
   "img/guides/escapists-2/escapists-2-wicked-ward-ghost-route.webp",
   "img/cards/cod-mw1-remastered.webp",
-  "img/cards/lego-incredibles.webp"
+  "img/cards/lego-incredibles.webp",
+  "img/cards/powerwash-simulator.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-1.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-2.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-3.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-ancient-statue-bucket-4.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-back-garden-stepping-stones.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-bungalow-gutters-last-todo.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-drill-head-front-gripper.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-fairground-coconut-stall.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-helter-skelter-stairs-gnome.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-mars-rover-mystery-hatch.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-penny-farthing-stepladder.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-playground-football-stegoslide.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-shoe-house-sole-last-todo.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-shoe-house-sole.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-skatepark-bowl-ball.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-1.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-2.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-3.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-4.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-temple-roof-gnome.webp",
+  "img/guides/powerwash-simulator/powerwash-simulator-washroom-toilets-last-todo.webp"
 ];
 
 self.addEventListener("install", e => {

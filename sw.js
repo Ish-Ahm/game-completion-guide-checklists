@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.20";
+const CACHE = "checklists-v1.4.21";
 const FILES = [
   "./",
   "manifest.json",
@@ -107,7 +107,18 @@ const FILES = [
   "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-3.webp",
   "img/guides/powerwash-simulator/powerwash-simulator-subway-advert-board-4.webp",
   "img/guides/powerwash-simulator/powerwash-simulator-temple-roof-gnome.webp",
-  "img/guides/powerwash-simulator/powerwash-simulator-washroom-toilets-last-todo.webp"
+  "img/guides/powerwash-simulator/powerwash-simulator-washroom-toilets-last-todo.webp",
+  "img/cards/powerwash-simulator-2.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-bandstand-hatch.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-car-and-trailer-satellite-dish.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-fun-house-giant-piano.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-fun-house-rotating-floor-disc.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-gas-station-playground-ball.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-home-base-cat-bubbles.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-home-base-cat-squeak.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-home-base-cat-ulysses.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-shooting-gallery-bigfoot-target.webp",
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-town-floats-mouse.webp"
 ];
 
 self.addEventListener("install", e => {

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<title>LEGO Star Wars: The Skywalker Saga 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #090b12; --bg-2: #0d1019; --card: #131724; --card-2: #1b2031; --ink: #f2f3f8; --ink-soft: #a9afc6;
+    --accent: #ffb547; --accent-ink: #1d1203; --gold: #ffd36b; --green: #7fe08a; --blue: #7fb3e6; --violet: #c9a4ff; --orange: #ff9a55; --warn: #ff6b6b;
+    --line: rgba(169, 175, 198, .2); --done-bg: rgba(127, 224, 138, .08);
+    --check-line: #3a4260; --task-line: #262c42; --kbd-bg: #1b2031; --kbd-line: #353d59; --header-ink: #eef0f7; --desc-ink: #dcdfec; --totop-bg: rgba(27, 32, 49, .92);
+    /* from the card: Tatooine sunset gold on deep space, the red, green and yellow lightsabers, Hoth blue and the nebula purple */
+    --c-base: #ffb547;
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(11,10,9,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  /* tabs: top on wide screens, fixed bottom bar on phones */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: var(--accent-ink); }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); } .tag.buggy { color: var(--violet); } .tag.coop { color: var(--blue); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+
+  /* ---- parts: every element with data-p takes its part colour ---- */
+  [data-p="base"] { --pc: var(--c-base); }   
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  /* header: title text shown only until a logo image is embedded */
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds and helpers */
+  .kind.k-ach { color: var(--orange); } .kind.k-story { color: var(--warn); } .kind.k-tj { color: var(--gold); } .kind.k-minikit { color: var(--green); } .kind.k-chal { color: var(--blue); } .kind.k-planet { color: var(--violet); } .kind.k-creature { color: var(--orange); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+/* Filter buttons stretch to fill the row; text stays centred with equal padding either side */
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+/* guide screenshots: full width, tap to enlarge; tables that hold screenshots stack as cards */
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight (iOS tab bar style) ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  /* the hub only lifts its "All games" pill over bars touching the bottom edge; this bar floats, so place the pill above it */
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  /* drag the highlight along the bar; it snaps to the nearest tab on release */
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+
+/* spoilers: story text sits behind a bar until tapped; "Show all spoilers" in the settings reveals everything */
+.spoil { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body:not(.spoilers) .spoil:not(.shown) * { visibility: hidden; }
+div.spoil { display: block; border-radius: 4px; }
+body:not(.spoilers) div.spoil:not(.shown) { position: relative; max-height: 3rem; overflow: hidden; }
+body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: .9rem; font-weight: 600; }
+
+
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/lego-star-wars-skywalker-saga.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/lego-star-wars-skywalker-saga.webp" alt="LEGO Star Wars: The Skywalker Saga" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">LEGO Star Wars: The Skywalker Saga</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 45 achievements: a blind run through the nine episodes, the stud multiplier farm, a Free Play replay of all 45 levels and the galaxy clean-up, with a time-saver box in every run and a 100% guide that tracks every level's True Jedi, minikits and all 135 level challenges, plus every planet and creature. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoilers" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names, descriptions and rates from Steam (LEGO Star Wars: The Skywalker Saga, app 920210, 45 achievements; none ticked, as the Steam page was saved signed out). Strategies, screenshots and video links come from sidarxyz's PSNProfiles trophy guide, linked in every section, reworded; videos by Thomas' Trophy Tutorials and Gamers Heroes. The PlayStation platinum isn't part of the Steam list.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "lego-star-wars-skywalker-saga-checklist-v1";
+
+/* Game parts, in display order. Colours come from --c-<key> in the CSS. */
+const PARTS = [{"key": "base", "label": "The Skywalker Saga", "short": "Base game"}];
+
+/* Achievement categories. Each achievement object starts id, name, desc, pct (Steam sync reads these). */
+const SECTIONS = [
+{ id: "story", game: "base", title: "Story", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "Nine episodes, five missions each. Start with any trilogy.",
+  items: [
+  { id: "e1", name: "The Phantom Menace", desc: "Complete ''Episode I - The Phantom Menace''", pct: 49.5, tags: ["story"], runs: ["r1"] },
+  { id: "e2", name: "Attack of the Clones", desc: "Complete ''Episode II - Attack of the Clones''", pct: 38.3, tags: ["story"], runs: ["r1"] },
+  { id: "e3", name: "Revenge of the Sith", desc: "Complete ''Episode III - Revenge of the Sith''", pct: 33.1, tags: ["story"], runs: ["r1"] },
+  { id: "e4", name: "A New Hope", desc: "Complete ''Episode IV - A New Hope''", pct: 38.8, tags: ["story"], runs: ["r1"] },
+  { id: "e5", name: "The Empire Strikes Back", desc: "Complete ''Episode V - The Empire Strikes Back''", pct: 30.6, tags: ["story"], runs: ["r1"] },
+  { id: "e6", name: "Return of the Jedi", desc: "Complete ''Episode VI - Return of the Jedi''", pct: 26.4, tags: ["story"], runs: ["r1"] },
+  { id: "e7", name: "The Force Awakens", desc: "Complete ''Episode VII - The Force Awakens''", pct: 22.1, tags: ["story"], runs: ["r1"] },
+  { id: "e8", name: "The Last Jedi", desc: "Complete ''Episode VIII - The Last Jedi''", pct: 19.2, tags: ["story"], runs: ["r1"] },
+  { id: "e9", name: "The Rise of Skywalker", desc: "Complete ''Episode IX - The Rise of Skywalker''", pct: 17.2, tags: ["story"], runs: ["r1"] },
+  { id: "saga", name: "''It's true... all of it''", desc: "Complete The Skywalker Saga", pct: 16.4, tags: ["story"], runs: ["r1"] }
+  ] },
+{ id: "early", game: "base", title: "Early and unmissable", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "Mostly come by themselves; the rest fit the stud farm.",
+  items: [
+  { id: "ship", name: "''You guys got yourself a ship!''", desc: "Earn 17,000 studs", pct: 88.7, tags: [], runs: ["r1"] },
+  { id: "combo", name: "''I don't like you either!''", desc: "Achieve a combat multiplier score of 30", pct: 68.3, tags: [], runs: ["r1"] },
+  { id: "boom", name: "''Aggressive Negotiations''", desc: "Defeat 3 enemies at the same time with an explosion", pct: 48.8, tags: [], runs: ["r1"] },
+  { id: "flight", name: "''I can fly anything''", desc: "Complete a flight level without dying", pct: 48.2, tags: [], runs: ["r2"] },
+  { id: "helmets", name: "''And who gave you permission...?''", desc: "Shoot helmets off 50 enemies", pct: 42.7, tags: [], runs: ["r1"] },
+  { id: "ties", name: "''Get the crews to their fighters''", desc: "Destroy 100 TIE fifighters", pct: 16.9, tags: [], runs: ["r2"] }
+  ] },
+{ id: "levels", game: "base", title: "Level 100%", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "True Jedi, level challenges and minikits in all 45 levels.",
+  items: [
+  { id: "tj1", name: "''You think you're some kind of Jedi?''", desc: "Achieve True Jedi in a single level", pct: 59.7, tags: [], runs: ["r1"] },
+  { id: "tjall", name: "''Now I am the Master''", desc: "Achieve True Jedi in every level", pct: 4.6, tags: ["collect"], runs: ["r3"] },
+  { id: "ch1", name: "''Impressive, most impressive''", desc: "Complete all 'Level Challenges' in a single level", pct: 62.6, tags: [], runs: ["r2"] },
+  { id: "chall", name: "''No more training, do you require''", desc: "Complete all 'Level Challenges'", pct: 3.4, tags: ["collect"], runs: ["r3"] },
+  { id: "mk1", name: "''A fine addition to my collection''", desc: "Collect all Minikits in a single level", pct: 35.0, tags: [], runs: ["r3"] },
+  { id: "mkall", name: "''You needn't worry about your reward''", desc: "Collect all Minikits", pct: 3.5, tags: ["collect"], runs: ["r3"] }
+  ] },
+{ id: "studs", game: "base", title: "Studs, upgrades and collectables", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "Multipliers, datacards and kyber bricks.",
+  items: [
+  { id: "billion", name: "''Only one business in the Galaxy...''", desc: "Earn 10,000,000,000 studs", pct: 6.5, tags: [], runs: ["r2"] },
+  { id: "class1", name: "''Raw, untamed power''", desc: "Fully upgrade a character class", pct: 10.2, tags: [], runs: ["r2"] },
+  { id: "classall", name: "''Power! Unlimited power!''", desc: "Fully upgrade all of the character classes", pct: 4.2, tags: [], runs: ["r4"] },
+  { id: "datacards", name: "''What have you done with those plans?''", desc: "Collect every datacard", pct: 4.6, tags: ["collect"], runs: ["r2"] },
+  { id: "kyber", name: "''You may fire when ready''", desc: "Collect 1000 Kyber Bricks", pct: 5.6, tags: ["collect"], runs: ["r4"] }
+  ] },
+{ id: "galaxy", game: "base", title: "Galaxy regions", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "Nine regions to complete, then the whole galaxy.",
+  items: [
+  { id: "arkanis", name: "The Arkanis Sector", desc: "Complete all events on Geonosis and Tatooine", pct: 4.2, tags: ["collect"], runs: ["r4"] },
+  { id: "javin", name: "Greater Javin", desc: "Complete all events on Bespin, Crait and Hoth", pct: 4.3, tags: ["collect"], runs: ["r4"] },
+  { id: "newterr", name: "New Territories", desc: "Complete all events on Cantonica, Yavin 4 and Ajan Kloss", pct: 4.2, tags: ["collect"], runs: ["r4"] },
+  { id: "rishi", name: "Rishi Maze", desc: "Complete all events on Kamino", pct: 6.8, tags: ["collect"], runs: ["r4"] },
+  { id: "interior", name: "The Interior", desc: "Complete all events on Coruscant, Jakku and Takodana", pct: 4.2, tags: ["collect"], runs: ["r4"] },
+  { id: "slice", name: "The Slice", desc: "Complete all events on Kashyyyk and Kijimi", pct: 5.0, tags: ["collect"], runs: ["r4"] },
+  { id: "trailing", name: "Trailing Sectors", desc: "Complete all events on D'Qar, Naboo and Pasaana", pct: 4.1, tags: ["collect"], runs: ["r4"] },
+  { id: "unknown", name: "Unknown Regions", desc: "Complete all events on Ahch-To, Endor, Kef Bir and Exegol", pct: 4.2, tags: ["collect"], runs: ["r4"] },
+  { id: "western", name: "Western Reaches", desc: "Complete all events on Dagobah, Mustafar, Utapau", pct: 4.2, tags: ["collect"], runs: ["r4"] },
+  { id: "galaxy", name: "''See you around, kid''", desc: "Complete all of the events in the Galaxy", pct: 3.8, tags: ["collect"], runs: ["r4"] }
+  ] },
+{ id: "clean", game: "base", title: "Galaxy clean-up", src: "https://psnprofiles.com/guide/14158-lego-star-wars-the-skywalker-saga-trophy-guide",
+  intro: "Characters, races, challenges and side missions.",
+  items: [
+  { id: "chars", name: "''Hello there!''", desc: "Collect all characters", pct: 3.8, tags: ["collect"], runs: ["r4"] },
+  { id: "races", name: "''The fastest hunk of junk in the galaxy''", desc: "Complete all races in the Galaxy", pct: 4.0, tags: [], runs: ["r4"] },
+  { id: "gchal", name: "''Do or do not. There is no try''", desc: "Complete all Galaxy Challenges", pct: 3.8, tags: [], runs: ["r4"] },
+  { id: "cantina", name: "''Jedi Business''", desc: "Use Jedi Mind Tricks to make 5 people fight simultaneously in the Cantina", pct: 3.5, tags: [], runs: ["r4"] },
+  { id: "creatures", name: "''I've never seen a real one!''", desc: "Ride all creatures throughout the Galaxy", pct: 2.8, tags: [], runs: ["r4"] },
+  { id: "disguise", name: "''A little short for a Stormtrooper...''", desc: "Create 25 disguises as a Hero character", pct: 3.6, tags: [], runs: ["r4"] },
+  { id: "jawa", name: "''Hey, what are you trying to push on us?''", desc: "Complete all the Jawa's ''Faulty Droid'' missions on Tatooine", pct: 4.9, tags: [], runs: ["r4"] },
+  { id: "gonk", name: "''GONK!''", desc: "Complete all the GNK droid escort missions", pct: 4.6, tags: [], runs: ["r4"] }
+  ] }
+];
+
+/* Achievements already unlocked on Steam when this was made: ticked in a fresh save. */
+const PRE = [];
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {"e1": "<p>Finish all five Episode I missions: A Bigger Fish, The Boonta Eve Classic, Better Call Maul, Outmanned But Not Out-Gungan-ed, Now This is Podracing. Prequel trilogy start.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e2": "<p>Finish all five Episode II missions: A Wrestle with Wesell, The Hunt for Jango, Droid Factory Frenzy, Petranaki Panic, The Battle of the Jedi.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e3": "<p>Finish all five Episode III missions: Out for the Count, So Uncivilised, Droid Attack on the Wookiees, Senate Showdown, The High Ground.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e4": "<p>Finish all five Episode IV missions: Boarding Party, Hunk of Junk, Best Leia'd Plans, This is Some Rescue, Stay on Target. Original trilogy start.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e5": "<p>Finish all five Episode V missions: Hoth and Cold, Assault on Echo Base, Never Tell Me the Odds, Hibernation Station, Revelations!.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e6": "<p>Finish all five Episode VI missions: A Plan to Save Han, The Copa-Khetanna, Endor the Line, The Chewbacca Defence, Fulfil Your Destiny.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e7": "<p>Finish all five Episode VII missions: First Order of Business, Low Flying Garbage, Reap What You Solo, Starkiller Queen, Destroying Starkiller. Sequel trilogy start.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e8": "<p>Finish all five Episode VIII missions: Dameron's Defiance, Master Codebreak-Out, No Snoke Without Fire, Chrome Dome Down, Ground A-salt.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "e9": "<p>Finish all five Episode IX missions: A Skip and a Jump, They Fly Now!, C-3P-Oh no!, The Strength to Do It, Be With Me.</p><p>The path is linear; if you're lost, open the map for the flashing orange marker. Between missions, head to the blue icon. Dying just respawns you on the spot.</p>", "saga": "<p>Finish all nine episodes. Each trilogy can be started on its own (Episodes I, IV and VII are open from the start), so play in any order. Each episode is about 60 to 90 minutes.</p>", "ship": "<p>17,000 studs; it comes in your first mission.</p>", "combo": "<p>A combat multiplier of 30: keep hitting enemies in a big fight without stopping.</p>", "boom": "<p>Three enemies in one explosion (red barrels take a couple of shots). Your partner's kills count too. Easy spots: Episode IV, Hunk of Junk, defending Chewbacca (big yellow barrels in the middle), or Episode VI, A Plan to Save Han: as Luke after rescuing Han, anger the nearby enemies, then shoot the thin red barrels by your spawn.</p>", "flight": "<p>Finish any flight level without dying. Episode IV's Stay on Target takes under five minutes: fly forward and shoot, then destroy the targets in the open area.</p>", "helmets": "<p>Shoot 50 helmets off; stormtroopers are easiest. Episode VII's Starkiller Queen has an objective to defeat 30 stormtroopers, so have 20 by then (or replay it).</p>", "ties": "<p>Destroy 100 TIE fighters. About seven runs of Stay on Target (Episode IV) does it, so it comes with the stud farm.</p><p><img data-img=\"s_tie\" alt=\"TIE fighter\"></p>", "tj1": "<p>Fill the True Jedi stud bar in one level. Stay on Target is the easy one.</p>", "tjall": "<p>True Jedi in all 45 levels. With an overall ×8 multiplier you'll hardly notice it; with everything bought, one stud fills the bar. Each True Jedi also gives 3 kyber bricks. Tick them in the 100% Guide.</p>", "ch1": "<p>All three challenges in one level. Stay on Target's three are listed under Episode IV in the 100% Guide.</p>", "chall": "<p>All 135 level challenges, three per level, listed level by level in the 100% Guide. The pause menu shows your total, and the Missions tab shows which are left per level. Try any you like during the story, but don't replay a level just for one; Free Play is coming.</p><p><img data-img=\"s_challenges\" alt=\"Level challenge counter on the pause screen\"></p>", "mk1": "<p>All minikits in one level.</p>", "mkall": "<p>Every minikit, five per level. They show on the map; many need a character class you only get in Free Play. Ship levels make them easier to spot.</p><p><img data-img=\"s_minikit\" alt=\"A minikit\"></p><p><a href=\"https://www.pockettactics.com/lego-star-wars-the-skywalker-saga/minikits\" target=\"_blank\" rel=\"noopener\">Minikit locations list ↗</a></p>", "billion": "<p>10 billion studs. Easier than it sounds if you buy the multipliers early: see the Time savers and the stud farm in Run 2.</p><p><a href=\"https://www.youtube.com/watch?v=wH58YRTda4o\" target=\"_blank\" rel=\"noopener\">Stud farm video ↗</a></p>", "class1": "<p>Fully upgrade one character class in the Upgrades tab of the in-game menu (touchpad on PlayStation), tabbing along with the shoulder buttons, using kyber bricks and studs. Bounty Hunter first: its Hidden Bounties makes every defeated enemy drop 750 studs.</p><p><img data-img=\"s_upgrades\" alt=\"Upgrades tab\"></p>", "classall": "<p>Fully upgrade every class, core upgrades included. Leave it until you have the multipliers and plenty of kyber bricks; by then it's easy.</p>", "datacards": "<p>All 19 datacards. Each stud multiplier needs one, so get the first five early. They can be picked up whenever their planet is open.</p><p><a href=\"https://www.youtube.com/watch?v=ktwxV5B1eLg\" target=\"_blank\" rel=\"noopener\">All datacard locations ↗</a></p>", "kyber": "<p>Collect 1,000 of the 1,166 kyber bricks. Spending them doesn't matter; it counts what you've collected. Leave it for last: levels give up to 6 each (1 finish, 1 minikits, 1 challenges, 3 True Jedi) and galaxy challenges and kyber comets give more.</p><p><img data-img=\"s_kyber\" alt=\"Kyber brick counter on the pause screen\"></p>", "arkanis": "<p>Complete every event on Geonosis and Tatooine. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "javin": "<p>Complete every event on Bespin, Crait and Hoth. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "newterr": "<p>Complete every event on Cantonica, Yavin 4 and Ajan Kloss. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "rishi": "<p>Complete every event on Kamino. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "interior": "<p>Complete every event on Coruscant, Jakku and Takodana. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "slice": "<p>Complete every event on Kashyyyk and Kijimi. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "trailing": "<p>Complete every event on D'Qar, Naboo and Pasaana. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "unknown": "<p>Complete every event on Ahch-To, Endor, Kef Bir and Exegol. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "western": "<p>Complete every event on Dagobah, Mustafar and Utapau. On the map, hover over the region and open each planet to see what's left. A planet only opens once a story mission there unlocks Free Play.</p>", "galaxy": "<p>Every event in the galaxy; hover outside the regions on the map for the overall percentage. The five capital ships don't count here but are needed for characters and kyber bricks (a rumour shows where each is). Buy the Collectable Detector core upgrade first. If you can't find something, a <b>rumour</b> costs 30,000 studs and shows exactly where it is.</p><p><img data-img=\"s_galaxy\" alt=\"Galaxy map\"></p>", "chars": "<p>Every character (380). Most come from normal play; leave this for last. Locked ones can be revealed by rumour or bought with studs.</p><p><img data-img=\"s_chars\" alt=\"Character counter on the pause screen\"></p><p><a href=\"https://www.theloadout.com/lego-star-wars-the-skywalker-saga/unlock-characters\" target=\"_blank\" rel=\"noopener\">How to unlock every character ↗</a></p>", "races": "<p>All 38 races, and you need <b>gold</b> in each despite the wording. The Trials section of the Missions tab lists them all; a rumour pins each down.</p><p><img data-img=\"s_trials\" alt=\"Trials list in the Missions tab\"></p>", "gchal": "<p>All 10 galaxy challenges, under Challenges in the Missions tab. Some stay locked until a condition is met (Rebel Network needs Episode VI done to open Endor); a rumour tells you what's missing. Mouse Droid Hunt and Space Chase can be worked on early. Probably your last one.</p>", "cantina": "<p>Tatooine, Mos Eisley cantina:</p><ul><li>Talk to Doctor Evazan for <b>No Arm in Asking</b>; do Party People and Armed and Ready, then bring him the spare arm and the surgeon.</li><li>Then <b>Baba Bar Brawl</b>: help Ponda Baba beat the brawlers and report back.</li><li>Now ten enemies stand in the cantina. As a Jedi, quickly use the Panic mind trick on several of them.</li><li>Failed? Fly to Tatooine space and come back.</li></ul><p><a href=\"https://www.youtube.com/watch?v=Q5ractg3EYU\" target=\"_blank\" rel=\"noopener\">Video ↗</a></p>", "creatures": "<p>Ride all 10 creatures; tick them in the 100% Guide. Some only appear after certain missions or side missions.</p><p><a href=\"https://www.youtube.com/watch?v=qVR0MltQ6oY\" target=\"_blank\" rel=\"noopener\">Creature locations video ↗</a></p>", "disguise": "<p>25 full disguises (helmet, torso and legs) as a hero. Farm it: put on a disguise, switch character so it drops, switch back and pick it up again. Do it in open ground. Hitting a disguised partner no longer seems to count. The Theed hangar has disguise pieces on racks in the hangar and next corridor.</p><p><a href=\"https://www.youtube.com/watch?v=xvc8leT3QKg\" target=\"_blank\" rel=\"noopener\">Video ↗</a></p>", "jawa": "<p>Tatooine side missions, Jundland Wastes: the Jawas' Faulty Droid run, from Probes and Cons to Battle Droid Royale! in the Side Missions list. A 30,000-stud rumour reveals each.</p>", "gonk": "<p>All 8 GNK droid escort missions. The GNK power cruiser (last ship on the fourth row of the Ships tab) shows where they are for 30,000 studs. Protect the droid until it arrives.</p><p><img data-img=\"s_gnk\" alt=\"A GNK droid\"></p>"};
+
+/* Playthroughs. */
+const RUNS = [{"id": "r1", "game": "base", "n": "Run 1", "title": "Blind story", "mode": "Story · any trilogy first", "summary": "Play the nine episodes your own way; nothing in this game is missable. Worth doing as you go: pick up datacards, and save studs and kyber bricks for the purchases in the Time savers.", "tasks": [["Prequel trilogy (I to III)", ""], ["Original trilogy (IV to VI)", ""], ["Sequel trilogy (VII to IX)", ""], ["Save for the ×2 multiplier and Hidden Bounties", ""]], "body": [{"box": "savers"}]}, {"id": "r2", "game": "base", "n": "Run 2", "title": "Stud multiplier farm", "mode": "Episode IV · Stay on Target", "summary": "Find five datacards, then farm Stay on Target and buy the multipliers in turn. The TIE fighters, the clean flight and one level's challenges come along.", "tasks": [["Five datacards", ""], ["Buy ×4 and ×2", ""], ["Buy ×6 (×8 and ×10 when affordable)", ""], ["Stay on Target's three level challenges", "''Impressive, most impressive''"], ["Max Bounty Hunter", "''Raw, untamed power''"]], "body": [{"box": "savers"}]}, {"id": "r3", "game": "base", "n": "Run 3", "title": "Free Play replay", "mode": "Free Play · all 45 levels", "summary": "Replay every level in Free Play with the right classes: True Jedi, three challenges and every minikit. Skip cutscenes and quit once the level shows 100%.", "tasks": [["Buy the Collectable Detector and Super GNK droid", ""], ["True Jedi in every level", ""], ["All 135 level challenges", ""], ["All minikits", ""]], "body": [{"box": "savers"}]}, {"id": "r4", "game": "base", "n": "Run 4", "title": "Galaxy 100% and clean-up", "mode": "Open world", "summary": "Work planet by planet until every region is 100%, buying rumours for anything you can't find. The characters, kyber bricks and datacards mostly come with it.", "tasks": [["All nine regions", ""], ["All 38 races on gold", ""], ["Galaxy challenges, Faulty Droid and GNK missions", ""], ["Cantina brawl and creature rides", ""], ["25 disguises", ""], ["Every class upgraded, every character", ""]], "body": [{"box": "savers"}]}];
+
+/* Reference boxes. */
+const BOXES = {"savers": {"title": "Time savers: studs, upgrades and collecting", "html": "<h4>Studs</h4><p><b>Stud multipliers</b> (×2, ×4, ×6, ×8, ×10) are in the Extras tab of the in-game menu (touchpad on PlayStation), tabbing along with the shoulder buttons, during a mission or Free Play only. Each needs a <b>datacard</b> plus studs (×2 costs 1 million, ×4 costs 2 million). They multiply each other: ×2 and ×4 make ×8.</p><p><b>During the story:</b> save studs for the ×2 and kyber bricks for Bounty Hunter's <b>Hidden Bounties</b> (750 studs per defeated enemy, and the multipliers apply to it). The <b>Collectable Detector</b> core upgrade is the other buy worth saving for.</p><p><b>Farm:</b> Episode IV, Stay on Target (or Episode IX, A Skip and a Jump). About 100,000 studs a run without boosts, under five minutes once you can skip cutscenes. Shoot every tower, dish and ship. <a href=\"https://www.youtube.com/watch?v=wH58YRTda4o\" target=\"_blank\" rel=\"noopener\">Stud farm video ↗</a></p><table><thead><tr><th>Step</th><th>Overall multiplier</th><th>Per run</th></tr></thead><tbody><tr><td>Start with ×4 bought</td><td>×4</td><td>400,000</td></tr><tr><td>2 to 3 runs, buy ×2</td><td>×8</td><td>800,000</td></tr><tr><td>10 runs, buy ×6</td><td>×48</td><td>4.8 million</td></tr><tr><td>10 runs, buy ×8</td><td>×384</td><td>38.4 million</td></tr><tr><td>10 runs, buy ×10</td><td>×3,840</td><td>384 million</td></tr></tbody></table><p>After ×6 you can stop farming; normal play gets you the rest. The guide writer had over 28 billion by the platinum.</p><h4>Collectables and Free Play</h4><p><b>Skip cutscenes</b> on replays, and leave a level as soon as you have what you need; collectables save when you quit mid-mission.</p><p><b>Super GNK droid</b> extra: faster than walking, and skips the slow-walk sections (such as No Snoke Without Fire).</p><p><b>Dark Rise</b> (Dark Side power) lifts your partner; switch to them in the air to grab kyber bricks without stacking or parkour. Jango or Boba Fett's jetpacks do a similar job.</p><p><b>Auto-aim:</b> with it on, aiming snaps to the nearest puzzle target in the room.</p><p><b>Astromech Socket Experts</b> (Astromech upgrade) lets you skip socket puzzles.</p><p><b>Several pressure pads:</b> break a protocol droid apart into two controllable parts, or use the Mandalorian (DLC) with Grogu swapped for a walking character, for up to four bodies.</p><p><b>Rumours:</b> 30,000 studs reveal any race, side mission, character or capital ship location.</p><p><b>Kyber bricks:</b> spending them is fine; the achievement counts how many you've collected.</p>"}};
+
+/* 100% Guide chapters: episodes, galaxy, creatures. */
+const COLL = [{"key": "e1", "game": "base", "title": "Episode I: The Phantom Menace", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e1", "note": "All five missions."}]}, {"title": "1. A Bigger Fish", "items": [{"key": "tj_e1_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e1_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e1_0_0", "k": "chal", "title": "Dis is Nutsen", "loc": "dodge 3 of the Opee Sea Killer's attacks in a row"}, {"key": "ch_e1_0_1", "k": "chal", "title": "Dodge Every-fin", "loc": "defeat the Opee Sea Killer without taking damage"}, {"key": "ch_e1_0_2", "k": "chal", "title": "Colo Snore Fish", "loc": "dodge 3 of the Colo Claw Fish's attacks in a row"}]}, {"title": "2. The Boonta Eve Classic", "items": [{"key": "tj_e1_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e1_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e1_1_0", "k": "chal", "title": "Eat My Exhaust!", "loc": "beat the Ultimate Lap time record"}, {"key": "ch_e1_1_1", "k": "chal", "title": "It's SKYWALKER!", "loc": "on lap 3, use the service ramp"}, {"key": "ch_e1_1_2", "k": "chal", "title": "Take Over", "loc": "use 3 boost pads in a single lap"}]}, {"title": "3. Better Call Maul", "items": [{"key": "tj_e1_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e1_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e1_2_0", "k": "chal", "title": "Complete Maul-ing", "loc": "defeat Darth Maul in under 10 minutes"}, {"key": "ch_e1_2_1", "k": "chal", "title": "Forced Out", "loc": "Force push 5 droids over the walkway"}, {"key": "ch_e1_2_2", "k": "chal", "title": "Odds Stacked in Your Favor", "loc": "use the Force to find another way past the electrical hazard"}]}, {"title": "4. Outmanned But Not Out-Gungan-ed", "items": [{"key": "tj_e1_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e1_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e1_3_0", "k": "chal", "title": "Booma Shakalaka!", "loc": "destroy all AAT-1 hover tanks"}, {"key": "ch_e1_3_1", "k": "chal", "title": "Don't Lose Your Head!", "loc": "shoot the heads off 3 battle droids"}, {"key": "ch_e1_3_2", "k": "chal", "title": "Ouch Time!", "loc": "destroy 300 battle droids with a single booma"}]}, {"title": "5. Now This is Podracing", "items": [{"key": "tj_e1_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e1_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e1_4_0", "k": "chal", "title": "Prodigy", "loc": "shoot 3 vulture droids in 5 seconds"}, {"key": "ch_e1_4_1", "k": "chal", "title": "Spinning… That's a Good Trick!", "loc": "do 3 spins in the Naboo Starfighter to escape lock-ons"}, {"key": "ch_e1_4_2", "k": "chal", "title": "Yippeee!", "loc": "destroy the Droid Control Ship without being defeated"}]}]}, {"key": "e2", "game": "base", "title": "Episode II: Attack of the Clones", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e2", "note": "All five missions."}]}, {"title": "1. A Wrestle with Wesell", "items": [{"key": "tj_e2_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e2_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e2_0_0", "k": "chal", "title": "Jedi Need Insurance", "loc": "cause over 70,000 studs of damage"}, {"key": "ch_e2_0_1", "k": "chal", "title": "Best Pilot in the Galaxy", "loc": "defeat Zam Wesell without hitting any buildings"}, {"key": "ch_e2_0_2", "k": "chal", "title": "This is a Shortcut", "loc": "finish the chase and defeat Zam Wesell within 4 minutes"}]}, {"title": "2. The Hunt for Jango", "items": [{"key": "tj_e2_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e2_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e2_1_0", "k": "chal", "title": "Do an Aileron Roll!", "loc": "roll to dodge homing missiles 3 times"}, {"key": "ch_e2_1_1", "k": "chal", "title": "Charged Up", "loc": "finish without being hit by a seismic charge"}, {"key": "ch_e2_1_2", "k": "chal", "title": "Flying is for Droids", "loc": "get through the tunnel in the largest asteroid without crashing"}]}, {"title": "3. Droid Factory Frenzy", "items": [{"key": "tj_e2_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e2_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e2_2_0", "k": "chal", "title": "No Hanging Around", "loc": "rescue Padmé within 30 seconds"}, {"key": "ch_e2_2_1", "k": "chal", "title": "Mind Control Drone", "loc": "turn Geonosians against each other with Jedi Mind Tricks"}, {"key": "ch_e2_2_2", "k": "chal", "title": "Zipping Past Danger", "loc": "find a shortcut over a conveyor belt"}]}, {"title": "4. Petranaki Panic", "items": [{"key": "tj_e2_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e2_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e2_3_0", "k": "chal", "title": "In Their Heads!", "loc": "use the Force to make the Nexu, Reek or Acklay hurt another of them"}, {"key": "ch_e2_3_1", "k": "chal", "title": "Rumble in the Arena", "loc": "trample 20 droids riding the Reek"}, {"key": "ch_e2_3_2", "k": "chal", "title": "Re-gifted", "loc": "use the Force to hit an enemy with one of Jango's rockets"}]}, {"title": "5. The Battle of the Jedi", "items": [{"key": "tj_e2_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e2_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e2_4_0", "k": "chal", "title": "The Dark Side", "loc": "reach Dooku within 5 minutes"}, {"key": "ch_e2_4_1", "k": "chal", "title": "Bug Zapper", "loc": "build the Electric Fly Trap to clear the cave of Geonosian warriors"}, {"key": "ch_e2_4_2", "k": "chal", "title": "Forcing Them Out", "loc": "use the Force to defeat a Geonosian warrior and a battle droid"}]}]}, {"key": "e3", "game": "base", "title": "Episode III: Revenge of the Sith", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e3", "note": "All five missions."}]}, {"title": "1. Out for the Count", "items": [{"key": "tj_e3_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e3_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e3_0_0", "k": "chal", "title": "Beep Boop Backup", "loc": "activate the friendly turret droid"}, {"key": "ch_e3_0_1", "k": "chal", "title": "Civil War", "loc": "defeat an enemy droid using its own kind"}, {"key": "ch_e3_0_2", "k": "chal", "title": "Wet Floor!", "loc": "take out the droideka like a true scoundrel"}]}, {"title": "2. So Uncivilised", "items": [{"key": "tj_e3_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e3_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e3_1_0", "k": "chal", "title": "Attack of the Droids", "loc": "defeat 5 battle droids, 4 MagnaGuards and 5 super battle droids without dying"}, {"key": "ch_e3_1_1", "k": "chal", "title": "Sneak Attack", "loc": "catch Grievous off guard via the Bounty Hunter path"}, {"key": "ch_e3_1_2", "k": "chal", "title": "Very Uncivilized", "loc": "defeat 2 MagnaGuards with a blaster"}]}, {"title": "3. Droid Attack on the Wookiees", "items": [{"key": "tj_e3_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e3_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e3_2_0", "k": "chal", "title": "Force Influence", "loc": "defeat an enemy clone as a Force-influenced clone"}, {"key": "ch_e3_2_1", "k": "chal", "title": "Frequent Flyer", "loc": "reach the escape pod by the alternate route"}, {"key": "ch_e3_2_2", "k": "chal", "title": "Kashyyyk-a-boo!", "loc": "use an AT-RT to defeat 3 clone troopers and the enemy AT-RT"}]}, {"title": "4. Senate Showdown", "items": [{"key": "tj_e3_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e3_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e3_3_0", "k": "chal", "title": "Dazzling Display", "loc": "use the lights to blind Palpatine"}, {"key": "ch_e3_3_1", "k": "chal", "title": "Heads Up", "loc": "drop a droid on Palpatine's head"}, {"key": "ch_e3_3_2", "k": "chal", "title": "Return to Senator", "loc": "deflect his Force Lightning spin attack back at him"}]}, {"title": "5. The High Ground", "items": [{"key": "tj_e3_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e3_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e3_4_0", "k": "chal", "title": "Let Him Eat Cake!", "loc": "Force throw the cake trolley at Anakin"}, {"key": "ch_e3_4_1", "k": "chal", "title": "Sneaking In", "loc": "take the alternate route to Anakin"}, {"key": "ch_e3_4_2", "k": "chal", "title": "Wider Awareness", "loc": "use the steam vents to damage Anakin"}]}]}, {"key": "e4", "game": "base", "title": "Episode IV: A New Hope", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e4", "note": "All five missions."}]}, {"title": "1. Boarding Party", "items": [{"key": "tj_e4_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e4_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e4_0_0", "k": "chal", "title": "Sometimes I Amaze Myself", "loc": "defeat an enemy with an explosive canister"}, {"key": "ch_e4_0_1", "k": "chal", "title": "I Suggest a New Strategy", "loc": "defeat a stormtrooper with their own weapon"}, {"key": "ch_e4_0_2", "k": "chal", "title": "Vacuumed Up!", "loc": "flush the stormtroopers out into space"}]}, {"title": "2. Hunk of Junk", "items": [{"key": "tj_e4_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e4_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e4_1_0", "k": "chal", "title": "Absolute Scoundrel", "loc": "use the environment against the stormtroopers"}, {"key": "ch_e4_1_1", "k": "chal", "title": "Don't Get Cocky", "loc": "defeat 3 stormtroopers with hidden turrets"}, {"key": "ch_e4_1_2", "k": "chal", "title": "Chewie, Get Us Out of Here!", "loc": "find different ways to block the reinforcements"}]}, {"title": "3. Best Leia'd Plans", "items": [{"key": "tj_e4_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e4_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e4_2_0", "k": "chal", "title": "Boring Conversation Anyway", "loc": "break the console to cut off the Empire captain"}, {"key": "ch_e4_2_1", "k": "chal", "title": "Slight Weapons Malfunction", "loc": "clear the detention block guards like a true scoundrel"}, {"key": "ch_e4_2_2", "k": "chal", "title": "Your Weapon, You Will Not Need It", "loc": "get through the first floor undetected"}]}, {"title": "4. This is Some Rescue", "items": [{"key": "tj_e4_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e4_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e4_3_0", "k": "chal", "title": "Bullseye", "loc": "find a more uncivilised way to help Luke and Leia"}, {"key": "ch_e4_3_1", "k": "chal", "title": "For Luck", "loc": "find another way across the gap"}, {"key": "ch_e4_3_2", "k": "chal", "title": "Special Edition", "loc": "discover the hidden room in the Death Star"}]}, {"title": "5. Stay on Target", "items": [{"key": "tj_e4_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e4_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e4_4_0", "k": "chal", "title": "Clever Flying", "loc": "use the loop manoeuvre (L1 + R1 when prompted) to break Vader's lock 3 times, in the last area with the 4 pads"}, {"key": "ch_e4_4_1", "k": "chal", "title": "Hope That's Insured", "loc": "destroy 10 turrets during the trench run (shoot everything that sticks out)"}, {"key": "ch_e4_4_2", "k": "chal", "title": "That's Not Going to Buff Out…", "loc": "get Vader's TIE (the one with a health bar) as low as it will go"}]}]}, {"key": "e5", "game": "base", "title": "Episode V: The Empire Strikes Back", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e5", "note": "All five missions."}]}, {"title": "1. Hoth and Cold", "items": [{"key": "tj_e5_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e5_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e5_0_0", "k": "chal", "title": "Avoid the Droid!", "loc": "shoot 5 probe droids before they spot you"}, {"key": "ch_e5_0_1", "k": "chal", "title": "Not a Probe-lem", "loc": "shoot 1 probe droid before it spots you"}, {"key": "ch_e5_0_2", "k": "chal", "title": "Stylish Way Down", "loc": "find and use all 5 zipwires"}]}, {"title": "2. Assault on Echo Base", "items": [{"key": "tj_e5_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e5_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e5_1_0", "k": "chal", "title": "AT-ATrick", "loc": "fly through an AT-AT's legs"}, {"key": "ch_e5_1_1", "k": "chal", "title": "Show Off!", "loc": "trip the AT-ATs without the tow cable breaking"}, {"key": "ch_e5_1_2", "k": "chal", "title": "Rogue Squadron, Form Up!", "loc": "finish without being defeated"}]}, {"title": "3. Never Tell Me the Odds", "items": [{"key": "tj_e5_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e5_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e5_2_0", "k": "chal", "title": "Asteroid Evasion", "loc": "avoid the asteroids during the chase"}, {"key": "ch_e5_2_1", "k": "chal", "title": "Proton Power", "loc": "destroy 5 TIE fighters with proton torpedoes"}, {"key": "ch_e5_2_2", "k": "chal", "title": "Take Evasive Action!", "loc": "finish the Star Destroyer encounter without being destroyed"}]}, {"title": "4. Hibernation Station", "items": [{"key": "tj_e5_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e5_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e5_3_0", "k": "chal", "title": "You Want to Make That Move?", "loc": "build a distraction for the stormtroopers"}, {"key": "ch_e5_3_1", "k": "chal", "title": "Hello, What Have We Here?", "loc": "loot an Empire weapon cache as a disguised Rebel"}, {"key": "ch_e5_3_2", "k": "chal", "title": "Surprise!", "loc": "trigger the secret defences on the landing pad"}]}, {"title": "5. Revelations!", "items": [{"key": "tj_e5_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e5_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e5_4_0", "k": "chal", "title": "Force Feedback", "loc": "Force throw 3 different objects at Vader"}, {"key": "ch_e5_4_1", "k": "chal", "title": "Most Impressive", "loc": "finish in under 10 minutes"}, {"key": "ch_e5_4_2", "k": "chal", "title": "Ugnaught-y", "loc": "find all the hidden Ugnaughts"}]}]}, {"key": "e6", "game": "base", "title": "Episode VI: Return of the Jedi", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e6", "note": "All five missions."}]}, {"title": "1. A Plan to Save Han", "items": [{"key": "tj_e6_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e6_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e6_0_0", "k": "chal", "title": "Don't Blow Our Cover", "loc": "clear the Leia and Chewbacca area without trouble"}, {"key": "ch_e6_0_1", "k": "chal", "title": "Learn the Droids' Fate", "loc": "find out what happened to R2-D2 and C-3PO in Jabba's Palace"}, {"key": "ch_e6_0_2", "k": "chal", "title": "Rancor-cussion", "loc": "throw 5 objects at the Rancor with the Force"}]}, {"title": "2. The Copa-Khetanna", "items": [{"key": "tj_e6_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e6_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e6_1_0", "k": "chal", "title": "Boba Fett? No Sweat!", "loc": "destroy one of Boba's rockets in the air"}, {"key": "ch_e6_1_1", "k": "chal", "title": "How Do YOU Like It?", "loc": "hit Boba with a deflected bolt"}, {"key": "ch_e6_1_2", "k": "chal", "title": "Trick Shot", "loc": "hit Boba with a thrown lightsaber while he's airborne"}]}, {"title": "3. Endor the Line", "items": [{"key": "tj_e6_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e6_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e6_2_0", "k": "chal", "title": "Dodge This!", "loc": "fly through an AT-AT's legs"}, {"key": "ch_e6_2_1", "k": "chal", "title": "In-Fighting", "loc": "make the scouts fight each other with Jedi Mind Tricks"}, {"key": "ch_e6_2_2", "k": "chal", "title": "No Safe Place", "loc": "damage the scout troopers by overloading the generator"}]}, {"title": "4. The Chewbacca Defence", "items": [{"key": "tj_e6_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e6_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e6_3_0", "k": "chal", "title": "Ewok and Roll", "loc": "blast the loose rocks with the AT-ST onto stormtroopers"}, {"key": "ch_e6_3_1", "k": "chal", "title": "Helmet Drum Collection", "loc": "3 headshots in the first cover-shooting section"}, {"key": "ch_e6_3_2", "k": "chal", "title": "Sweep the Legs", "loc": "trigger the log trap on the AT-ST"}]}, {"title": "5. Fulfil Your Destiny", "items": [{"key": "tj_e6_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e6_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e6_4_0", "k": "chal", "title": "I Will Not Fight You, Father", "loc": "get past Vader undetected"}, {"key": "ch_e6_4_1", "k": "chal", "title": "Let the Hate Flow Through You", "loc": "lure one of Palpatine's guards into his attack"}, {"key": "ch_e6_4_2", "k": "chal", "title": "There is No Conflict", "loc": "find and use the weapons in the Empire weapons crate"}]}]}, {"key": "e7", "game": "base", "title": "Episode VII: The Force Awakens", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e7", "note": "All five missions."}]}, {"title": "1. First Order of Business", "items": [{"key": "tj_e7_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e7_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e7_0_0", "k": "chal", "title": "Hazardous Work Environment", "loc": "defeat enemies with hazards in the hangar bay"}, {"key": "ch_e7_0_1", "k": "chal", "title": "Party Time!", "loc": "trigger the disco"}, {"key": "ch_e7_0_2", "k": "chal", "title": "Sneaking Mission", "loc": "find the underground route into the hangar bay"}]}, {"title": "2. Low Flying Garbage", "items": [{"key": "tj_e7_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e7_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e7_1_0", "k": "chal", "title": "Getting Pretty Good at This", "loc": "defeat 3 TIE fighters in 5 seconds"}, {"key": "ch_e7_1_1", "k": "chal", "title": "How Low Can You Go?", "loc": "lose or defeat an enemy by flying through debris in the Graveyard of Ships"}, {"key": "ch_e7_1_2", "k": "chal", "title": "Not So Easy Without a Co-Pilot", "loc": "evade a locked-on bolt or missile"}]}, {"title": "3. Reap What You Solo", "items": [{"key": "tj_e7_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e7_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e7_2_0", "k": "chal", "title": "The High Ground", "loc": "find the route to the vantage point"}, {"key": "ch_e7_2_1", "k": "chal", "title": "Rathtar Ruse", "loc": "defeat the second blocking Rathtar instead of bypassing it"}, {"key": "ch_e7_2_2", "k": "chal", "title": "Turret Takeover", "loc": "take over the turret from below"}]}, {"title": "4. Starkiller Queen", "items": [{"key": "tj_e7_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e7_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e7_3_0", "k": "chal", "title": "Rey's Escape", "loc": "discover Rey's escape route through the base"}, {"key": "ch_e7_3_1", "k": "chal", "title": "Rug Pull", "loc": "blow up the sniper bridge"}, {"key": "ch_e7_3_2", "k": "chal", "title": "Snowed In", "loc": "lock the stormtroopers outside"}]}, {"title": "5. Destroying Starkiller", "items": [{"key": "tj_e7_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e7_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e7_4_0", "k": "chal", "title": "Heck of a Pilot!", "loc": "break out of 3 lock-ons"}, {"key": "ch_e7_4_1", "k": "chal", "title": "Snow Joke", "loc": "make a snowman out of Kylo"}, {"key": "ch_e7_4_2", "k": "chal", "title": "Keeping a Cool Head", "loc": "shoot the helmets off 5 snowtroopers"}]}]}, {"key": "e8", "game": "base", "title": "Episode VIII: The Last Jedi", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e8", "note": "All five missions."}]}, {"title": "1. Dameron's Defiance", "items": [{"key": "tj_e8_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e8_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e8_0_0", "k": "chal", "title": "Ace Pilot", "loc": "finish without being defeated"}, {"key": "ch_e8_0_1", "k": "chal", "title": "How's My Shooting?", "loc": "defeat 3 TIE fighters in 5 seconds"}, {"key": "ch_e8_0_2", "k": "chal", "title": "Return to Sender", "loc": "defeat 3 TIE Barons with proton torpedoes"}]}, {"title": "2. Master Codebreak-Out", "items": [{"key": "tj_e8_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e8_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e8_1_0", "k": "chal", "title": "Isn't it Ironic?", "loc": "lock a guard in a cell"}, {"key": "ch_e8_1_1", "k": "chal", "title": "Prison Break", "loc": "enter the guard room undetected"}, {"key": "ch_e8_1_2", "k": "chal", "title": "Guards Down", "loc": "defeat 8 guards during the jailbreak"}]}, {"title": "3. No Snoke Without Fire", "items": [{"key": "tj_e8_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e8_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e8_2_0", "k": "chal", "title": "You're Embarrassing Me!", "loc": "have Kylo restrain Rey 3 times"}, {"key": "ch_e8_2_1", "k": "chal", "title": "Supreme Loser", "loc": "defeat all the Praetorian Guards within 5 minutes"}, {"key": "ch_e8_2_2", "k": "chal", "title": "Total Destruction", "loc": "knock a Praetorian Guard down a shaft"}]}, {"title": "4. Chrome Dome Down", "items": [{"key": "tj_e8_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e8_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e8_3_0", "k": "chal", "title": "Heads Up, Chrome Dome!", "loc": "drop a TIE Interceptor on Captain Phasma"}, {"key": "ch_e8_3_1", "k": "chal", "title": "Phasma-tastic!", "loc": "damage Phasma in 9 different ways"}, {"key": "ch_e8_3_2", "k": "chal", "title": "Trouble Underfoot", "loc": "trample 10 stormtroopers in the AT-ST"}]}, {"title": "5. Ground A-salt", "items": [{"key": "tj_e8_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e8_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e8_4_0", "k": "chal", "title": "I Can Dig It!", "loc": "punch through the crystal caves"}, {"key": "ch_e8_4_1", "k": "chal", "title": "Knock-Knock!", "loc": "use the wind-up MSE droid to destroy the emergency doorway"}, {"key": "ch_e8_4_2", "k": "chal", "title": "Tight Squeeze", "loc": "find the shortcut via the protocol terminal"}]}]}, {"key": "e9", "game": "base", "title": "Episode IX: The Rise of Skywalker", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "e9", "note": "All five missions."}]}, {"title": "1. A Skip and a Jump", "items": [{"key": "tj_e9_0", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e9_0", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e9_0_0", "k": "chal", "title": "Lock Off", "loc": "avoid being locked on 3 times in a row"}, {"key": "ch_e9_0_1", "k": "chal", "title": "Here Comes the BOOM!", "loc": "take out 3 enemies with proton torpedoes or rockets"}, {"key": "ch_e9_0_2", "k": "chal", "title": "Poe-etic Flying", "loc": "activate the hyperdrive in time for every lightspeed jump"}]}, {"title": "2. They Fly Now!", "items": [{"key": "tj_e9_1", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e9_1", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e9_1_0", "k": "chal", "title": "When Treadspeeders Fly", "loc": "destroy the airborne treadspeeder"}, {"key": "ch_e9_1_1", "k": "chal", "title": "Never Underestimate a Droid", "loc": "hit a jet trooper with a powder canister as BB-8"}, {"key": "ch_e9_1_2", "k": "chal", "title": "Teamwork!", "loc": "shoot a treadspeeder after dizzying its driver with a powder canister"}]}, {"title": "3. C-3P-Oh no!", "items": [{"key": "tj_e9_2", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e9_2", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e9_2_0", "k": "chal", "title": "Be Rey-ly Quiet", "loc": "finish without being detected"}, {"key": "ch_e9_2_1", "k": "chal", "title": "New Orders", "loc": "clear the main courtyard peacefully without raising the alarm"}, {"key": "ch_e9_2_2", "k": "chal", "title": "Right in the Eye", "loc": "shoot out a UA-TT's searchlight"}]}, {"title": "4. The Strength to Do It", "items": [{"key": "tj_e9_3", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e9_3", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e9_3_0", "k": "chal", "title": "Shocking!", "loc": "use the electrical hazards to hurt Kylo"}, {"key": "ch_e9_3_1", "k": "chal", "title": "Dark Lord of the Surf", "loc": "lure Kylo into a crashing wave"}, {"key": "ch_e9_3_2", "k": "chal", "title": "Golden Opportunity", "loc": "get through the Death Star without opening any doors"}]}, {"title": "5. Be With Me", "items": [{"key": "tj_e9_4", "k": "tj", "title": "True Jedi", "loc": ""}, {"key": "mk_e9_4", "k": "minikit", "title": "Minikits (5)", "loc": ""}, {"key": "ch_e9_4_0", "k": "chal", "title": "Explo-Sith", "loc": "use the environment to defeat Sith troopers"}, {"key": "ch_e9_4_1", "k": "chal", "title": "Incoming", "loc": "take no damage from Sith TIE fighters while riding orbaks"}, {"key": "ch_e9_4_2", "k": "chal", "title": "Shrug", "loc": "defeat the Knights of Ren as Ben Solo without dying"}]}]}, {"key": "levels100", "game": "base", "title": "Level totals", "obj": "Tick per level in each episode; these fill themselves.", "sections": [{"title": "", "items": [{"k": "ach", "ach": "tj1", "note": ""}, {"k": "ach", "ach": "tjall", "note": ""}, {"k": "ach", "ach": "ch1", "note": ""}, {"k": "ach", "ach": "chall", "note": ""}, {"k": "ach", "ach": "mk1", "note": ""}, {"k": "ach", "ach": "mkall", "note": ""}]}]}, {"key": "galaxy", "game": "base", "title": "Galaxy", "obj": "Tick each planet once it reaches 100%; the last planet in a region ticks the region.", "sections": [{"title": "The Arkanis Sector", "items": [{"k": "ach", "ach": "arkanis", "note": ""}, {"key": "pl_arkanis_0", "k": "planet", "title": "Geonosis", "loc": ""}, {"key": "pl_arkanis_1", "k": "planet", "title": "Tatooine", "loc": ""}]}, {"title": "Greater Javin", "items": [{"k": "ach", "ach": "javin", "note": ""}, {"key": "pl_javin_0", "k": "planet", "title": "Bespin", "loc": ""}, {"key": "pl_javin_1", "k": "planet", "title": "Crait", "loc": ""}, {"key": "pl_javin_2", "k": "planet", "title": "Hoth", "loc": ""}]}, {"title": "New Territories", "items": [{"k": "ach", "ach": "newterr", "note": ""}, {"key": "pl_newterr_0", "k": "planet", "title": "Cantonica", "loc": ""}, {"key": "pl_newterr_1", "k": "planet", "title": "Yavin 4", "loc": ""}, {"key": "pl_newterr_2", "k": "planet", "title": "Ajan Kloss", "loc": ""}]}, {"title": "Rishi Maze", "items": [{"k": "ach", "ach": "rishi", "note": ""}, {"key": "pl_rishi_0", "k": "planet", "title": "Kamino", "loc": ""}]}, {"title": "The Interior", "items": [{"k": "ach", "ach": "interior", "note": ""}, {"key": "pl_interior_0", "k": "planet", "title": "Coruscant", "loc": ""}, {"key": "pl_interior_1", "k": "planet", "title": "Jakku", "loc": ""}, {"key": "pl_interior_2", "k": "planet", "title": "Takodana", "loc": ""}]}, {"title": "The Slice", "items": [{"k": "ach", "ach": "slice", "note": ""}, {"key": "pl_slice_0", "k": "planet", "title": "Kashyyyk", "loc": ""}, {"key": "pl_slice_1", "k": "planet", "title": "Kijimi", "loc": ""}]}, {"title": "Trailing Sectors", "items": [{"k": "ach", "ach": "trailing", "note": ""}, {"key": "pl_trailing_0", "k": "planet", "title": "D'Qar", "loc": ""}, {"key": "pl_trailing_1", "k": "planet", "title": "Naboo", "loc": ""}, {"key": "pl_trailing_2", "k": "planet", "title": "Pasaana", "loc": ""}]}, {"title": "Unknown Regions", "items": [{"k": "ach", "ach": "unknown", "note": ""}, {"key": "pl_unknown_0", "k": "planet", "title": "Ahch-To", "loc": ""}, {"key": "pl_unknown_1", "k": "planet", "title": "Endor", "loc": ""}, {"key": "pl_unknown_2", "k": "planet", "title": "Kef Bir", "loc": ""}, {"key": "pl_unknown_3", "k": "planet", "title": "Exegol", "loc": ""}]}, {"title": "Western Reaches", "items": [{"k": "ach", "ach": "western", "note": ""}, {"key": "pl_western_0", "k": "planet", "title": "Dagobah", "loc": ""}, {"key": "pl_western_1", "k": "planet", "title": "Mustafar", "loc": ""}, {"key": "pl_western_2", "k": "planet", "title": "Utapau", "loc": ""}]}, {"title": "Whole galaxy", "items": [{"k": "ach", "ach": "galaxy", "note": ""}]}]}, {"key": "creatures", "game": "base", "title": "Creatures", "obj": "Ride each once; the tenth ticks the achievement.", "sections": [{"title": "", "items": [{"k": "ach", "ach": "creatures", "note": ""}, {"key": "cr_0", "k": "creature", "title": "Kaadu", "loc": "Episode I (The Phantom Menace)"}, {"key": "cr_1", "k": "creature", "title": "Orray", "loc": "Episode II (Attack of the Clones)"}, {"key": "cr_2", "k": "creature", "title": "Reek", "loc": "Episode II (Attack of the Clones)"}, {"key": "cr_3", "k": "creature", "title": "Fathier", "loc": "Cantonica, Canto Bight"}, {"key": "cr_4", "k": "creature", "title": "Ronto", "loc": "Tatooine, Mos Eisley"}, {"key": "cr_5", "k": "creature", "title": "Bantha", "loc": "Tatooine, Mos Eisley"}, {"key": "cr_6", "k": "creature", "title": "Dewback", "loc": "Tatooine, Mos Eisley"}, {"key": "cr_7", "k": "creature", "title": "Tauntaun", "loc": "Hoth, Echo Base"}, {"key": "cr_8", "k": "creature", "title": "Orbak", "loc": "Kef Bir, crash site"}, {"key": "cr_9", "k": "creature", "title": "Luggabeast", "loc": "Jakku, Niima Outpost"}]}]}, {"key": "rest", "game": "base", "title": "Everything else", "obj": "", "sections": [{"title": "Early", "items": [{"k": "ach", "ach": "ship", "note": ""}, {"k": "ach", "ach": "combo", "note": ""}, {"k": "ach", "ach": "boom", "note": ""}, {"k": "ach", "ach": "flight", "note": ""}, {"k": "ach", "ach": "helmets", "note": ""}, {"k": "ach", "ach": "ties", "note": ""}]}, {"title": "Studs and upgrades", "items": [{"k": "ach", "ach": "billion", "note": ""}, {"k": "ach", "ach": "class1", "note": ""}, {"k": "ach", "ach": "classall", "note": ""}, {"k": "ach", "ach": "datacards", "note": ""}, {"k": "ach", "ach": "kyber", "note": ""}]}, {"title": "Clean-up", "items": [{"k": "ach", "ach": "chars", "note": ""}, {"k": "ach", "ach": "races", "note": ""}, {"k": "ach", "ach": "gchal", "note": ""}, {"k": "ach", "ach": "cantina", "note": ""}, {"k": "ach", "ach": "disguise", "note": ""}, {"k": "ach", "ach": "jawa", "note": ""}, {"k": "ach", "ach": "gonk", "note": ""}]}, {"title": "Story", "items": [{"k": "ach", "ach": "saga", "note": ""}]}]}];
+
+/* Totals that tick an achievement automatically. */
+const AUTO = [{"ach": "tjall", "kind": "tj", "label": "Levels at True Jedi"}, {"ach": "tj1", "kind": "tj", "label": "True Jedi", "min": 1}, {"ach": "chall", "kind": "chal", "label": "Level challenges"}, {"ach": "mkall", "kind": "minikit", "label": "Levels with every minikit"}, {"ach": "mk1", "kind": "minikit", "label": "Minikits", "min": 1}, {"ach": "creatures", "kind": "creature", "label": "Creatures ridden"}, {"ach": "arkanis", "kind": "planet", "pre": "pl_arkanis_", "label": "Planets at 100%"}, {"ach": "javin", "kind": "planet", "pre": "pl_javin_", "label": "Planets at 100%"}, {"ach": "newterr", "kind": "planet", "pre": "pl_newterr_", "label": "Planets at 100%"}, {"ach": "rishi", "kind": "planet", "pre": "pl_rishi_", "label": "Planets at 100%"}, {"ach": "interior", "kind": "planet", "pre": "pl_interior_", "label": "Planets at 100%"}, {"ach": "slice", "kind": "planet", "pre": "pl_slice_", "label": "Planets at 100%"}, {"ach": "trailing", "kind": "planet", "pre": "pl_trailing_", "label": "Planets at 100%"}, {"ach": "unknown", "kind": "planet", "pre": "pl_unknown_", "label": "Planets at 100%"}, {"ach": "western", "kind": "planet", "pre": "pl_western_", "label": "Planets at 100%"}];
+
+/* Guide images (WebP files in ../img/guides/lego-star-wars-skywalker-saga/). */
+const IMGS = {"s_challenges": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-level-challenges-counter.webp", "s_minikit": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-minikit.webp", "s_upgrades": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-upgrades-menu.webp", "s_kyber": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-kyber-brick-counter.webp", "s_chars": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-character-counter.webp", "s_galaxy": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-galaxy-map.webp", "s_trials": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-missions-tab-trials.webp", "s_tie": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-tie-fighter.webp", "s_gnk": "../img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-gnk-droid.webp"};
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", buggy: "Buggy", coop: "Co-op" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", tj: "True Jedi", minikit: "Minikits", chal: "Challenge", planet: "Planet", creature: "Creature" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", tj: "True Jedi", minikit: "Minikits", chal: "Challenges", planet: "Planets", creature: "Creatures" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (src.spoil === true) out.spoil = true;
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings, <span class="spoil"> in guide HTML, sp: "n" | "d" | "g" on achievements */
+const SP = h => `<span class="spoil" tabindex="0">${h}</span>`;
+const nm = a => a.sp === "n" ? SP(esc(a.name)) : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? SP(esc(a.desc)) : esc(a.desc);
+const plain = s => String(s).replace(/\|\|/g, "");
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\|\|(.+?)\|\|/g, (_, x) => SP(x));
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(t);
+}
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+/* PSN guide HTML: button tokens, trophy lists as jump chips, wide tables scroll inside their box */
+function rich(h) {
+  return buttons(h)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${nm(BY_ID[id])}</a>`).join("")}</div>`)
+    .replace(/<(span|div) class="spoil">/g, '<$1 class="spoil" tabindex="0">')
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, "</table></div>");
+}
+/* after inserting guide HTML: tables holding screenshots become labelled cards */
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && i.ch !== undefined && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre)) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre))).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${a.sp === "n" ? "this achievement" : esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button></span>
+      <span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">A blind story run, the stud multiplier farm, a Free Play replay of every level, then the galaxy to 100%. Each run\'s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2 to 4</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">Every episode with its five levels: True Jedi, minikits and each of the three level challenges. Then the galaxy by region and planet, and the ten creatures. The last item in a group ticks its achievement for you.</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+  document.querySelector("#coll-top .intro").innerHTML = fmt(document.querySelector("#coll-top .intro").textContent);
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${a.sp === "n" ? "this achievement" : esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Collected: ${esc(plain(it.title))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { panel.innerHTML = BY_ID[id].sp ? `<div class="spoil" tabindex="0">${rich(GUIDES[id])}</div>` : rich(GUIDES[id]); panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+/* phone tab bar: slide the highlight under the selected tab */
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+function reveal(e) {
+  const sp = e.target.closest && e.target.closest(".spoil");
+  if (!sp || state.spoil || sp.classList.contains("shown")) return false;
+  e.preventDefault(); e.stopPropagation(); sp.classList.add("shown"); return true;
+}
+mainEl.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoil")) reveal(e); });
+mainEl.addEventListener("click", e => {
+  if (reveal(e)) return;
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.id === "spoilers") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+/* tap a screenshot to see it full size */
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", state.spoil);
+  const b = document.getElementById("spoilers"); if (b) { b.setAttribute("aria-pressed", String(state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers"; }
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm = document.getElementById("no-match"); if (!nm) { nm = document.createElement("p"); nm.id = "no-match"; nm.className = "empty"; document.getElementById("view-ach").appendChild(nm); } nm.hidden = !(query && n === 0); nm.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "powerwash-simulator-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as powerwash-simulator-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a powerwash-simulator-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

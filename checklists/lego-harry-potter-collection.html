@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#0c1018">
+<title>LEGO Harry Potter Collection 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #0c1018; --bg-2: #10151f; --card: #161c28; --card-2: #1e2535; --ink: #f1f3f8; --ink-soft: #aab4c6;
+    --accent: #e6b955; --accent-ink: #1a1205; --gold: #f0cf7a; --green: #9ed39a; --blue: #a8c1ea; --violet: #c9b3ff; --orange: #ff9a6a; --warn: #ff7a80;
+    --line: rgba(170, 180, 198, .2); --done-bg: rgba(158, 211, 154, .08);
+    --check-line: #3d4760; --task-line: #2a3247; --kbd-bg: #1e2535; --kbd-line: #3a4460; --header-ink: #edf0f6; --desc-ink: #dde2ec; --totop-bg: rgba(30, 37, 53, .92);
+    /* from the card: gilt title gold, LEGO and Gryffindor red, the misty sky blue over Hogwarts */
+    --c-y14: #ff5a63; --c-y57: #a8c1ea;
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(11,10,9,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  /* tabs: top on wide screens, fixed bottom bar on phones */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: var(--accent-ink); }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); } .tag.buggy { color: var(--violet); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+
+  /* ---- parts: every element with data-p takes its part colour ---- */
+  [data-p="y14"] { --pc: var(--c-y14); } [data-p="y57"] { --pc: var(--c-y57); }   
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  /* header: title text shown only until a logo image is embedded */
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds and helpers */
+  .kind.k-ach { color: var(--orange); } .kind.k-story { color: var(--warn); } .kind.k-crest { color: var(--gold); } .kind.k-student { color: var(--blue); } .kind.k-wizard { color: var(--violet); } .kind.k-char { color: var(--green); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+/* Filter buttons stretch to fill the row; text stays centred with equal padding either side */
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+/* guide screenshots: full width, tap to enlarge; tables that hold screenshots stack as cards */
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight (iOS tab bar style) ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  /* the hub only lifts its "All games" pill over bars touching the bottom edge; this bar floats, so place the pill above it */
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  /* drag the highlight along the bar; it snaps to the nearest tab on release */
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+
+/* spoilers: story text sits behind a bar until tapped; "Show all spoilers" in the settings reveals everything */
+.spoil { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body:not(.spoilers) .spoil:not(.shown) * { visibility: hidden; }
+div.spoil { display: block; border-radius: 4px; }
+body:not(.spoilers) div.spoil:not(.shown) { position: relative; max-height: 3rem; overflow: hidden; }
+body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: .9rem; font-weight: 600; }
+
+
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/lego-harry-potter-collection.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/lego-harry-potter-collection.webp" alt="LEGO Harry Potter Collection" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">LEGO Harry Potter Collection</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 84 achievements across both games, Years 1-4 and Years 5-7, with a blind story run and a 100% run for each, and a 100% guide that tracks crests, students in peril and True Wizard for all 48 levels, plus the character sets. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoilers" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names and descriptions from Steam (LEGO Harry Potter Collection, app 2950340: 36 for Years 1-4 and 48 for Years 5-7; none ticked, as the Steam page was saved signed out). Strategies and screenshots come from pjcooper2012's PSNProfiles trophy guide, linked in every section, reworded. The PlayStation platinum isn't part of the Steam list.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "lego-harry-potter-collection-checklist-v1";
+
+/* Game parts, in display order. Colours come from --c-<key> in the CSS. */
+const PARTS = [{"key": "y14", "label": "Years 1-4", "short": "Years 1-4"}, {"key": "y57", "label": "Years 5-7", "short": "Years 5-7"}];
+
+/* Achievement categories. Each achievement object starts id, name, desc, pct (Steam sync reads these). */
+const SECTIONS = [
+{ id: "y14story", game: "y14", title: "Story", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Years 1 to 4: 24 levels, six per year, played in order.",
+  items: [
+  { id: "junior", name: "Junior", desc: "Complete Year One Story Levels", pct: 33.1, tags: ["story"], runs: ["r1"] },
+  { id: "senior", name: "Senior", desc: "Complete Year Two Story Levels", pct: 23.8, tags: ["story"], runs: ["r1"] },
+  { id: "prefect", name: "Prefect", desc: "Complete Year Three Story Levels", pct: 19.4, tags: ["story"], runs: ["r1"] },
+  { id: "headboy", name: "Head Boy", desc: "Complete Year Four Story Levels", pct: 16.9, tags: ["story"], runs: ["r1"] },
+  { id: "story14", name: "Story Complete!", desc: "Complete the Story Levels in all four years", pct: 16.9, tags: ["story"], runs: ["r1"] },
+  { id: "lessons14", name: "Teacher's Pet", desc: "Complete All Story Lessons (Years 1-4)", pct: 17.8, tags: ["story"], runs: ["r1"] }
+  ] },
+{ id: "y14coll", game: "y14", title: "100% and collectables", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Crests, bricks, students in peril and True Wizard. Free Play with detectors and multipliers.",
+  items: [
+  { id: "crest1", name: "Crest Collector", desc: "Collect all of the house crests in Year 1", pct: 11.1, tags: ["collect"], runs: ["r2"] },
+  { id: "crest2", name: "Crest Fanatic", desc: "Collect all of the house crests in Year 2", pct: 10.5, tags: ["collect"], runs: ["r2"] },
+  { id: "crest3", name: "Ultra Collector", desc: "Collect all of the house crests in Year 3", pct: 10.1, tags: ["collect"], runs: ["r2"] },
+  { id: "crest4", name: "The Ultimate Collector", desc: "Collect all of the house crests in Year 4", pct: 9.7, tags: ["collect"], runs: ["r2"] },
+  { id: "red14", name: "Power Up!", desc: "Collect all of the Red Bricks (Years 1-4)", pct: 9.5, tags: ["collect"], runs: ["r2"] },
+  { id: "gold14", name: "The Bonus Level is Yours", desc: "Collect all of the Gold Bricks (Years 1-4)", pct: 7.4, tags: ["collect"], runs: ["r2"] },
+  { id: "sip14", name: "Student Rescue", desc: "Rescue all students in peril (Years 1-4)", pct: 7.7, tags: ["collect"], runs: ["r2"] },
+  { id: "tw14", name: "Stud Magnet", desc: "Get True Wizard in every level (Years 1-4)", pct: 10.4, tags: ["collect"], runs: ["r2"] },
+  { id: "multi14", name: "Multiplier", desc: "Collect 10 million studs in one level (Years 1-4)", pct: 12.5, tags: [], runs: ["r2"] },
+  { id: "best14", name: "You're the Best", desc: "Complete the game to 100% (Years 1-4)", pct: 6.3, tags: ["collect"], runs: ["r2"] }
+  ] },
+{ id: "y14chars", game: "y14", title: "Characters", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Buy-them-all sets. Tick each character in the 100% Guide.",
+  items: [
+  { id: "voldy14", name: "Dark Wizards", desc: "Buy every version of Voldemort (Quirrell/Tom Riddle/Voldemort) (Years 1-4)", pct: 7.3, tags: ["collect"], runs: ["r2"] },
+  { id: "quidditch", name: "Quidditch Team", desc: "Buy the entire Gryffindor Quidditch team from Book One", pct: 9.3, tags: ["collect"], runs: ["r2"] },
+  { id: "weasleys14", name: "Wonderful Weasleys", desc: "Buy the entire Weasley family (Years 1-4)", pct: 9.7, tags: ["collect"], runs: ["r2"] },
+  { id: "animagi", name: "Animagus", desc: "Unlock all Animagi (Years 1-4)", pct: 8.6, tags: ["collect"], runs: ["r2"] }
+  ] },
+{ id: "y14odd", game: "y14", title: "Odd jobs", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Quick one-offs; most want a specific character in Free Play.",
+  items: [
+  { id: "ghost", name: "Ghostly Treasure", desc: "Collect 500 ghost studs (Years 1-4)", pct: 27.8, tags: ["missable"], runs: ["r1"] },
+  { id: "ride", name: "Watch Out!", desc: "Knock over ten characters using a ride-able object (Years 1-4)", pct: 30.6, tags: [], runs: ["r1"] },
+  { id: "clock", name: "Back in Time", desc: "Use the Time-Turner", pct: 15.4, tags: [], runs: ["r2"] },
+  { id: "builder", name: "Building Blocks", desc: "Complete all the LEGO Builder tutorial levels", pct: 7.8, tags: [], runs: ["r2"] },
+  { id: "fang", name: "Good Dog", desc: "Defeat 20 enemies with Fang (Years 1-4)", pct: 5.7, tags: [], runs: ["r2"] },
+  { id: "muggle", name: "Muggle Trouble", desc: "Defeat 10 enemies with a Muggle character (Years 1-4)", pct: 5.0, tags: [], runs: ["r2"] },
+  { id: "spiders", name: "Arachnophobic", desc: "Defeat 20 spiders with Ron (Years 1-4)", pct: 7.4, tags: [], runs: ["r2"] },
+  { id: "glacius", name: "Chilled Out", desc: "Freeze 20 characters using Glacius (Years 1-4)", pct: 5.9, tags: [], runs: ["r2"] },
+  { id: "boo", name: "Boo!", desc: "Scare 20 students using a ghost character (Years 1-4)", pct: 5.6, tags: [], runs: ["r2"] },
+  { id: "snape", name: "Solid Snape", desc: "Hide in a barrel as Snape (Years 1-4)", pct: 6.4, tags: [], runs: ["r2"] },
+  { id: "library", name: "Quiet Please!", desc: "Turn the sound down to 0 and music off in the options menu whilst in the library (Years 1-4)", pct: 6.1, tags: [], runs: ["r2"] },
+  { id: "snare", name: "Lumos Solem", desc: "Destroy 50 Devil's Snare plants (Years 1-4)", pct: 6.6, tags: [], runs: ["r2"] },
+  { id: "quick", name: "Quick Quidditch", desc: "Complete the Quidditch level within fifive minutes", pct: 6.0, tags: ["timed"], runs: ["r2"] },
+  { id: "troll", name: "Defeating the Object", desc: "Defeat the mountain troll, using Quirrell", pct: 5.1, tags: [], runs: ["r2"] },
+  { id: "quirrell", name: "Quirrell Quandary", desc: "Defeat Quirrell in the Quirrell boss fight, using Voldemort", pct: 4.8, tags: [], runs: ["r2"] },
+  { id: "graveyard", name: "Role Reversal", desc: "Defeat Harry (as Voldemort), in the Graveyard", pct: 4.7, tags: [], runs: ["r2"] }
+  ] },
+{ id: "y57s56", game: "y57", title: "Story: Years 5 and 6", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "One achievement per level, plus one per year.",
+  items: [
+  { id: "darktimes", name: "Albus Percival Wulfric Brian", desc: "Complete \"Dark Times\"", pct: 17.0, tags: ["story"], runs: ["r3"] },
+  { id: "dafound", name: "Off the Beaten Track", desc: "Complete \"Dumbledore's Army\"", pct: 13.7, tags: ["story"], runs: ["r3"] },
+  { id: "focus", name: "Attempt to Resist", desc: "Complete \"Focus!\"", pct: 13.1, tags: ["story"], runs: ["r3"] },
+  { id: "kreacher", name: "Did Santa Eat That Cake?", desc: "Complete \"Kreacher Discomforts\"", pct: 12.6, tags: ["story"], runs: ["r3"] },
+  { id: "grawp", name: "Accordion to Grawp", desc: "Complete \"A Giant Virtuoso\"", pct: 11.9, tags: ["story"], runs: ["r3"] },
+  { id: "veil", name: "He's Back!", desc: "Complete \"A Veiled Threat\"", pct: 11.7, tags: ["story"], runs: ["r3"] },
+  { id: "year5", name: "Phoenix Rising", desc: "Complete Year 5", pct: 11.7, tags: ["story"], runs: ["r3"] },
+  { id: "retire", name: "Chair-ismatic", desc: "Complete \"Out of Retirement\"", pct: 11.3, tags: ["story"], runs: ["r3"] },
+  { id: "slug", name: "The Slug Club", desc: "Complete \"Just Desserts\"", pct: 10.9, tags: ["story"], runs: ["r3"] },
+  { id: "xmas", name: "Weasleys' Wizard Woes", desc: "Complete \"A Not So Merry Christmas\"", pct: 10.6, tags: ["story"], runs: ["r3"] },
+  { id: "love", name: "Sectumsempra", desc: "Complete \"Love Hurts\"", pct: 10.4, tags: ["story"], runs: ["r3"] },
+  { id: "felix", name: "A Riddle Revealed", desc: "Complete \"Felix Felicis\"", pct: 10.3, tags: ["story"], runs: ["r3"] },
+  { id: "horcrux", name: "Dumbledore's Demise", desc: "Complete \"Horcrux and the Hand\"", pct: 10.1, tags: ["story"], runs: ["r3"], sp: "n" },
+  { id: "year6", name: "I am the Half-Blood Prince", desc: "Complete Year 6", pct: 10.1, tags: ["story"], runs: ["r3"] }
+  ] },
+{ id: "y57s78", game: "y57", title: "Story: Year 7, parts 1 and 2", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "The game counts the second half of Year 7 as Year 8.",
+  items: [
+  { id: "seven", name: "Cake or Death Eater?", desc: "Complete \"The Seven Harrys\"", pct: 10.0, tags: ["story"], runs: ["r3"] },
+  { id: "might", name: "A Wise Disguise", desc: "Complete \"Magic is Might\"", pct: 9.9, tags: ["story"], runs: ["r3"] },
+  { id: "grave", name: "Shedding Skin", desc: "Complete \"In Grave Danger\"", pct: 9.8, tags: ["story"], runs: ["r3"] },
+  { id: "locket", name: "Soul Searching", desc: "Complete \"Sword and Locket\"", pct: 9.7, tags: ["story"], runs: ["r3"] },
+  { id: "lovegood", name: "The Tale of the Three Brothers", desc: "Complete \"Lovegood's Lunacy\"", pct: 9.5, tags: ["story"], runs: ["r3"] },
+  { id: "dobby", name: "Here Lies a Free Elf", desc: "Complete \"DOBBY!\"", pct: 9.5, tags: ["story"], runs: ["r3"], sp: "n" },
+  { id: "year7", name: "To Be Continued", desc: "Complete Year 7", pct: 9.5, tags: ["story"], runs: ["r3"] },
+  { id: "thief", name: "\"That's Unfortunate\"", desc: "Complete \"The Thief's Downfall\"", pct: 9.4, tags: ["story"], runs: ["r3"] },
+  { id: "school", name: "Undesirable No. 1", desc: "Complete \"Back to School\"", pct: 9.3, tags: ["story"], runs: ["r3"] },
+  { id: "bridges", name: "You and Whose Army?", desc: "Complete \"Burning Bridges\"", pct: 9.2, tags: ["story"], runs: ["r3"] },
+  { id: "fiendfyre", name: "Wit Beyond Measure…", desc: "Complete \"Fiendfyre Frenzy\"", pct: 9.1, tags: ["story"], runs: ["r3"] },
+  { id: "tears", name: "Kick the Bucket", desc: "Complete \"Snape's Tears\"", pct: 9.0, tags: ["story"], runs: ["r3"], sp: "n" },
+  { id: "flaw", name: "Voldemort's Demise", desc: "Complete \"The Flaw in the Plan\"", pct: 9.0, tags: ["story"], runs: ["r3"], sp: "n" },
+  { id: "year8", name: "All Was Well", desc: "Complete Year 8", pct: 9.0, tags: ["story"], runs: ["r3"] }
+  ] },
+{ id: "y57coll", game: "y57", title: "100%, lessons and studs", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "The bonus level and the 100% run. Several say \"Single Player Only\".",
+  items: [
+  { id: "lessons57", name: "Lessons Learned", desc: "Complete all lessons (Single Player Only) (Years 5-7)", pct: 10.1, tags: ["story"], runs: ["r3"] },
+  { id: "half", name: "Halfway There", desc: "Unlocked on hitting 50% game completion (Single Player Only) (Years 5-7)", pct: 7.6, tags: ["collect"], runs: ["r4"] },
+  { id: "bonus57", name: "Collector's Dream", desc: "Complete the Bonus Level (Years 5-7)", pct: 5.8, tags: ["collect"], runs: ["r4"] },
+  { id: "billion", name: "Knuts and Vaults", desc: "Collect 1 billion studs (Single Player Only) (Years 5-7)", pct: 6.6, tags: [], runs: ["r4"] },
+  { id: "best57", name: "But… I Am The Chosen One", desc: "Complete the game to 100% (Single Player Only) (Years 5-7)", pct: 5.1, tags: ["collect"], runs: ["r4"] }
+  ] },
+{ id: "y57chars", game: "y57", title: "Characters", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Whole groups of the roster, every variant.",
+  items: [
+  { id: "da", name: "We are the D.A.", desc: "Unlock all of the members of Dumbledore's Army (Single Player Only)", pct: 5.3, tags: ["collect"], runs: ["r4"] },
+  { id: "order", name: "Tall Order", desc: "Unlock ALL of the Order of the Phoenix character variants (Single Player Only)", pct: 5.4, tags: ["collect"], runs: ["r4"] },
+  { id: "pets", name: "A Minifig's Best Friend", desc: "Unlock every character with a pet (Single Player Only) (Years 5-7)", pct: 5.4, tags: ["collect"], runs: ["r4"] },
+  { id: "witch", name: "Witch!", desc: "Unlock all witch characters (Single Player Only) (Years 5-7)", pct: 5.4, tags: ["collect"], runs: ["r4"] },
+  { id: "pyjama", name: "Pyjama Drama", desc: "Unlock every pyjama character variant (Single Player Only) (Years 5-7)", pct: 5.7, tags: ["collect"], runs: ["r4"] },
+  { id: "dark57", name: "Dark Times Ahead", desc: "Unlock every bad wizard (Single Player Only) (Years 5-7)", pct: 5.4, tags: ["collect"], runs: ["r4"] }
+  ] },
+{ id: "y57odd", game: "y57", title: "Odd jobs", src: "https://psnprofiles.com/guide/21327-lego-harry-potter-collection-trophy-guide",
+  intro: "Hub and level one-offs.",
+  items: [
+  { id: "deluminator", name: "Lighten Up", desc: "Use the Deluminator", pct: 10.1, tags: ["story"], runs: ["r3"] },
+  { id: "foyer", name: "Hogwarts has Changed", desc: "Visit the Hogwarts Foyer in Year 7/8", pct: 9.7, tags: ["story"], runs: ["r3"] },
+  { id: "tent", name: "O Children", desc: "Complete the scene where Hermione and Harry dance in the tent", pct: 7.6, tags: [], runs: ["r4"] },
+  { id: "sirius", name: "A Sirius Family Issue", desc: "Defeat Bellatrix as any Sirius Black character variant in a duel", pct: 6.9, tags: [], runs: ["r3"] },
+  { id: "quibbler", name: "Avid Reader", desc: "Use a Quibbler dispenser 25 times", pct: 7.8, tags: [], runs: ["r4"] },
+  { id: "redcaps", name: "Not \"Fun Guys\"", desc: "Defeat 30 Red Caps", pct: 5.3, tags: [], runs: ["r4"] },
+  { id: "waiter", name: "A Dish Best Served Cold", desc: "Defeat Bellatrix with Neville (Waiter) in a duel", pct: 4.0, tags: [], runs: ["r4"] },
+  { id: "wbox", name: "Weasley Does It", desc: "Use a Weasley box with every Weasley", pct: 3.9, tags: [], runs: ["r4"] },
+  { id: "whatif", name: "What If?", desc: "Defeat every Harry Free Play variant as Lord Voldemort (Years 5-7)", pct: 3.8, tags: [], runs: ["r4"] }
+  ] }
+];
+
+/* Achievements already unlocked on Steam when this was made: ticked in a fresh save. */
+const PRE = [];
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {"junior": "<p>Finish the six Year 1 story levels. See Story Complete!.</p>", "senior": "<p>Finish the six Year 2 story levels.</p>", "prefect": "<p>Finish the six Year 3 story levels.</p>", "headboy": "<p>Finish the six Year 4 story levels; Story Complete! pops alongside.</p>", "story14": "<p>24 story levels, six per year, played in order. Each is a straightforward run from A to B.</p><p>Seen the films and in a hurry? The source suggests the cheat code <b>n0cut5</b>, which lets you skip cutscenes on a first run. Leave it off if you want the story.</p>", "lessons14": "<p>The main lessons (spells and potions) are part of the story. It should pop when you learn Reducto in Year 4.</p>", "crest1": "<p>All 24 crest pieces across the six Year 1 levels (four per level). Tick them per level in the 100% Guide.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "crest2": "<p>All crest pieces in the Year 2 levels.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "crest3": "<p>All crest pieces in the Year 3 levels.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "crest4": "<p>All crest pieces in the Year 4 levels.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "red14": "<p>Every Red Brick, found in levels and around the hub.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "gold14": "<p>Every Gold Brick. With them all, build the golden portal in the Knockturn Alley shop to open the bonus level.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "sip14": "<p>The student in peril in all 24 levels.</p><p>Students in peril have no detector. Listen for screams and try anything that looks interactive, especially where the detectors show nothing.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "tw14": "<p>True Wizard (a full stud meter) in all 24 levels. With stud multipliers on, the meter fills almost as soon as you start.</p><p>Part of the Years 1-4 100% clean-up: see You're the Best.</p>", "multi14": "<p>With every stud multiplier on (cheat codes or Red Bricks), wander any level for a few seconds and you're past 10 million.</p>", "best14": "<h4>Characters to get first</h4><p>These three plus the trio cover every ability:</p><ul><li><b>Griphook:</b> Year 1, level 1. His token is in the bank once you have Reducto.</li><li><b>Fang:</b> Year 1, level 5 (The Forbidden Forest). Dig in the bottom right of the first area.</li><li><b>Tom Riddle:</b> Year 2, level 6 (The Basilisk). With Griphook, open the safe in the final room.</li></ul><p>You also need someone from every house; Ravenclaw is likely missing, so buy one.</p><h4>Extras to enter</h4><p>Stud multipliers, Character Token Detector, Hogwarts Crest Detector and Gold Brick Detector (codes in Run 2). They point you at nearly everything and pay for it.</p><h4>Levels first</h4><p>Each of the 24 story levels has a stud meter (True Wizard), four house crest pieces, three character tokens and one student in peril.</p><p>The detectors find crests and tokens, but the game won't tell you how many tokens you have in a level, so you may redo some.</p><p>Students in peril have no detector. Listen for screams and try anything that looks interactive, especially where the detectors show nothing.</p><p>When a level's collectables are done you can save and exit; they stay collected.</p><h4>Then the hub</h4><p>Clear the open world after the levels so you can see what's left. Take Tom Riddle, Hermione and Griphook (or another house), using Polyjuice to swap in anyone else. Do Diagon Alley first, then Hogwarts room by room.</p><p>Turn the Hogwarts Crest Detector off once you have every crest; it sometimes points at crests that don't exist.</p><p>Finally, visit every Diagon Alley shop and buy all spells, Red Bricks and characters to reach 100%.</p>", "voldy14": "<p>Three versions to buy, all pricey:</p><ul><li><b>Quirrell:</b> Year 1, level 6 (Face of the Enemy). Use dark magic on the object at the start of the chess room.</li><li><b>Tom Riddle:</b> Year 2, level 6 (The Basilisk). The safe in the back right of the boss room, opened by a key-carrying goblin once the fight has moved on.</li><li><b>Voldemort:</b> with every Gold Brick, build the golden portal in the Knockturn Alley shop. Entering the bonus level gives his token; collect 1 million studs to escape, then buy him (1 million studs).</li></ul>", "quidditch": "<p>Buy all seven: Quidditch Harry, Fred and George, plus Oliver Wood, Katie Bell, Alicia Spinnet and Angelina Johnson. Tick them in the 100% Guide.</p>", "weasleys14": "<p>Seven to buy; Ron is free.</p><ul><li>Arthur: Year 2, level 1.</li><li>Fred and George: Year 3, level 3.</li><li>Ginny: Year 4, level 1.</li><li>Percy: Hogwarts, by Hagrid's hut.</li><li>Molly: the Great Hall.</li></ul>", "animagi": "<p>Five animal-changers: Sirius Black, Remus Lupin, Peter Pettigrew, Rita Skeeter and Professor McGonagall. They turn up on the way to 100%.</p>", "ghost": "<p>In the hub, a Hogwarts ghost leads you to each level or lesson and drops ghost studs as it goes. Walk through them; 500 comes quickly.</p><p><b>Don't ignore them:</b> if you finish the story without 500, you need a new save to see them again.</p>", "ride": "<p>Hop on any ride-able object and run over ten characters, in a level or the hub.</p>", "clock": "<p>Hermione gets the Time-Turner after Year 3. Use her at any grandfather clock; the easiest is on the right of Hagrid's garden.</p><p><img data-img=\"s_clock\" alt=\"Grandfather clock in Hagrid's garden\"></p>", "builder": "<p>In Gringotts, spend Gold Bricks to unlock vault locks. Vaults 2 to 5 and the bonus level each add a \"Become a Builder\" tutorial: placing pieces, raising and lowering land. Finish all four.</p><p><img data-img=\"s_builder\" alt=\"Become a Builder option at a Gringotts vault\"></p>", "fang": "<p>Year 1, The Forbidden Forest (story or Free Play, no purchase needed). Left of the start, a wasp nest keeps spawning wasps; stand still as Fang and attack each one.</p>", "muggle": "<p>Get a Muggle (no wand); tokens are in the Muggle Studies room, through the house door on the stairs. In Free Play take one to The Forbidden Forest and kill ten wasps at the nest left of the start.</p>", "spiders": "<p>Year 2, Follow the Spiders. The giant spider at the end keeps spawning small ones; run around as Ron (always in your party) and kill 20.</p>", "glacius": "<p>Buy Glacius at Wiseacre's Wizarding Equipment (110,000 studs), pick it on the spell wheel and freeze 20 people around Hogwarts: the main hall and the area before the Great Hall are busy.</p>", "boo": "<p>Ghosts can't use magic; their attack spins and freezes anyone close, which counts as a scare. A ghost token is in Year 3's last level, The Dark Tower, just before the student in peril's path. Polyjuice into the ghost and scare 20 students in the foyer or outside the Great Hall.</p>", "snape": "<p>Snape's token: in Hogwarts, from the central classroom area go down to the dungeons and through the door on the right. Get three keys (a Hufflepuff student at the painting, Griphook at the vault, a character with a rune book at the shelf), climb up and open the chest on the far left. Buy him, then in Year 4's The First Task jump into the barrel just left of the start.</p>", "library": "<p>The library is through the door at the top left of the central Hogwarts area. Inside, pause and in Options set the sound to 0 and turn the music off.</p><p><img data-img=\"s_library\" alt=\"Library door, top left of the central area\"></p>", "snare": "<p>Cast Lumos at Devil's Snare (green rings with four floppy tendrils). Normal play won't get you 50, so farm Year 1's Face of the Enemy: the plant room after you calm Fluffy has about five, with two or three more in the next room. Save, quit, re-enter and repeat.</p>", "quick": "<p>Year 1's A Jinxed Broom is the shorter Quidditch level. Skip the opening cutscene, know where you're going (the Fast Magic extra helps) and finish inside five minutes.</p>", "troll": "<p>Either Quirrell works; the Voldemort-form Quirrell is easiest to get (see Dark Wizards). In Free Play, beat the boss at the end of Year 1's Out of the Dungeon as him.</p>", "quirrell": "<p>Buy Voldemort (see Dark Wizards), take him into Year 1's Face of the Enemy in Free Play and fight Quirrell: send his green skulls back and stand next to him to burn him, three times.</p>", "graveyard": "<p>With Voldemort bought, play Year 4's The Dark Lord Returns and in the graveyard hit any Harry with his green spell.</p>", "darktimes": "<p>Finish \"Dark Times\", level 1 of Year 5.</p>", "dafound": "<p>Finish \"Dumbledore's Army\", level 2 of Year 5.</p>", "focus": "<p>Finish \"Focus!\", level 3 of Year 5.</p>", "kreacher": "<p>Finish \"Kreacher Discomforts\", level 4 of Year 5.</p>", "grawp": "<p>Finish \"A Giant Virtuoso\", level 5 of Year 5.</p>", "veil": "<p>Finish \"A Veiled Threat\", level 6 of Year 5.</p>", "year5": "<p>Finish all six Year 5 levels: Dark Times, Dumbledore's Army, Focus!, Kreacher Discomforts, A Giant Virtuoso, A Veiled Threat.</p>", "retire": "<p>Finish \"Out of Retirement\", level 1 of Year 6.</p>", "slug": "<p>Finish \"Just Desserts\", level 2 of Year 6.</p>", "xmas": "<p>Finish \"A Not So Merry Christmas\", level 3 of Year 6.</p>", "love": "<p>Finish \"Love Hurts\", level 4 of Year 6.</p>", "felix": "<p>Finish \"Felix Felicis\", level 5 of Year 6.</p>", "horcrux": "<p>Finish \"Horcrux and the Hand\", level 6 of Year 6.</p>", "year6": "<p>Finish all six Year 6 levels: Out of Retirement, Just Desserts, A Not So Merry Christmas, Love Hurts, Felix Felicis, Horcrux and the Hand.</p>", "seven": "<p>Finish \"The Seven Harrys\", level 1 of Year 7.</p>", "might": "<p>Finish \"Magic is Might\", level 2 of Year 7.</p>", "grave": "<p>Finish \"In Grave Danger\", level 3 of Year 7.</p>", "locket": "<p>Finish \"Sword and Locket\", level 4 of Year 7.</p>", "lovegood": "<p>Finish \"Lovegood's Lunacy\", level 5 of Year 7.</p>", "dobby": "<p>Finish \"DOBBY!\", level 6 of Year 7.</p>", "year7": "<p>Finish all six Year 7 levels: The Seven Harrys, Magic is Might, In Grave Danger, Sword and Locket, Lovegood's Lunacy, DOBBY!.</p>", "thief": "<p>Finish \"The Thief's Downfall\", level 1 of Year 8.</p>", "school": "<p>Finish \"Back to School\", level 2 of Year 8.</p>", "bridges": "<p>Finish \"Burning Bridges\", level 3 of Year 8.</p>", "fiendfyre": "<p>Finish \"Fiendfyre Frenzy\", level 4 of Year 8.</p>", "tears": "<p>Finish \"Snape's Tears\", level 5 of Year 8.</p>", "flaw": "<p>Finish \"The Flaw in the Plan\", level 6 of Year 8.</p>", "year8": "<p>Finish all six Year 8 levels (the game's name for the second half of Year 7): The Thief's Downfall, Back to School, Burning Bridges, Fiendfyre Frenzy, Snape's Tears, The Flaw in the Plan.</p>", "lessons57": "<p>The spell, potion and ability lessons before story levels. All of them are done by the end of the story.</p>", "half": "<p>50% completion. Part of the Years 5-7 100% clean-up: see But… I Am The Chosen One.</p>", "bonus57": "<p>After the 24 story levels, the bonus level entrance is in the Knockturn Alley shop. Collect 1 million studs by breaking and casting on everything.</p><p>Around 940,000, check two things: mushrooms and plants that sprout when you walk over random patches of ground, and a few purple studs along the bottom wall, out of view.</p>", "billion": "<p>1 billion studs in total. With every multiplier on, replaying finished levels (purple studs included) gets there in minutes.</p>", "best57": "<h4>Characters to get first</h4><p>With the trio these cover every ability; the Hogwarts founders join the roster after the story, so no dark wizard is needed.</p><ul><li><b>Arthur Weasley:</b> Year 5, level 1.</li><li><b>Griphook:</b> Year 8, level 1.</li><li><b>Fang:</b> Year 6, level 5.</li></ul><h4>Extras to enter</h4><p>Stud multipliers and the Character Token, Hogwarts Crest and Gold Brick Detectors (codes in Run 4).</p><h4>Levels first</h4><p>Each of the 24 story levels has a stud meter (True Wizard), four house crest pieces, three character tokens and one student in peril.</p><p>Students in peril have no detector. Listen for screams and try anything that looks interactive, especially where the detectors show nothing.</p><p><b>The one awkward crest piece:</b> Year 5, level 2 (Dumbledore's Army). A woman with a \"?\" over her head: take a character with Focus, use it to control her, and have her pick the piece up. The mechanic appears nowhere else.</p><p>When a level's collectables are done you can save and exit; they stay collected.</p><h4>Then the hub</h4><p>Party of Salazar Slytherin, Hermione or Ron, and Griphook, with Polyjuice for anyone else. Do London, then the forest, then Hogwarts room by room.</p><p>Turn the Hogwarts Crest Detector off once you have every crest; it sometimes points at crests that don't exist.</p><p>Finally, buy every spell, Red Brick and character in the Diagon Alley shops.</p>", "da": "<p>Nearly every named non-Slytherin student is in Dumbledore's Army. You need each one and all their variants.</p>", "order": "<p>Almost every good adult wizard is in the Order of the Phoenix. All of them and every variant.</p>", "pets": "<p>Every version of Hermione, Ron, Fred, George, Neville and Lucius Malfoy.</p>", "witch": "<p>Every female character, about half the roster. Just tokens and purchases.</p>", "pyjama": "<p>Eight pyjama variants, mostly around the Hogwarts hub: Harry, Ron, Neville, Ginny, Fred, George, Slughorn and McGonagall. Tick them in the 100% Guide.</p>", "dark57": "<p>Everyone who can use dark magic, in every variant: Voldemort, Tom Riddle, Bellatrix Lestrange, Lucius Malfoy, Wormtail, Fenrir Greyback, Death Eater, Alecto Carrow, Amycus Carrow, Antonin Dolohov, Grindelwald, Scabior, Snatcher, Thorfinn Rowle, Yaxley, Pius Thicknesse and Mrs Black. Most come from the last two years' levels and the forest area.</p>", "deluminator": "<p>Ron gets the Deluminator in Year 7's first level, and the level makes you use it.</p>", "foyer": "<p>Enter the Hogwarts foyer (the central hub room) during Years 7 and 8 or after the story. Easiest in Year 7: in the tent in the woods, use the Marauder's Map to switch to the trio at Hogwarts.</p>", "tent": "<p>In the woods, with Harry and Hermione in the party, attack the radio at the trio's tent and they dance. Story or Free Play.</p>", "sirius": "<p>Year 5's A Veiled Threat. In story you play Sirius; when Bellatrix and Lucius open up for duels in the Veil area, duel Bellatrix and win.</p>", "quibbler": "<p>Use Quibbler dispensers 25 times; the same one can be reused. Year 5, level 2 (Dumbledore's Army) is the suggested spot.</p><p><img data-img=\"s_quibbler\" alt=\"Quibbler dispenser\"></p>", "redcaps": "<p>Red Caps pose as mushrooms and peek out every few seconds. Kill any you see. Two are always in the room after the station on the way to Hogwarts: kill them, ride the train back, return and repeat.</p><p><img data-img=\"s_redcap\" alt=\"Mushrooms where Red Caps hide\"></p>", "waiter": "<p>Neville (Waiter) is by the Astronomy Tower entrance: from the classroom area with the dungeon entrance, go right; use Spectrespecs to build a fan that blows you up to the token. In A Veiled Threat, duel Bellatrix as him in the second Veil area.</p><p><b>Bug:</b> if the Waiter is your only Neville you can't pick him in Free Play. Buy another Neville so you can cycle to him.</p>", "wbox": "<p>Use a Weasley box with each of the nine Weasleys: Ron, Ginny, Fred, George, Arthur, Molly, Charlie, Bill and Percy. If you mixed Weasleys during the story, only Charlie, Bill and Percy may be left. The room before the Great Hall (bottom middle door of the foyer) has a cauldron to switch and a Weasley box in the back left. Tick them in the 100% Guide.</p>", "whatif": "<p>Ten Harry variants. Beside any cauldron, switch to a Harry, switch to Voldemort and hit that Harry with Avada Kedavra, then repeat for the next variant.</p>"};
+
+/* Playthroughs. */
+const RUNS = [{"id": "r1", "game": "y14", "n": "Run 1", "title": "Years 1-4: blind story", "mode": "Story mode", "summary": "Play the 24 levels in order your own way. One thing not to skip: the ghost studs a ghost drops while guiding you around the hub, or Ghostly Treasure needs a new save.", "tasks": [["Collect ghost studs in the hub", "Ghostly Treasure, 500 needed"], ["Ride something into ten people", "Watch Out!"], ["Finish Years 1 to 4", "Story Complete!"]]}, {"id": "r2", "game": "y14", "n": "Run 2", "title": "Years 1-4: Free Play and 100%", "mode": "Free Play · hub", "summary": "Enter the cheat codes, get Griphook, Fang and Tom Riddle, then clear every level and the hub. Buy Voldemort once the Gold Bricks open the bonus level, and use him for the three boss achievements.", "tasks": [["Enter stud multipliers and detectors", "Codes below"], ["Griphook, Fang, Tom Riddle and a Ravenclaw", ""], ["All 24 levels: crests, tokens, student, True Wizard", ""], ["Hub: Diagon Alley, then Hogwarts", ""], ["Gold Bricks, bonus level, Voldemort", "Three boss achievements"], ["Buy everything", "You're the Best"]], "body": [{"box": "cheats"}]}, {"id": "r3", "game": "y57", "n": "Run 3", "title": "Years 5-7: blind story", "mode": "Story mode", "summary": "The 24 levels in order. Lessons and the Deluminator come with the story. While playing Sirius in A Veiled Threat, duel Bellatrix for A Sirius Family Issue.", "tasks": [["Finish Years 5 to 8", "All Was Well"], ["Visit the Hogwarts foyer in Year 7", "Hogwarts has Changed"], ["Duel Bellatrix as Sirius", "A Sirius Family Issue"]]}, {"id": "r4", "game": "y57", "n": "Run 4", "title": "Years 5-7: Free Play and 100%", "mode": "Free Play · hub", "summary": "Same pattern: codes, Arthur, Griphook and Fang, then levels, then London, the forest and Hogwarts. Buying the whole roster ticks the character groups; finish with the odd jobs and the bonus level.", "tasks": [["Enter stud multipliers and detectors", ""], ["Arthur, Griphook and Fang", ""], ["All 24 levels, including the Focus crest in Dumbledore's Army", ""], ["Hub: London, forest, Hogwarts", ""], ["Bonus level", "Collector's Dream"], ["Buy everything", "But… I Am The Chosen One"], ["Odd jobs: Weasley boxes, What If?, Red Caps, Quibblers", ""]], "body": [{"box": "cheats"}]}];
+
+/* Reference boxes. */
+const BOXES = {"cheats": {"title": "Cheat codes", "html": "<p>Enter these from the Extras menu (Years 5-7). The PSN guide says the Years 1-4 codes are basically the same and are entered at Wiseacre's in Diagon Alley; if one is rejected there, check the shop list. Switch each extra on once unlocked.</p><table><thead><tr><th>Extra</th><th>Code</th></tr></thead><tbody><tr><td>Studs ×2</td><td><b>74YKR7</b></td></tr><tr><td>Studs ×4</td><td><b>UWCQHB</b></td></tr><tr><td>Studs ×6</td><td><b>XK9ANE</b></td></tr><tr><td>Studs ×8</td><td><b>HUFV2H</b></td></tr><tr><td>Studs ×10</td><td><b>H8X69Y</b></td></tr><tr><td>Invincibility</td><td><b>QQWC6B</b></td></tr><tr><td>Red Brick Detector</td><td><b>7AD7HE</b></td></tr><tr><td>Hogwarts Crest Detector</td><td><b>TTMC6D</b></td></tr><tr><td>Gold Brick Detector</td><td><b>84QNQN</b></td></tr><tr><td>Character Token Detector</td><td><b>HA79V8</b></td></tr><tr><td>Fast Dig</td><td><b>N6E8JF</b></td></tr><tr><td>Fall Rescue</td><td><b>ZEX7MV</b></td></tr></tbody></table>"}};
+
+/* 100% Guide chapters: by year, then characters. */
+const COLL = [{"key": "y1", "game": "y14", "title": "Year 1", "obj": "Also here: A Jinxed Broom (Quidditch).", "sections": [{"title": "", "items": [{"k": "story", "ach": "junior", "note": "Six story levels."}, {"k": "ach", "ach": "crest1", "note": "Tick crest pieces below."}]}, {"title": "Level 1", "items": [{"key": "c1_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2: Out of the Dungeon", "items": [{"key": "c1_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3", "items": [{"key": "c1_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4", "items": [{"key": "c1_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5: The Forbidden Forest", "items": [{"key": "c1_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: Face of the Enemy", "items": [{"key": "c1_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s1_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w1_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y2", "game": "y14", "title": "Year 2", "obj": "Also here: Follow the Spiders.", "sections": [{"title": "", "items": [{"k": "story", "ach": "senior", "note": "Six story levels."}, {"k": "ach", "ach": "crest2", "note": "Tick crest pieces below."}]}, {"title": "Level 1", "items": [{"key": "c2_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2", "items": [{"key": "c2_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3", "items": [{"key": "c2_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4", "items": [{"key": "c2_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5", "items": [{"key": "c2_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: The Basilisk", "items": [{"key": "c2_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s2_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w2_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y3", "game": "y14", "title": "Year 3", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "prefect", "note": "Six story levels."}, {"k": "ach", "ach": "crest3", "note": "Tick crest pieces below."}]}, {"title": "Level 1", "items": [{"key": "c3_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2", "items": [{"key": "c3_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3", "items": [{"key": "c3_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4", "items": [{"key": "c3_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5", "items": [{"key": "c3_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: The Dark Tower", "items": [{"key": "c3_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s3_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w3_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y4", "game": "y14", "title": "Year 4", "obj": "Also here: The First Task and The Dark Lord Returns.", "sections": [{"title": "", "items": [{"k": "story", "ach": "headboy", "note": "Six story levels."}, {"k": "ach", "ach": "crest4", "note": "Tick crest pieces below."}]}, {"title": "Level 1", "items": [{"key": "c4_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2", "items": [{"key": "c4_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3", "items": [{"key": "c4_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4", "items": [{"key": "c4_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5", "items": [{"key": "c4_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6", "items": [{"key": "c4_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s4_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w4_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "c14", "game": "y14", "title": "Years 1-4 characters", "obj": "Ticking the last one in a set ticks its achievement.", "sections": [{"title": "Gryffindor Quidditch team", "items": [{"k": "ach", "ach": "quidditch", "note": "Seven to buy."}, {"key": "qt_0", "k": "char", "title": "Harry (Quidditch)", "loc": ""}, {"key": "qt_1", "k": "char", "title": "Fred (Quidditch)", "loc": ""}, {"key": "qt_2", "k": "char", "title": "George (Quidditch)", "loc": ""}, {"key": "qt_3", "k": "char", "title": "Oliver Wood", "loc": ""}, {"key": "qt_4", "k": "char", "title": "Katie Bell", "loc": ""}, {"key": "qt_5", "k": "char", "title": "Alicia Spinnet", "loc": ""}, {"key": "qt_6", "k": "char", "title": "Angelina Johnson", "loc": ""}]}, {"title": "Weasleys", "items": [{"k": "ach", "ach": "weasleys14", "note": "Seven to buy."}, {"key": "wz_0", "k": "char", "title": "Ron", "loc": "Free"}, {"key": "wz_1", "k": "char", "title": "Arthur", "loc": "Year 2, level 1"}, {"key": "wz_2", "k": "char", "title": "Fred", "loc": "Year 3, level 3"}, {"key": "wz_3", "k": "char", "title": "George", "loc": "Year 3, level 3"}, {"key": "wz_4", "k": "char", "title": "Ginny", "loc": "Year 4, level 1"}, {"key": "wz_5", "k": "char", "title": "Percy", "loc": "By Hagrid's hut"}, {"key": "wz_6", "k": "char", "title": "Molly", "loc": "Great Hall"}]}, {"title": "Voldemort versions", "items": [{"k": "ach", "ach": "voldy14", "note": "Three to buy."}, {"key": "vd_0", "k": "char", "title": "Quirrell", "loc": "Year 1, Face of the Enemy"}, {"key": "vd_1", "k": "char", "title": "Tom Riddle", "loc": "Year 2, The Basilisk"}, {"key": "vd_2", "k": "char", "title": "Voldemort", "loc": "Bonus level, 1 million studs"}]}, {"title": "Animagi", "items": [{"k": "ach", "ach": "animagi", "note": "Five to unlock."}, {"key": "an_0", "k": "char", "title": "Sirius Black", "loc": ""}, {"key": "an_1", "k": "char", "title": "Remus Lupin", "loc": ""}, {"key": "an_2", "k": "char", "title": "Peter Pettigrew", "loc": ""}, {"key": "an_3", "k": "char", "title": "Rita Skeeter", "loc": ""}, {"key": "an_4", "k": "char", "title": "Professor McGonagall", "loc": ""}]}]}, {"key": "y5", "game": "y57", "title": "Year 5", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "year5", "note": "All six levels."}]}, {"title": "Level 1: Dark Times", "items": [{"k": "story", "ach": "darktimes", "note": "Finish the level."}, {"key": "c5_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2: Dumbledore's Army", "items": [{"k": "story", "ach": "dafound", "note": "Finish the level."}, {"key": "c5_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3: Focus!", "items": [{"k": "story", "ach": "focus", "note": "Finish the level."}, {"key": "c5_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4: Kreacher Discomforts", "items": [{"k": "story", "ach": "kreacher", "note": "Finish the level."}, {"key": "c5_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5: A Giant Virtuoso", "items": [{"k": "story", "ach": "grawp", "note": "Finish the level."}, {"key": "c5_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: A Veiled Threat", "items": [{"k": "story", "ach": "veil", "note": "Finish the level."}, {"key": "c5_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s5_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w5_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y6", "game": "y57", "title": "Year 6", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "year6", "note": "All six levels."}]}, {"title": "Level 1: Out of Retirement", "items": [{"k": "story", "ach": "retire", "note": "Finish the level."}, {"key": "c6_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2: Just Desserts", "items": [{"k": "story", "ach": "slug", "note": "Finish the level."}, {"key": "c6_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3: A Not So Merry Christmas", "items": [{"k": "story", "ach": "xmas", "note": "Finish the level."}, {"key": "c6_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4: Love Hurts", "items": [{"k": "story", "ach": "love", "note": "Finish the level."}, {"key": "c6_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5: Felix Felicis", "items": [{"k": "story", "ach": "felix", "note": "Finish the level."}, {"key": "c6_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: Horcrux and the Hand", "items": [{"k": "story", "ach": "horcrux", "note": "Finish the level."}, {"key": "c6_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s6_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w6_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y7", "game": "y57", "title": "Year 7", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "year7", "note": "All six levels."}]}, {"title": "Level 1: The Seven Harrys", "items": [{"k": "story", "ach": "seven", "note": "Finish the level."}, {"key": "c7_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2: Magic is Might", "items": [{"k": "story", "ach": "might", "note": "Finish the level."}, {"key": "c7_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3: In Grave Danger", "items": [{"k": "story", "ach": "grave", "note": "Finish the level."}, {"key": "c7_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4: Sword and Locket", "items": [{"k": "story", "ach": "locket", "note": "Finish the level."}, {"key": "c7_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5: Lovegood's Lunacy", "items": [{"k": "story", "ach": "lovegood", "note": "Finish the level."}, {"key": "c7_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: DOBBY!", "items": [{"k": "story", "ach": "dobby", "note": "Finish the level."}, {"key": "c7_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s7_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w7_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "y8", "game": "y57", "title": "Year 8 (Year 7, part 2)", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "year8", "note": "All six levels."}]}, {"title": "Level 1: The Thief's Downfall", "items": [{"k": "story", "ach": "thief", "note": "Finish the level."}, {"key": "c8_1", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_1", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_1", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 2: Back to School", "items": [{"k": "story", "ach": "school", "note": "Finish the level."}, {"key": "c8_2", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_2", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_2", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 3: Burning Bridges", "items": [{"k": "story", "ach": "bridges", "note": "Finish the level."}, {"key": "c8_3", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_3", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_3", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 4: Fiendfyre Frenzy", "items": [{"k": "story", "ach": "fiendfyre", "note": "Finish the level."}, {"key": "c8_4", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_4", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_4", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 5: Snape's Tears", "items": [{"k": "story", "ach": "tears", "note": "Finish the level."}, {"key": "c8_5", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_5", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_5", "k": "wizard", "title": "True Wizard", "loc": ""}]}, {"title": "Level 6: The Flaw in the Plan", "items": [{"k": "story", "ach": "flaw", "note": "Finish the level."}, {"key": "c8_6", "k": "crest", "title": "Crest pieces (4)", "loc": ""}, {"key": "s8_6", "k": "student", "title": "Student in peril", "loc": ""}, {"key": "w8_6", "k": "wizard", "title": "True Wizard", "loc": ""}]}]}, {"key": "c57", "game": "y57", "title": "Years 5-7 characters", "obj": "", "sections": [{"title": "Pyjama variants", "items": [{"k": "ach", "ach": "pyjama", "note": "Eight to unlock."}, {"key": "pj_0", "k": "char", "title": "Harry", "loc": ""}, {"key": "pj_1", "k": "char", "title": "Ron", "loc": ""}, {"key": "pj_2", "k": "char", "title": "Neville", "loc": ""}, {"key": "pj_3", "k": "char", "title": "Ginny", "loc": ""}, {"key": "pj_4", "k": "char", "title": "Fred", "loc": ""}, {"key": "pj_5", "k": "char", "title": "George", "loc": ""}, {"key": "pj_6", "k": "char", "title": "Slughorn", "loc": ""}, {"key": "pj_7", "k": "char", "title": "McGonagall", "loc": ""}]}, {"title": "Weasley box, once each", "items": [{"k": "ach", "ach": "wbox", "note": "Nine Weasleys."}, {"key": "wb_0", "k": "char", "title": "Ron", "loc": ""}, {"key": "wb_1", "k": "char", "title": "Ginny", "loc": ""}, {"key": "wb_2", "k": "char", "title": "Fred", "loc": ""}, {"key": "wb_3", "k": "char", "title": "George", "loc": ""}, {"key": "wb_4", "k": "char", "title": "Arthur", "loc": ""}, {"key": "wb_5", "k": "char", "title": "Molly", "loc": ""}, {"key": "wb_6", "k": "char", "title": "Charlie", "loc": ""}, {"key": "wb_7", "k": "char", "title": "Bill", "loc": ""}, {"key": "wb_8", "k": "char", "title": "Percy", "loc": ""}]}, {"title": "Whole-roster groups", "items": [{"k": "ach", "ach": "da", "note": "Students, every variant."}, {"k": "ach", "ach": "order", "note": "Adult good wizards."}, {"k": "ach", "ach": "pets", "note": "Characters with pets."}, {"k": "ach", "ach": "witch", "note": "Female characters."}, {"k": "ach", "ach": "dark57", "note": "Dark magic users."}]}]}, {"key": "odd", "game": "y14", "title": "Years 1-4 odd jobs", "obj": "", "sections": [{"title": "", "items": [{"k": "ach", "ach": "ghost", "note": ""}, {"k": "ach", "ach": "ride", "note": ""}, {"k": "ach", "ach": "clock", "note": ""}, {"k": "ach", "ach": "builder", "note": ""}, {"k": "ach", "ach": "fang", "note": ""}, {"k": "ach", "ach": "muggle", "note": ""}, {"k": "ach", "ach": "spiders", "note": ""}, {"k": "ach", "ach": "glacius", "note": ""}, {"k": "ach", "ach": "boo", "note": ""}, {"k": "ach", "ach": "snape", "note": ""}, {"k": "ach", "ach": "library", "note": ""}, {"k": "ach", "ach": "snare", "note": ""}, {"k": "ach", "ach": "quick", "note": ""}, {"k": "ach", "ach": "troll", "note": ""}, {"k": "ach", "ach": "quirrell", "note": ""}, {"k": "ach", "ach": "graveyard", "note": ""}, {"k": "ach", "ach": "lessons14", "note": ""}, {"k": "ach", "ach": "story14", "note": ""}, {"k": "ach", "ach": "red14", "note": ""}, {"k": "ach", "ach": "gold14", "note": ""}, {"k": "ach", "ach": "sip14", "note": ""}, {"k": "ach", "ach": "tw14", "note": ""}, {"k": "ach", "ach": "multi14", "note": ""}, {"k": "ach", "ach": "best14", "note": ""}]}]}, {"key": "odd57", "game": "y57", "title": "Years 5-7 odd jobs", "obj": "", "sections": [{"title": "", "items": [{"k": "ach", "ach": "lessons57", "note": ""}, {"k": "ach", "ach": "deluminator", "note": ""}, {"k": "ach", "ach": "foyer", "note": ""}, {"k": "ach", "ach": "tent", "note": ""}, {"k": "ach", "ach": "sirius", "note": ""}, {"k": "ach", "ach": "quibbler", "note": ""}, {"k": "ach", "ach": "redcaps", "note": ""}, {"k": "ach", "ach": "waiter", "note": ""}, {"k": "ach", "ach": "whatif", "note": ""}, {"k": "ach", "ach": "half", "note": ""}, {"k": "ach", "ach": "bonus57", "note": ""}, {"k": "ach", "ach": "billion", "note": ""}, {"k": "ach", "ach": "best57", "note": ""}]}]}];
+
+/* Totals that tick an achievement automatically. */
+const AUTO = [{"ach": "crest1", "kind": "crest", "ch": ["y1"], "label": "Year 1 levels with every crest piece"}, {"ach": "crest2", "kind": "crest", "ch": ["y2"], "label": "Year 2 levels with every crest piece"}, {"ach": "crest3", "kind": "crest", "ch": ["y3"], "label": "Year 3 levels with every crest piece"}, {"ach": "crest4", "kind": "crest", "ch": ["y4"], "label": "Year 4 levels with every crest piece"}, {"ach": "sip14", "kind": "student", "part": "y14", "label": "Students rescued"}, {"ach": "tw14", "kind": "wizard", "part": "y14", "label": "True Wizard levels"}, {"ach": "quidditch", "kind": "char", "pre": "qt_", "label": "Quidditch team bought"}, {"ach": "weasleys14", "kind": "char", "pre": "wz_", "label": "Weasleys bought"}, {"ach": "voldy14", "kind": "char", "pre": "vd_", "label": "Voldemort versions bought"}, {"ach": "animagi", "kind": "char", "pre": "an_", "label": "Animagi unlocked"}, {"ach": "pyjama", "kind": "char", "pre": "pj_", "label": "Pyjama variants unlocked"}, {"ach": "wbox", "kind": "char", "pre": "wb_", "label": "Weasleys used a Weasley box"}];
+
+/* Guide images (WebP files in ../img/guides/lego-harry-potter-collection/). */
+const IMGS = {"s_clock": "../img/guides/lego-harry-potter-collection/lego-harry-potter-collection-hagrids-garden-grandfather-clock.webp", "s_builder": "../img/guides/lego-harry-potter-collection/lego-harry-potter-collection-gringotts-become-a-builder.webp", "s_library": "../img/guides/lego-harry-potter-collection/lego-harry-potter-collection-hogwarts-library-door.webp", "s_quibbler": "../img/guides/lego-harry-potter-collection/lego-harry-potter-collection-quibbler-dispenser.webp", "s_redcap": "../img/guides/lego-harry-potter-collection/lego-harry-potter-collection-red-cap-mushrooms.webp"};
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", buggy: "Buggy" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", crest: "Crest", student: "Student", wizard: "True Wizard", char: "Character" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", crest: "Crests", student: "Students", wizard: "True Wizard", char: "Characters" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (src.spoil === true) out.spoil = true;
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings, <span class="spoil"> in guide HTML, sp: "n" | "d" | "g" on achievements */
+const SP = h => `<span class="spoil" tabindex="0">${h}</span>`;
+const nm = a => a.sp === "n" ? SP(esc(a.name)) : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? SP(esc(a.desc)) : esc(a.desc);
+const plain = s => String(s).replace(/\|\|/g, "");
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\|\|(.+?)\|\|/g, (_, x) => SP(x));
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(t);
+}
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+/* PSN guide HTML: button tokens, trophy lists as jump chips, wide tables scroll inside their box */
+function rich(h) {
+  return buttons(h)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${nm(BY_ID[id])}</a>`).join("")}</div>`)
+    .replace(/<(span|div) class="spoil">/g, '<$1 class="spoil" tabindex="0">')
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, "</table></div>");
+}
+/* after inserting guide HTML: tables holding screenshots become labelled cards */
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && i.ch !== undefined && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre)) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre))).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${a.sp === "n" ? "this achievement" : esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button></span>
+      <span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">Each game gets a blind story run, then a Free Play and hub run to 100%. Each run\'s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2 and 4</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">Every year with its six levels (crests, student in peril, True Wizard), then the character sets and odd jobs for each game. Ticking the last item in a set ticks its achievement for you.</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+  document.querySelector("#coll-top .intro").innerHTML = fmt(document.querySelector("#coll-top .intro").textContent);
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${a.sp === "n" ? "this achievement" : esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Collected: ${esc(plain(it.title))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { panel.innerHTML = BY_ID[id].sp ? `<div class="spoil" tabindex="0">${rich(GUIDES[id])}</div>` : rich(GUIDES[id]); panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+/* phone tab bar: slide the highlight under the selected tab */
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+function reveal(e) {
+  const sp = e.target.closest && e.target.closest(".spoil");
+  if (!sp || state.spoil || sp.classList.contains("shown")) return false;
+  e.preventDefault(); e.stopPropagation(); sp.classList.add("shown"); return true;
+}
+mainEl.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoil")) reveal(e); });
+mainEl.addEventListener("click", e => {
+  if (reveal(e)) return;
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.id === "spoilers") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+/* tap a screenshot to see it full size */
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", state.spoil);
+  const b = document.getElementById("spoilers"); if (b) { b.setAttribute("aria-pressed", String(state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers"; }
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm = document.getElementById("no-match"); if (!nm) { nm = document.createElement("p"); nm.id = "no-match"; nm.className = "empty"; document.getElementById("view-ach").appendChild(nm); } nm.hidden = !(query && n === 0); nm.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "powerwash-simulator-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as powerwash-simulator-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a powerwash-simulator-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

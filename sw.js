@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.21";
+const CACHE = "checklists-v1.4.22";
 const FILES = [
   "./",
   "manifest.json",
@@ -118,7 +118,33 @@ const FILES = [
   "img/guides/powerwash-simulator-2/powerwash-simulator-2-home-base-cat-squeak.webp",
   "img/guides/powerwash-simulator-2/powerwash-simulator-2-home-base-cat-ulysses.webp",
   "img/guides/powerwash-simulator-2/powerwash-simulator-2-shooting-gallery-bigfoot-target.webp",
-  "img/guides/powerwash-simulator-2/powerwash-simulator-2-town-floats-mouse.webp"
+  "img/guides/powerwash-simulator-2/powerwash-simulator-2-town-floats-mouse.webp",
+  "img/cards/lego-harry-potter-collection.webp",
+  "img/cards/lego-avengers.webp",
+  "img/cards/lego-marvel-super-heroes.webp",
+  "img/cards/lego-star-wars-skywalker-saga.webp",
+  "img/logos/lego-harry-potter-collection.webp",
+  "img/banners/lego-harry-potter-collection.webp",
+  "img/guides/lego-harry-potter-collection/lego-harry-potter-collection-gringotts-become-a-builder.webp",
+  "img/guides/lego-harry-potter-collection/lego-harry-potter-collection-hagrids-garden-grandfather-clock.webp",
+  "img/guides/lego-harry-potter-collection/lego-harry-potter-collection-hogwarts-library-door.webp",
+  "img/guides/lego-harry-potter-collection/lego-harry-potter-collection-quibbler-dispenser.webp",
+  "img/guides/lego-harry-potter-collection/lego-harry-potter-collection-red-cap-mushrooms.webp",
+  "img/logos/lego-avengers.webp",
+  "img/banners/lego-avengers.webp",
+  "img/logos/lego-marvel-super-heroes.webp",
+  "img/banners/lego-marvel-super-heroes.webp",
+  "img/logos/lego-star-wars-skywalker-saga.webp",
+  "img/banners/lego-star-wars-skywalker-saga.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-galaxy-map.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-gnk-droid.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-minikit.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-missions-tab-trials.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-character-counter.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-kyber-brick-counter.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-pause-level-challenges-counter.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-tie-fighter.webp",
+  "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-upgrades-menu.webp"
 ];
 
 self.addEventListener("install", e => {

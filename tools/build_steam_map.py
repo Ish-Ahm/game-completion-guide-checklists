@@ -47,6 +47,10 @@ GAMES = {
     "lego-incredibles.html": {"appid": 818320, "kind": "sections", "name": "LEGO The Incredibles"},
     "powerwash-simulator.html": {"appid": 1290000, "kind": "sections", "name": "PowerWash Simulator"},
     "powerwash-simulator-2.html": {"appid": 2968420, "kind": "sections", "name": "PowerWash Simulator 2"},
+    "lego-harry-potter-collection.html": {"appid": 2950340, "kind": "sections", "name": "LEGO Harry Potter Collection"},
+    "lego-avengers.html": {"appid": 405310, "kind": "sections", "name": "LEGO Marvel's Avengers"},
+    "lego-marvel-super-heroes.html": {"appid": 249130, "kind": "sections", "name": "LEGO Marvel Super Heroes"},
+    "lego-star-wars-skywalker-saga.html": {"appid": 920210, "kind": "sections", "name": "LEGO Star Wars: The Skywalker Saga"},
 }
 FLAT = {"sot-missables.html"}  # these store { id: true } instead of { got: { id: true } }
 

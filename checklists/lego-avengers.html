@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<title>LEGO Marvel's Avengers 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #0b1118; --bg-2: #0f1620; --card: #141d28; --card-2: #1b2735; --ink: #f1f5f9; --ink-soft: #a9b8c6;
+    --accent: #ff4560; --accent-ink: #1a0306; --gold: #f4b450; --green: #a6c15a; --blue: #6fb6e6; --violet: #c3a6ff; --orange: #ff9a55; --warn: #ff8a8a;
+    --line: rgba(169, 184, 198, .2); --done-bg: rgba(166, 193, 90, .08);
+    --check-line: #3a4a5e; --task-line: #263446; --kbd-bg: #1b2735; --kbd-line: #364659; --header-ink: #edf2f7; --desc-ink: #dbe4ec; --totop-bg: rgba(27, 39, 53, .92);
+    /* from the card: the Avengers logo red on the smoky dark backdrop, Iron Man gold, Hulk green, the arc-reactor blue */
+    --c-base: #ff4560; --c-cm: #f4b450; --c-moe: #a6c15a; --c-bp: #c3a6ff; --c-ds: #6fd6c4; --c-shield: #6fb6e6; --c-antman: #ff9a55;
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(11,10,9,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  /* tabs: top on wide screens, fixed bottom bar on phones */
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: var(--accent-ink); }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); } .tag.buggy { color: var(--violet); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+
+  /* ---- parts: every element with data-p takes its part colour ---- */
+  [data-p="base"] { --pc: var(--c-base); } [data-p="cm"] { --pc: var(--c-cm); } [data-p="moe"] { --pc: var(--c-moe); } [data-p="bp"] { --pc: var(--c-bp); } [data-p="ds"] { --pc: var(--c-ds); } [data-p="shield"] { --pc: var(--c-shield); } [data-p="antman"] { --pc: var(--c-antman); }   
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  /* header: title text shown only until a logo image is embedded */
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds and helpers */
+  .kind.k-ach { color: var(--orange); } .kind.k-story { color: var(--accent); } .kind.k-redbrick { color: var(--warn); } .kind.k-stan { color: var(--blue); } .kind.k-token { color: var(--violet); } .kind.k-minikit { color: var(--green); } .kind.k-truav { color: var(--gold); } .kind.k-hub { color: var(--blue); } .kind.k-char { color: var(--green); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+/* Filter buttons stretch to fill the row; text stays centred with equal padding either side */
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+/* guide screenshots: full width, tap to enlarge; tables that hold screenshots stack as cards */
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight (iOS tab bar style) ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  /* the hub only lifts its "All games" pill over bars touching the bottom edge; this bar floats, so place the pill above it */
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  /* drag the highlight along the bar; it snaps to the nearest tab on release */
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+
+/* spoilers: story text sits behind a bar until tapped; "Show all spoilers" in the settings reveals everything */
+.spoil { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+body:not(.spoilers) .spoil:not(.shown) * { visibility: hidden; }
+div.spoil { display: block; border-radius: 4px; }
+body:not(.spoilers) div.spoil:not(.shown) { position: relative; max-height: 3rem; overflow: hidden; }
+body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: .9rem; font-weight: 600; }
+
+
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/lego-avengers.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/lego-avengers.webp" alt="LEGO Marvel's Avengers" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">LEGO Marvel's Avengers</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 70 achievements: the main game's 40 and the six level packs' 30. A blind story run, Free Play and hub runs for the main game, one run per pack, and a 100% guide that tracks every level's collectables, the hubs and the character sets. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoilers" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names, descriptions and rates from Steam (LEGO Marvel's Avengers, app 405310: 40 for the main game and 5 for each of the six DLC level packs; none ticked, as the Steam page was saved signed out). Strategies and video links come from the PSNProfiles trophy guides by AkiraTheFox and Twisted-GIS (main game) and Twisted-GIS (packs), linked in every section, reworded; videos by Knotty Dude. The PlayStation platinum isn't part of the Steam list.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "lego-avengers-checklist-v1";
+
+/* Game parts, in display order. Colours come from --c-<key> in the CSS. */
+const PARTS = [{"key": "base", "label": "LEGO Marvel's Avengers", "short": "Main game"}, {"key": "cm", "label": "Classic Captain Marvel pack", "short": "Classic Captain Marvel"}, {"key": "moe", "label": "The Masters of Evil pack", "short": "Masters of Evil"}, {"key": "bp", "label": "Classic Black Panther pack", "short": "Black Panther"}, {"key": "ds", "label": "Doctor Strange pack", "short": "Doctor Strange"}, {"key": "shield", "label": "Agents of S.H.I.E.L.D. pack", "short": "S.H.I.E.L.D."}, {"key": "antman", "label": "Ant-Man pack", "short": "Ant-Man"}];
+
+/* Achievement categories. Each achievement object starts id, name, desc, pct (Steam sync reads these). */
+const SECTIONS = [
+{ id: "story", game: "base", title: "Story", src: "https://psnprofiles.com/guide/3901-lego-marvels-avengers-trophy-guide",
+  intro: "15 levels, three of them bonus missions picked from the space map.",
+  items: [
+  { id: "l1", name: "Struck Off The List", desc: "Complete 'Struck Off the List'", pct: 57.7, tags: ["story"], runs: ["r1"] },
+  { id: "l2", name: "A Loki Entrance", desc: "Complete 'A Loki Entrance'", pct: 52.6, tags: ["story"], runs: ["r1"] },
+  { id: "l3", name: "Rail Hydra", desc: "Complete 'Rail Hydra'", pct: 43.2, tags: ["story"], runs: ["r1"] },
+  { id: "l4", name: "Shakespeare in the Park", desc: "Complete 'Shakespeare in the Park'", pct: 40.2, tags: ["story"], runs: ["r1"] },
+  { id: "l5", name: "Helicarrier Havoc", desc: "Complete 'Helicarrier Havoc'", pct: 37.7, tags: ["story"], runs: ["r1"] },
+  { id: "l6", name: "Avengers Assemble", desc: "Complete 'Avengers Assemble'", pct: 35.1, tags: ["story"], runs: ["r1"] },
+  { id: "l7", name: "Earth's Mightiest", desc: "Complete 'Earth's Mightiest'", pct: 35.6, tags: ["story"], runs: ["r1"] },
+  { id: "l8", name: "Lack of Insight", desc: "Complete 'Lack of Insight'", pct: 20.1, tags: ["story"], runs: ["r1"] },
+  { id: "l9", name: "Ready, A.I.M., Fire", desc: "Complete 'Ready A.I.M. Fire'", pct: 19.9, tags: ["story"], runs: ["r1"] },
+  { id: "l10", name: "Lost in the Aether", desc: "Complete 'Lost in the Aether'", pct: 17.7, tags: ["story"], runs: ["r1"] },
+  { id: "l11", name: "No Strings On Me", desc: "Complete 'No Strings On Me'", pct: 30.8, tags: ["story"], runs: ["r1"] },
+  { id: "l12", name: "Anger Management", desc: "Complete 'Anger Management'", pct: 32.5, tags: ["story"], runs: ["r1"] },
+  { id: "l13", name: "Korea Prospects", desc: "Complete 'Korea Prospects'", pct: 27.6, tags: ["story"], runs: ["r1"] },
+  { id: "l14", name: "Rise of Ultron", desc: "Complete 'Rise of Ultron'", pct: 28.1, tags: ["story"], runs: ["r1"] },
+  { id: "l15", name: "Ultron Undone", desc: "Complete 'Ultron Undone'", pct: 28.6, tags: ["story"], runs: ["r1"] },
+  { id: "angry", name: "Always Angry", desc: "Transform from Banner to Hulk", pct: 49.1, tags: ["story"], runs: ["r1"] },
+  { id: "trueav", name: "True Avenger", desc: "Achieve True Avenger in any level", pct: 66.1, tags: [], runs: ["r1"] }
+  ] },
+{ id: "coll", game: "base", title: "100% and collectables", src: "https://psnprofiles.com/guide/3901-lego-marvels-avengers-trophy-guide",
+  intro: "The Free Play and hub grind.",
+  items: [
+  { id: "hundred", name: "I'll Do It Myself", desc: "Witness the 100% Stud Fountain inside Avengers Tower", pct: 5.4, tags: ["collect"], runs: ["r3"] },
+  { id: "comics", name: "Perfect Pannapictagraphist", desc: "Unlock and view all 15 Minikit Comic Pages", pct: 5.2, tags: ["collect"], runs: ["r2"] },
+  { id: "extras", name: "Going Knowhere", desc: "Turn on all Red Brick Extras at the same time", pct: 6.0, tags: ["collect"], runs: ["r3"] },
+  { id: "stan", name: "I Am Iron Stan", desc: "Transform into Stan Lee (Hulkbuster)", pct: 8.3, tags: ["collect"], runs: ["r3"] },
+  { id: "globe", name: "Globe Trotter", desc: "Visit all Hub locations", pct: 6.0, tags: [], runs: ["r3"] },
+  { id: "crimes", name: "You Asked For It", desc: "Stop 10 random crimes in Manhattan during a single session", pct: 11.6, tags: [], runs: ["r3"] }
+  ] },
+{ id: "chars", game: "base", title: "Characters and custom heroes", src: "https://psnprofiles.com/guide/3901-lego-marvels-avengers-trophy-guide",
+  intro: "Mostly 'play as' sets; several need one session.",
+  items: [
+  { id: "create", name: "Create a Super Hero", desc: "Create a Custom Character", pct: 19.4, tags: [], runs: ["r3"] },
+  { id: "worthy", name: "Be Worthy", desc: "Create and play as a Custom Character equipped with Mjolnir", pct: 11.9, tags: [], runs: ["r3"] },
+  { id: "vision", name: "Born Yesterday", desc: "Play as Vision - both playable characters", pct: 16.9, tags: [], runs: ["r3"] },
+  { id: "furyqs", name: "Fast and the Fury Us", desc: "Team-up Nick Fury and Quicksilver", pct: 14.5, tags: [], runs: ["r3"] },
+  { id: "onyourleft", name: "On Your Left", desc: "Play as any version of Falcon and as any version of Cap, while in Washington D.C.", pct: 6.9, tags: [], runs: ["r3"] },
+  { id: "coulsondie", name: "A Magical Place", desc: "Playing as Coulson: die and respawn", pct: 14.0, tags: [], runs: ["r3"] },
+  { id: "killian", name: "Beyond", desc: "Playing as Aldrich Killian: die and respawn", pct: 5.8, tags: [], runs: ["r2"] },
+  { id: "lola", name: "A Funny Thing Happened", desc: "Drive Lola as Agent Coulson", pct: 8.1, tags: [], runs: ["r3"] },
+  { id: "harley", name: "We're Connected", desc: "Play as Harley Keener and Tony Stark in any level other than level 9", pct: 6.8, tags: [], runs: ["r2"] },
+  { id: "lou", name: "A Startling Metamorphosis", desc: "Transform from Lou Ferrigno to Hulk (Lou Ferrigno)", pct: 11.5, tags: [], runs: ["r3"] },
+  { id: "warriors", name: "Warriors Three", desc: "Play as Fandral, Hogun and Volstagg in one sitting", pct: 6.4, tags: [], runs: ["r3"] },
+  { id: "ironman", name: "House Party Protocol", desc: "Play as every Iron Man variant in one session", pct: 6.9, tags: [], runs: ["r3"] },
+  { id: "young", name: "Young Avengers", desc: "Play as: Hawkeye (Kate Bishop), Hulkling, Wiccan, America Chavez and Speed in the same session", pct: 5.6, tags: [], runs: ["r3"] },
+  { id: "giant", name: "Giant-Sized MARVEL", desc: "Grow Ant-Man, Black Goliath, and Fin Fang Foom in one sitting", pct: 6.5, tags: [], runs: ["r3"] },
+  { id: "stiff", name: "Stiff Upper Lip", desc: "Play as Captain Britain, Union Jack, Spitfire, Agent Carter and Mandarin (Trevor Slattery)", pct: 5.5, tags: [], runs: ["r3"] },
+  { id: "moon", name: "Over the Moon", desc: "Play as Moon Knight, Moondragon, Moon Boy in one session", pct: 6.7, tags: [], runs: ["r3"] },
+  { id: "defenders", name: "Defenders", desc: "Play as Iron Fist, Daredevil, Jewel (Jessica Jones) and Luke Cage", pct: 6.5, tags: [], runs: ["r3"] }
+  ] },
+{ id: "cm", game: "cm", title: "Classic Captain Marvel pack", src: "https://psnprofiles.com/guide/4213-lego-marvels-avengers-captain-marvel-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "cm_story", name: "The Enemy Within", desc: "Complete the 'Classic Captain Marvel' level", pct: 10.2, tags: ["story"], runs: ["r_cm"] },
+  { id: "cm_mini", name: "Earth's Mightiest Hero", desc: "Complete the 'Classic Captain Marvel' level with all Minikits unlocked", pct: 4.7, tags: ["collect"], runs: ["r_cm"] },
+  { id: "cm_ta", name: "Carol Corps Candidate", desc: "Complete the 'Classic Captain Marvel' level after achieving True Avenger status", pct: 8.5, tags: [], runs: ["r_cm"] },
+  { id: "cm_x1", name: "Tic Team-Up", desc: "Set both Free Play characters as Tic and Hawkeye (Classic)", pct: 4.9, tags: [], runs: ["r_cm"] },
+  { id: "cm_x2", name: "Skycycle Style", desc: "Fly the Captain Marvel Skycycle as Captain Marvel in the Manhattan hub", pct: 5.4, tags: [], runs: ["r_cm"] }
+  ] },
+{ id: "moe", game: "moe", title: "The Masters of Evil pack", src: "https://psnprofiles.com/guide/4212-lego-marvels-avengers-the-masters-of-evil-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "moe_story", name: "A Sticky Situation", desc: "Complete the 'The Masters of Evil' level", pct: 9.7, tags: ["story"], runs: ["r_moe"] },
+  { id: "moe_mini", name: "Meet The Masters of Evil", desc: "Complete the 'The Masters of Evil' level with all Minikits unlocked", pct: 4.9, tags: ["collect"], runs: ["r_moe"] },
+  { id: "moe_ta", name: "Worthy of a True Zemo", desc: "Complete the 'The Masters of Evil' level after achieving True Avenger status", pct: 7.6, tags: [], runs: ["r_moe"] },
+  { id: "moe_x1", name: "Didn't Odin Banish You Two?", desc: "Set both Free Play characters as the Enchantress and Executioner in the Asgard hub area", pct: 4.9, tags: [], runs: ["r_moe"] },
+  { id: "moe_x2", name: "The Black Knight Lives Again!", desc: "Defeat 20 enemies as the Black Knight (Dane Whitman) during Free Play", pct: 4.5, tags: [], runs: ["r_moe"] }
+  ] },
+{ id: "bp", game: "bp", title: "Classic Black Panther pack", src: "https://psnprofiles.com/guide/4372-lego-marvels-avengers-black-panther-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "bp_story", name: "Who is the Black Panther?", desc: "Complete the 'Classic Black Panther' level", pct: 11.3, tags: ["story"], runs: ["r_bp"] },
+  { id: "bp_mini", name: "The Most Dangerous Man Alive", desc: "Complete the 'Classic Black Panther' level with all Minikits unlocked", pct: 4.8, tags: ["collect"], runs: ["r_bp"] },
+  { id: "bp_ta", name: "King of Wakanda", desc: "Complete the 'Classic Black Panther' level after achieving True Avenger status", pct: 10.4, tags: [], runs: ["r_bp"] },
+  { id: "bp_x1", name: "Quick as a Cat", desc: "Complete any race in the HUB using the Black Panther Skycycle", pct: 4.9, tags: [], runs: ["r_bp"] },
+  { id: "bp_x2", name: "Panther's Rage", desc: "Defeat 20 enemies as Killmonger in the 'Classic Black Panther' level during Free Play", pct: 4.4, tags: [], runs: ["r_bp"] }
+  ] },
+{ id: "ds", game: "ds", title: "Doctor Strange pack", src: "https://psnprofiles.com/guide/4381-lego-marvels-avengers-doctor-strange-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "ds_story", name: "Strange Tales", desc: "Complete the 'All-New All-Different Doctor Strange' level", pct: 11.1, tags: ["story"], runs: ["r_ds"] },
+  { id: "ds_mini", name: "Master of the Mystic Arts", desc: "Complete the 'All-New All-Different Doctor Strange' level with all Minikits unlocked", pct: 4.6, tags: ["collect"], runs: ["r_ds"] },
+  { id: "ds_ta", name: "Sorcerer Supreme", desc: "Complete the 'All-New All-Different Doctor Strange' level after achieving True Avenger status", pct: 8.9, tags: [], runs: ["r_ds"] },
+  { id: "ds_x1", name: "Danger from the Dark Dimension", desc: "Set both Free Play characters as Baron Mordo and Dormammu", pct: 5.9, tags: [], runs: ["r_ds"] },
+  { id: "ds_x2", name: "Voodoo Chilled", desc: "Find a way to freeze Doctor Voodoo during Free Play in any area of the game", pct: 4.9, tags: [], runs: ["r_ds"] }
+  ] },
+{ id: "shield", game: "shield", title: "Agents of S.H.I.E.L.D. pack", src: "https://psnprofiles.com/guide/4405-lego-marvels-avengers-marvels-agents-of-shield-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "shield_story", name: "Afterlife Ambush", desc: "Complete the 'MARVEL's Agents of S.H.I.E.L.D.' level", pct: 9.4, tags: ["story"], runs: ["r_shield"] },
+  { id: "shield_mini", name: "A Part Of Something Bigger", desc: "Complete the 'MARVEL's Agents of S.H.I.E.L.D.' level with all Minikits unlocked", pct: 4.5, tags: ["collect"], runs: ["r_shield"] },
+  { id: "shield_ta", name: "We Are Not 'Agents of Nothing'!", desc: "Complete the 'MARVEL's Agents of S.H.I.E.L.D.' level after achieving True Avenger status", pct: 7.2, tags: [], runs: ["r_shield"] },
+  { id: "shield_x1", name: "I'm Engineering, She's Bio-chem", desc: "Set both Free Play characters as Agent Leo Fitz and Agent Jemma Simmons", pct: 5.2, tags: [], runs: ["r_shield"] },
+  { id: "shield_x2", name: "Just Need You To Drive The Bus", desc: "Fly ''The Bus'' vehicle as Agent Melinda May", pct: 5.0, tags: [], runs: ["r_shield"] }
+  ] },
+{ id: "antman", game: "antman", title: "Ant-Man pack", src: "https://psnprofiles.com/guide/4262-lego-marvels-avengers-marvels-ant-man-dlc-trophy-guide",
+  intro: "One level: Story, then Free Play for minikits. Best after the main game, once you own the stud multipliers and Minikit Finder.",
+  items: [
+  { id: "antman_story", name: "Pick On Someone Your Own Size!", desc: "Complete the 'Ant-Man' level", pct: 7.3, tags: ["story"], runs: ["r_antman"] },
+  { id: "antman_mini", name: "I Know A Guy...", desc: "Complete the 'Ant-Man' level with all Minikits unlocked", pct: 4.3, tags: ["collect"], runs: ["r_antman"] },
+  { id: "antman_ta", name: "Heroes Don't Get Any Bigger", desc: "Complete the 'Ant-Man' level after achieving True Avenger status", pct: 6.4, tags: [], runs: ["r_antman"] },
+  { id: "antman_x1", name: "Tales to Astonish", desc: "Set both Free Play characters as Ant-Man (Hank Pym) and The Wasp (Janet van Dyne)", pct: 5.0, tags: [], runs: ["r_antman"] },
+  { id: "antman_x2", name: "Please Don't Drop Me This Time!", desc: "Ride Ant-Thony as Ant-Man (Scott Lang)", pct: 5.9, tags: [], runs: ["r_antman"] }
+  ] }
+];
+
+/* Achievements already unlocked on Steam when this was made: ticked in a fresh save. */
+const PRE = [];
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {"l1": "<p>Finish level 1, Struck Off The List.</p>", "l2": "<p>Finish level 2, A Loki Entrance.</p>", "l3": "<p>Finish level 3, Rail Hydra.</p>", "l4": "<p>Finish level 4, Shakespeare in the Park.</p>", "l5": "<p>Finish level 5, Helicarrier Havoc.</p>", "l6": "<p>Finish level 6, Avengers Assemble.</p>", "l7": "<p>Finish level 7, Earth's Mightiest.</p>", "l8": "<p>Finish level 8, Lack of Insight. It's a bonus mission: find its icon on the space map.</p>", "l9": "<p>Finish level 9, Ready, A.I.M., Fire. It's a bonus mission: find its icon on the space map.</p>", "l10": "<p>Finish level 10, Lost in the Aether. It's a bonus mission: find its icon on the space map.</p>", "l11": "<p>Finish level 11, No Strings On Me.</p>", "l12": "<p>Finish level 12, Anger Management.</p>", "l13": "<p>Finish level 13, Korea Prospects.</p>", "l14": "<p>Finish level 14, Rise of Ultron.</p>", "l15": "<p>Finish level 15, Ultron Undone.</p>", "angry": "<p>Transform from Bruce Banner into Hulk. The end of level 6 makes you do it.</p>", "trueav": "<p>Fill the yellow stud meter in any level. You'll almost certainly manage it in level 1.</p>", "hundred": "<h4>What 100% needs</h4><p>Every collectable, every Red Brick, character and vehicle bought, and every story level finished with True Avenger. Then switch on the stud fountain in the middle of Avengers Tower.</p><table><thead><tr><th>Collectable</th><th>Count</th><th>Where</th></tr></thead><tbody><tr><td>Minikits</td><td>150</td><td>10 per story level</td></tr><tr><td>Red Bricks</td><td>15 (+3 shop)</td><td>One per level, from The Collector</td></tr><tr><td>Stan Lee in Peril</td><td>35</td><td>One per level, the rest in the hubs (most in Manhattan)</td></tr><tr><td>Character tokens</td><td>156</td><td>45 in levels, 41 in Manhattan, 10 in each other hub</td></tr><tr><td>Vehicle tokens</td><td>40</td><td>Gold-time races: 26 in Manhattan, 2 in each other hub</td></tr><tr><td>Gold Bricks</td><td>250</td><td>80 from level and Stan Lee rewards, 170 in the hubs</td></tr></tbody></table><h4>Characters that cover everything</h4><p>Everyone you need is unlocked by the end of the story, apart from a digger: White Tiger's token is in the South Africa hub.</p><ul><li><b>Captain America:</b> shield switches, shield scanners, acrobatics, deflecting lasers, putting out fires.</li><li><b>Black Widow (Age of Ultron):</b> acrobatics, invisibility, hidden-object scans, electric panels.</li><li><b>Hawkeye:</b> grapple, sonar arrow (glass), heat arrow (gold), exploding arrow (silver).</li><li><b>Quicksilver:</b> super speed, wall running, reinforcements.</li><li><b>Ultimate Ultron:</b> gold-melting laser, fixing broken objects, cosmic objects.</li><li><b>White Tiger</b> (token in the South Africa hub): digging and travelling through holes.</li><li><b>Thor:</b> cracked objects, electric panels.</li><li><b>Vision:</b> mind control, telekinesis, pink holes.</li><li><b>Scarlet Witch:</b> mind control, telekinesis, freak-out.</li><li><b>Iron Man:</b> shield scanners, gold-melting laser.</li></ul><p>Captain Universe solves hidden-object scans automatically, which helps in Free Play.</p><h4>Videos</h4><p><a href=\"https://www.youtube.com/watch?v=t8mupnfMH64\" target=\"_blank\" rel=\"noopener\">All 15 Red Bricks ↗</a> · <a href=\"https://www.youtube.com/playlist?list=PLJGUT0p49W6zh8EQPFpjjnCJWY8PDZ6tV\" target=\"_blank\" rel=\"noopener\">All minikits ↗</a> · <a href=\"https://www.youtube.com/watch?v=jFaQ8acOba8\" target=\"_blank\" rel=\"noopener\">All Stan Lee in Peril ↗</a> · <a href=\"https://www.youtube.com/playlist?list=PLJGUT0p49W6x5ZfFMhRCFw_uIS2QicVhl\" target=\"_blank\" rel=\"noopener\">All character and vehicle tokens ↗</a> · <a href=\"https://www.youtube.com/playlist?list=PLJGUT0p49W6z_dchrpBtPdMg1F6vxGQ9F\" target=\"_blank\" rel=\"noopener\">All Gold Bricks ↗</a></p>", "comics": "<p>All 10 minikits in a level unlock its comic page. With all 15, view them in The Collector's room on the S.H.I.E.L.D. Helicarrier. Buy the Minikit Finder Red Brick first.</p>", "extras": "<p>In each level in Free Play, find The Collector, do his errand (usually fetching an item) and he gives you that level's Red Brick. Buy them all in his room on the Helicarrier (reached from the hub vehicle pads), then switch every Red Brick extra on at once from the pause menu's Extras.</p><p><a href=\"https://www.youtube.com/watch?v=t8mupnfMH64\" target=\"_blank\" rel=\"noopener\">All Red Bricks video ↗</a></p>", "stan": "<p>Rescue all 35 Stan Lees in Peril to unlock Stan Lee (each rescue also gives a Gold Brick). Buy him, play as him and hold the transform button to become the Stan Buster.</p><p><a href=\"https://www.youtube.com/watch?v=jFaQ8acOba8\" target=\"_blank\" rel=\"noopener\">All Stan Lee in Peril video ↗</a></p>", "globe": "<p>Visit every hub in one session; they open as the story goes on. Land, go back to space, pick the next: Manhattan, the Helicarrier, S.H.I.E.L.D. Base, Sokovia, Malibu, Barton Farm, Asgard, Washington D.C. and South Africa.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p>", "crimes": "<p>Stop ten random crimes in Manhattan in one session (don't quit or leave for space). Coulson tells you when one is near and when it's stopped; fly around the centre of the city.</p>", "create": "<p>Character creator: on the Helicarrier, go to the control room, take the left path, then the room ahead and turn right. Do Be Worthy at the same time once the story is done.</p>", "worthy": "<p>After the story, make a custom character with Mjolnir in the creator (see Create a Super Hero) and play as them.</p>", "vision": "<p>Set both Free Play characters to Vision. He's yours after the story.</p>", "furyqs": "<p>In any hub, set Nick Fury and Quicksilver as your pair. Both come with the story.</p>", "onyourleft": "<p>In Washington D.C., set any Captain America and any Falcon as your pair.</p>", "coulsondie": "<p>Die as Agent Coulson (unlocked in the story) and respawn.</p>", "killian": "<p>Aldrich Killian is unlocked in level 9, Ready, A.I.M., Fire, in Free Play. Die as him and respawn.</p>", "lola": "<p>Drive Lola as Agent Coulson. His Manhattan quest has you drive her, or spawn Lola at any vehicle pad.</p>", "harley": "<p>After level 9, play any other level in Free Play with Harley Keener and Tony Stark as your pair.</p>", "lou": "<p>Lou Ferrigno's four Manhattan missions unlock him: Lower East Side, Central Park, south of Times Square, then Central Park again. Hold transform as him.</p>", "warriors": "<p>Play as Fandral, Hogun and Volstagg in one session. Fandral and Volstagg come with level 10, Lost in the Aether; Hogun is in that level in Free Play.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p>", "ironman": "<p>Play as Tony Stark and hold the suit-up button to pick each variant in one session. Mk 38 and Iron Legion don't count. Track them in the 100% Guide.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p><table><thead><tr><th>Variant</th><th>Where</th></tr></thead><tbody><tr><td>Mk1, Mk5, Heartbreaker</td><td>Malibu hub</td></tr><tr><td>Mk6</td><td>Level 4</td></tr><tr><td>Mk7</td><td>Level 6</td></tr><tr><td>Mk16</td><td>Level 11, Free Play</td></tr><tr><td>Mk25</td><td>Helicarrier lab</td></tr><tr><td>Mk40</td><td>Coulson's first Manhattan mission</td></tr><tr><td>Silver Centurion</td><td>Coulson's second Manhattan mission</td></tr><tr><td>Mk42</td><td>Level 9</td></tr><tr><td>Mk43</td><td>Level 1</td></tr><tr><td>Mk45</td><td>Level 15</td></tr><tr><td>Hulkbuster</td><td>Level 12</td></tr><tr><td>Superior Iron Man</td><td>Manhattan, near the Avengers facility</td></tr></tbody></table>", "young": "<p>All five in one session.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p><table><thead><tr><th>Character</th><th>Where</th></tr></thead><tbody><tr><td>Hawkeye (Kate Bishop)</td><td>Barton Farm hub</td></tr><tr><td>Hulkling</td><td>His mission in Sokovia</td></tr><tr><td>Wiccan</td><td>His mission in Manhattan</td></tr><tr><td>America Chavez</td><td>Level 6, Free Play</td></tr><tr><td>Speed</td><td>Lou Ferrigno's third mission, Manhattan</td></tr></tbody></table>", "giant": "<p>Grow each with the transform button in one session.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p><table><thead><tr><th>Character</th><th>Where</th></tr></thead><tbody><tr><td>Ant-Man</td><td>Lou Ferrigno's second mission, Manhattan</td></tr><tr><td>Black Goliath</td><td>South Africa hub</td></tr><tr><td>Fin Fang Foom</td><td>His mission in Manhattan</td></tr></tbody></table>", "stiff": "<p>All five in one session.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p><table><thead><tr><th>Character</th><th>Where</th></tr></thead><tbody><tr><td>Captain Britain</td><td>His mission in Washington D.C.</td></tr><tr><td>Union Jack</td><td>S.H.I.E.L.D. Base hub</td></tr><tr><td>Spitfire</td><td>Sokovia hub</td></tr><tr><td>Agent Carter</td><td>Level 12</td></tr><tr><td>Mandarin (Trevor Slattery)</td><td>His mission in Malibu</td></tr></tbody></table>", "moon": "<p>All three in one session.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p><table><thead><tr><th>Character</th><th>Where</th></tr></thead><tbody><tr><td>Moon Knight</td><td>His mission in Manhattan</td></tr><tr><td>Moondragon</td><td>South Africa hub</td></tr><tr><td>Moon Boy</td><td>His mission at Barton Farm</td></tr></tbody></table>", "defenders": "<p>Iron Fist, Daredevil, Jewel (Jessica Jones) and Luke Cage each have a mission in Manhattan. Play as all four in one session.</p><p>\"One session\" means without going back to the main menu or quitting; changing hubs or entering levels is fine. If the character select won't open in a hub, visit a vehicle pad and choose Characters once.</p>", "cm_story": "<p>Finish the Classic Captain Marvel level in Story mode.</p>", "cm_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=4fRpj_MHoM4\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "cm_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "cm_x1": "<p>Set Tic (comes with the pack) and Hawkeye (Classic) (unlocked by the story) as your pair.</p>", "cm_x2": "<p>In Manhattan, as Captain Marvel, spawn the Captain Marvel Skycycle at the Central Park vehicle pad and fly it.</p>", "moe_story": "<p>Finish the The Masters of Evil level in Story mode.</p>", "moe_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=FZQeUpWm-2w\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "moe_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "moe_x1": "<p>After the level's story, go to Asgard and set the Enchantress and the Executioner as your pair.</p>", "moe_x2": "<p>Replay the level in Free Play as the Black Knight (Dane Whitman) and defeat 20 enemies.</p>", "bp_story": "<p>Finish the Classic Black Panther level in Story mode.</p>", "bp_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=IYbRFqa44D4\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "bp_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "bp_x1": "<p>Spawn the Black Panther Skycycle at any red vehicle pad and finish any hub race inside the time limit (you don't have to win). It's twitchy to steer.</p>", "bp_x2": "<p>In Free Play of the level, defeat 20 enemies as Killmonger.</p>", "ds_story": "<p>Finish the All-New All-Different Doctor Strange level in Story mode.</p>", "ds_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=bJTH5BMcdW4\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "ds_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "ds_x1": "<p>Set Baron Mordo and Dormammu (both come with the pack) as your pair, anywhere.</p>", "ds_x2": "<p>In a hub, set Doctor Voodoo and Loki (or anyone who can freeze) as your pair, then as Loki aim the freeze at Doctor Voodoo.</p>", "shield_story": "<p>Finish the MARVEL's Agents of S.H.I.E.L.D. level in Story mode.</p>", "shield_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=DKeb-8M4xE4\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "shield_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "shield_x1": "<p>Set Agent Leo Fitz and Agent Jemma Simmons (both come with the pack) as your pair.</p>", "shield_x2": "<p>As Agent Melinda May, spawn The Bus at a red vehicle pad (Central Park has one) and fly it.</p>", "antman_story": "<p>Finish the Ant-Man level in Story mode.</p>", "antman_mini": "<p>Ten minikits in Free Play. Buy the Minikit Finder Red Brick first. Stan Lee isn't needed.</p><p><a href=\"https://www.youtube.com/watch?v=-UiGGuQITuk\" target=\"_blank\" rel=\"noopener\">Minikit video ↗</a></p>", "antman_ta": "<p>With your stud multiplier Red Bricks on, the meter fills within seconds.</p>", "antman_x1": "<p>Set Ant-Man (Hank Pym) and The Wasp (Janet van Dyne) as your pair.</p>", "antman_x2": "<p>Set Ant-Man (Scott Lang) and Ant-Thony as your pair, then as Scott walk up to Ant-Thony and press interact to ride.</p>"};
+
+/* Playthroughs. */
+const RUNS = [{"id": "r1", "game": "base", "n": "Run 1", "title": "Blind story", "mode": "Story mode", "summary": "Play the 15 levels your own way. Levels 8 to 10 are bonus missions chosen on the space map, so look for their icons.", "tasks": [["All 15 story levels", ""], ["Levels 8, 9 and 10 from the space map", ""]], "body": [{"box": "savers"}]}, {"id": "r2", "game": "base", "n": "Run 2", "title": "Free Play levels", "mode": "Free Play", "summary": "Replay all 15 levels: Red Brick from The Collector, Stan Lee, three character tokens, ten minikits and True Avenger in each. Get the level-only unlocks too, and buy the 2× studs and Minikit Finder bricks early.", "tasks": [["Level 1: 2× studs Red Brick, then buy it", ""], ["Buy the Minikit Finder and Stan Lee Finder once unlocked", ""], ["Every level: Red Brick, Stan Lee, tokens, minikits, True Avenger", ""], ["Free Play unlocks: America Chavez (6), Killian (9), Hogun (10), Mk16 (11)", ""], ["Die as Killian; Harley and Tony outside level 9", "Beyond, We're Connected"], ["View all 15 comics", "Perfect Pannapictagraphist"]], "body": [{"box": "savers"}, {"box": "studs"}]}, {"id": "r3", "game": "base", "n": "Run 3", "title": "Hubs and 100%", "mode": "Open world", "summary": "Buy the helpful Red Bricks, then clear each hub: gold bricks, tokens, gold-time races, Stan Lee and the character missions. Do the one-session character sets once everyone is unlocked, buy everything, and switch on the stud fountain.", "tasks": [["Clear every hub", ""], ["Character missions (Lou Ferrigno, Coulson and others)", ""], ["All hubs in one session", "Globe Trotter"], ["Ten crimes in Manhattan in one session", "You Asked For It"], ["One-session sets: Iron Man, Young Avengers, Stiff Upper Lip, Moon, Giant-Sized, Warriors Three", ""], ["Buy everything, all Red Bricks on, stud fountain", ""]], "body": [{"box": "savers"}]}, {"id": "r_cm", "game": "cm", "n": "Pack 1", "title": "Classic Captain Marvel", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}, {"id": "r_moe", "game": "moe", "n": "Pack 2", "title": "The Masters of Evil", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}, {"id": "r_bp", "game": "bp", "n": "Pack 3", "title": "Classic Black Panther", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}, {"id": "r_ds", "game": "ds", "n": "Pack 4", "title": "Doctor Strange", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}, {"id": "r_shield", "game": "shield", "n": "Pack 5", "title": "Agents of S.H.I.E.L.D.", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}, {"id": "r_antman", "game": "antman", "n": "Pack 6", "title": "Ant-Man", "mode": "Story · Free Play", "summary": "Story first (the level is new, so play it blind), then Free Play for the minikits and the two character extras.", "tasks": [["Switch on the multipliers and Minikit Finder", ""], ["Story mode", ""], ["Free Play: ten minikits and True Avenger", ""], ["The two extras", ""]], "body": [{"box": "savers"}]}];
+
+/* Reference boxes. */
+const BOXES = {"savers": {"title": "Time savers: studs and collectables", "html": "<h4>Studs</h4><p><b>2× studs Red Brick:</b> collect it from The Collector in level 1 (Free Play) and buy it for 1 million studs in his room on the Helicarrier. Buy every other multiplier as soon as it unlocks.</p><p><b>Switch them on:</b> bought Red Bricks only work once switched on under Extras in the pause menu.</p><p><b>Fastest farm:</b> start level 15, Ultron Undone. The opening on-rails flight spawns enemies forever as long as you don't push the container. Hold fire, sweep up and down, then pause, Exit Level, Save &amp; Exit; the studs stay without finishing the level.</p><h4>Collectables</h4><p><b>Buy the finders first:</b> the Minikit Finder before minikit hunting, and the Stan Lee Finder for the rescues. Do the levels in Free Play before the hubs, because their Red Bricks make the hubs much quicker.</p><p><b>Captain Universe</b> solves hidden-object scans automatically in Free Play.</p><p><b>Hub character select won't open?</b> Go to a vehicle pad, choose Characters once, and it works normally after that.</p><p><b>DLC packs:</b> with the multipliers on, True Avenger fills within seconds, and the Minikit Finder points out all ten minikits.</p>"}, "studs": {"title": "True Avenger targets", "html": "<p>Stud total needed in each level for True Avenger. With the multipliers on, you'll pass these without trying.</p><table><thead><tr><th>Level</th><th>True Avenger</th></tr></thead><tbody><tr><td>1. Struck Off The List</td><td>150,000</td></tr><tr><td>2. A Loki Entrance</td><td>100,000</td></tr><tr><td>3. Rail Hydra</td><td>200,000</td></tr><tr><td>4. Shakespeare in the Park</td><td>150,000</td></tr><tr><td>5. Helicarrier Havoc</td><td>140,000</td></tr><tr><td>6. Avengers Assemble</td><td>160,000</td></tr><tr><td>7. Earth's Mightiest</td><td>150,000</td></tr><tr><td>8. Lack of Insight</td><td>80,000</td></tr><tr><td>9. Ready, A.I.M., Fire</td><td>100,000</td></tr><tr><td>10. Lost in the Aether</td><td>160,000</td></tr><tr><td>11. No Strings On Me</td><td>170,000</td></tr><tr><td>12. Anger Management</td><td>80,000</td></tr><tr><td>13. Korea Prospects</td><td>140,000</td></tr><tr><td>14. Rise of Ultron</td><td>120,000</td></tr><tr><td>15. Ultron Undone</td><td>260,000</td></tr></tbody></table>"}};
+
+/* 100% Guide chapters: levels, hubs, character sets, then each pack. */
+const COLL = [{"key": "levels", "game": "base", "title": "Story levels", "obj": "Each level: Red Brick, Stan Lee, 3 tokens, 10 minikits, True Avenger.", "sections": [{"title": "", "items": [{"k": "story", "ach": "angry", "note": "End of level 6."}, {"k": "ach", "ach": "trueav", "note": "Any level."}, {"k": "ach", "ach": "comics", "note": "All minikits, then view the comics."}]}, {"title": "1. Struck Off The List", "items": [{"k": "story", "ach": "l1", "note": "Story."}, {"key": "rb_l1", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l1", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l1", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l1", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l1", "k": "truav", "title": "True Avenger", "loc": "150,000 studs · Unlocks: Mk43 Iron Man; 2× studs Red Brick", "html": "<p><a href=\"https://www.youtube.com/watch?v=a-JX_RplaJk&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "2. A Loki Entrance", "items": [{"k": "story", "ach": "l2", "note": "Story."}, {"key": "rb_l2", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l2", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l2", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l2", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l2", "k": "truav", "title": "True Avenger", "loc": "100,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=-YQV2FDfBfw&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "3. Rail Hydra", "items": [{"k": "story", "ach": "l3", "note": "Story."}, {"key": "rb_l3", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l3", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l3", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l3", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l3", "k": "truav", "title": "True Avenger", "loc": "200,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=DNp-79OUAAg&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "4. Shakespeare in the Park", "items": [{"k": "story", "ach": "l4", "note": "Story."}, {"key": "rb_l4", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l4", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l4", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l4", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l4", "k": "truav", "title": "True Avenger", "loc": "150,000 studs · Unlocks: Mk6 Iron Man", "html": "<p><a href=\"https://www.youtube.com/watch?v=vxiCykGZTD8&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "5. Helicarrier Havoc", "items": [{"k": "story", "ach": "l5", "note": "Story."}, {"key": "rb_l5", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l5", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l5", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l5", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l5", "k": "truav", "title": "True Avenger", "loc": "140,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=ke-Nztg10AQ&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "6. Avengers Assemble", "items": [{"k": "story", "ach": "l6", "note": "Story."}, {"key": "rb_l6", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l6", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l6", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l6", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l6", "k": "truav", "title": "True Avenger", "loc": "160,000 studs · Unlocks: Mk7 Iron Man; America Chavez (Free Play)", "html": "<p><a href=\"https://www.youtube.com/watch?v=76Ru4mTQ3xA&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "7. Earth's Mightiest", "items": [{"k": "story", "ach": "l7", "note": "Story."}, {"key": "rb_l7", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l7", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l7", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l7", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l7", "k": "truav", "title": "True Avenger", "loc": "150,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=cTNqiwKVuy4&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "8. Lack of Insight", "items": [{"k": "story", "ach": "l8", "note": "Story. Space-map bonus mission."}, {"key": "rb_l8", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l8", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l8", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l8", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l8", "k": "truav", "title": "True Avenger", "loc": "80,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=YDIKdRpedOA&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "9. Ready, A.I.M., Fire", "items": [{"k": "story", "ach": "l9", "note": "Story. Space-map bonus mission."}, {"key": "rb_l9", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l9", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l9", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l9", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l9", "k": "truav", "title": "True Avenger", "loc": "100,000 studs · Unlocks: Mk42 Iron Man; Aldrich Killian (Free Play)", "html": "<p><a href=\"https://www.youtube.com/watch?v=G4VyeP_cBzo&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "10. Lost in the Aether", "items": [{"k": "story", "ach": "l10", "note": "Story. Space-map bonus mission."}, {"key": "rb_l10", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l10", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l10", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l10", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l10", "k": "truav", "title": "True Avenger", "loc": "160,000 studs · Unlocks: Fandral, Volstagg; Hogun (Free Play)", "html": "<p><a href=\"https://www.youtube.com/watch?v=LwhEkbOBL6k&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "11. No Strings On Me", "items": [{"k": "story", "ach": "l11", "note": "Story."}, {"key": "rb_l11", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l11", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l11", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l11", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l11", "k": "truav", "title": "True Avenger", "loc": "170,000 studs · Unlocks: Mk16 Iron Man (Free Play)", "html": "<p><a href=\"https://www.youtube.com/watch?v=E0IrsWET0VA&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "12. Anger Management", "items": [{"k": "story", "ach": "l12", "note": "Story."}, {"key": "rb_l12", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l12", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l12", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l12", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l12", "k": "truav", "title": "True Avenger", "loc": "80,000 studs · Unlocks: Hulkbuster, Agent Carter", "html": "<p><a href=\"https://www.youtube.com/watch?v=7al1i6zM6ZI&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "13. Korea Prospects", "items": [{"k": "story", "ach": "l13", "note": "Story."}, {"key": "rb_l13", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l13", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l13", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l13", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l13", "k": "truav", "title": "True Avenger", "loc": "140,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=MeeKMsiGBuE&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "14. Rise of Ultron", "items": [{"k": "story", "ach": "l14", "note": "Story."}, {"key": "rb_l14", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l14", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l14", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l14", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l14", "k": "truav", "title": "True Avenger", "loc": "120,000 studs", "html": "<p><a href=\"https://www.youtube.com/watch?v=PECSji1tZMo&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}, {"title": "15. Ultron Undone", "items": [{"k": "story", "ach": "l15", "note": "Story."}, {"key": "rb_l15", "k": "redbrick", "title": "Red Brick", "loc": "From The Collector"}, {"key": "sl_l15", "k": "stan", "title": "Stan Lee in Peril", "loc": ""}, {"key": "tk_l15", "k": "token", "title": "Character tokens (3)", "loc": ""}, {"key": "mk_l15", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_l15", "k": "truav", "title": "True Avenger", "loc": "260,000 studs · Unlocks: Mk45 Iron Man", "html": "<p><a href=\"https://www.youtube.com/watch?v=-vxZXbhcU6A&list=PLYpDU5ElRBfnfD9CTgCthE8crV_EF3SGE\" target=\"_blank\" rel=\"noopener\">Free Play video ↗</a></p>"}]}]}, {"key": "hubs", "game": "base", "title": "Hubs", "obj": "Tick a hub once its gold bricks, tokens, races and Stan Lee are done.", "sections": [{"title": "", "items": [{"key": "hub_0", "k": "hub", "title": 0, "loc": ""}, {"key": "hub_1", "k": "hub", "title": 1, "loc": ""}, {"key": "hub_2", "k": "hub", "title": 2, "loc": ""}, {"key": "hub_3", "k": "hub", "title": 3, "loc": ""}, {"key": "hub_4", "k": "hub", "title": 4, "loc": ""}, {"key": "hub_5", "k": "hub", "title": 5, "loc": ""}, {"key": "hub_6", "k": "hub", "title": 6, "loc": ""}, {"key": "hub_7", "k": "hub", "title": 7, "loc": ""}, {"key": "hub_8", "k": "hub", "title": 8, "loc": ""}, {"k": "ach", "ach": "globe", "note": "All in one session."}, {"k": "ach", "ach": "crimes", "note": "Manhattan, one session."}, {"k": "ach", "ach": "stan", "note": "All 35 rescues, then transform."}, {"k": "ach", "ach": "extras", "note": "Buy and switch on every Red Brick."}, {"k": "ach", "ach": "hundred", "note": "Stud fountain in Avengers Tower."}]}]}, {"key": "sets", "game": "base", "title": "Character sets", "obj": "Ticks mean unlocked; most sets still need playing in one session.", "sections": [{"title": "Iron Man variants", "items": [{"k": "ach", "ach": "ironman", "note": "One session."}, {"key": "im_0", "k": "char", "title": "Mk1", "loc": "Malibu hub"}, {"key": "im_1", "k": "char", "title": "Mk5", "loc": "Malibu hub"}, {"key": "im_2", "k": "char", "title": "Heartbreaker", "loc": "Malibu hub"}, {"key": "im_3", "k": "char", "title": "Mk6", "loc": "Level 4"}, {"key": "im_4", "k": "char", "title": "Mk7", "loc": "Level 6"}, {"key": "im_5", "k": "char", "title": "Mk16", "loc": "Level 11, Free Play"}, {"key": "im_6", "k": "char", "title": "Mk25", "loc": "Helicarrier lab"}, {"key": "im_7", "k": "char", "title": "Mk40", "loc": "Coulson mission 1"}, {"key": "im_8", "k": "char", "title": "Silver Centurion", "loc": "Coulson mission 2"}, {"key": "im_9", "k": "char", "title": "Mk42", "loc": "Level 9"}, {"key": "im_10", "k": "char", "title": "Mk43", "loc": "Level 1"}, {"key": "im_11", "k": "char", "title": "Mk45", "loc": "Level 15"}, {"key": "im_12", "k": "char", "title": "Hulkbuster", "loc": "Level 12"}, {"key": "im_13", "k": "char", "title": "Superior Iron Man", "loc": "Manhattan, Avengers facility"}]}, {"title": "Young Avengers", "items": [{"k": "ach", "ach": "young", "note": "One session."}, {"key": "ya_0", "k": "char", "title": "Hawkeye (Kate Bishop)", "loc": "Barton Farm"}, {"key": "ya_1", "k": "char", "title": "Hulkling", "loc": "Sokovia mission"}, {"key": "ya_2", "k": "char", "title": "Wiccan", "loc": "Manhattan mission"}, {"key": "ya_3", "k": "char", "title": "America Chavez", "loc": "Level 6, Free Play"}, {"key": "ya_4", "k": "char", "title": "Speed", "loc": "Lou Ferrigno mission 3"}]}, {"title": "Stiff Upper Lip", "items": [{"k": "ach", "ach": "stiff", "note": "One session."}, {"key": "su_0", "k": "char", "title": "Captain Britain", "loc": "Washington D.C. mission"}, {"key": "su_1", "k": "char", "title": "Union Jack", "loc": "S.H.I.E.L.D. Base"}, {"key": "su_2", "k": "char", "title": "Spitfire", "loc": "Sokovia"}, {"key": "su_3", "k": "char", "title": "Agent Carter", "loc": "Level 12"}, {"key": "su_4", "k": "char", "title": "Mandarin (Trevor Slattery)", "loc": "Malibu mission"}]}, {"title": "Over the Moon", "items": [{"k": "ach", "ach": "moon", "note": "One session."}, {"key": "mo_0", "k": "char", "title": "Moon Knight", "loc": "Manhattan mission"}, {"key": "mo_1", "k": "char", "title": "Moondragon", "loc": "South Africa"}, {"key": "mo_2", "k": "char", "title": "Moon Boy", "loc": "Barton Farm mission"}]}, {"title": "Giant-Sized", "items": [{"k": "ach", "ach": "giant", "note": "One session."}, {"key": "gs_0", "k": "char", "title": "Ant-Man", "loc": "Lou Ferrigno mission 2"}, {"key": "gs_1", "k": "char", "title": "Black Goliath", "loc": "South Africa"}, {"key": "gs_2", "k": "char", "title": "Fin Fang Foom", "loc": "Manhattan mission"}]}, {"title": "Warriors Three", "items": [{"k": "ach", "ach": "warriors", "note": "One session."}, {"key": "w3_0", "k": "char", "title": "Fandral", "loc": "Level 10"}, {"key": "w3_1", "k": "char", "title": "Hogun", "loc": "Level 10, Free Play"}, {"key": "w3_2", "k": "char", "title": "Volstagg", "loc": "Level 10"}]}, {"title": "Defenders", "items": [{"k": "ach", "ach": "defenders", "note": "One session."}, {"key": "df_0", "k": "char", "title": "Iron Fist", "loc": "Manhattan mission"}, {"key": "df_1", "k": "char", "title": "Daredevil", "loc": "Manhattan mission"}, {"key": "df_2", "k": "char", "title": "Jewel (Jessica Jones)", "loc": "Manhattan mission"}, {"key": "df_3", "k": "char", "title": "Luke Cage", "loc": "Manhattan mission"}]}, {"title": "Pairs and one-offs", "items": [{"k": "ach", "ach": "vision", "note": ""}, {"k": "ach", "ach": "furyqs", "note": ""}, {"k": "ach", "ach": "onyourleft", "note": ""}, {"k": "ach", "ach": "coulsondie", "note": ""}, {"k": "ach", "ach": "killian", "note": ""}, {"k": "ach", "ach": "lola", "note": ""}, {"k": "ach", "ach": "harley", "note": ""}, {"k": "ach", "ach": "lou", "note": ""}, {"k": "ach", "ach": "create", "note": ""}, {"k": "ach", "ach": "worthy", "note": ""}]}]}, {"key": "cm", "game": "cm", "title": "Classic Captain Marvel pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "cm_story", "note": "Story."}, {"key": "mk_cm", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_cm", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "cm_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "cm_ta", "note": "True Avenger."}, {"k": "ach", "ach": "cm_x1", "note": ""}, {"k": "ach", "ach": "cm_x2", "note": ""}]}]}, {"key": "moe", "game": "moe", "title": "The Masters of Evil pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "moe_story", "note": "Story."}, {"key": "mk_moe", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_moe", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "moe_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "moe_ta", "note": "True Avenger."}, {"k": "ach", "ach": "moe_x1", "note": ""}, {"k": "ach", "ach": "moe_x2", "note": ""}]}]}, {"key": "bp", "game": "bp", "title": "Classic Black Panther pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "bp_story", "note": "Story."}, {"key": "mk_bp", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_bp", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "bp_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "bp_ta", "note": "True Avenger."}, {"k": "ach", "ach": "bp_x1", "note": ""}, {"k": "ach", "ach": "bp_x2", "note": ""}]}]}, {"key": "ds", "game": "ds", "title": "Doctor Strange pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "ds_story", "note": "Story."}, {"key": "mk_ds", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_ds", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "ds_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "ds_ta", "note": "True Avenger."}, {"k": "ach", "ach": "ds_x1", "note": ""}, {"k": "ach", "ach": "ds_x2", "note": ""}]}]}, {"key": "shield", "game": "shield", "title": "Agents of S.H.I.E.L.D. pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "shield_story", "note": "Story."}, {"key": "mk_shield", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_shield", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "shield_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "shield_ta", "note": "True Avenger."}, {"k": "ach", "ach": "shield_x1", "note": ""}, {"k": "ach", "ach": "shield_x2", "note": ""}]}]}, {"key": "antman", "game": "antman", "title": "Ant-Man pack", "obj": "", "sections": [{"title": "", "items": [{"k": "story", "ach": "antman_story", "note": "Story."}, {"key": "mk_antman", "k": "minikit", "title": "Minikits (10)", "loc": ""}, {"key": "ta_antman", "k": "truav", "title": "True Avenger", "loc": ""}, {"k": "ach", "ach": "antman_mini", "note": "All ten minikits."}, {"k": "ach", "ach": "antman_ta", "note": "True Avenger."}, {"k": "ach", "ach": "antman_x1", "note": ""}, {"k": "ach", "ach": "antman_x2", "note": ""}]}]}];
+
+/* Totals that tick an achievement automatically. */
+const AUTO = [];
+
+/* Guide images (WebP files in ../img/guides/lego-avengers/). */
+const IMGS = {};
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", buggy: "Buggy" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", redbrick: "Red Brick", stan: "Stan Lee", token: "Tokens", minikit: "Minikits", truav: "True Avenger", hub: "Hub", char: "Character" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", redbrick: "Red Bricks", stan: "Stan Lee", token: "Tokens", minikit: "Minikits", truav: "True Avenger", hub: "Hubs", char: "Characters" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (src.spoil === true) out.spoil = true;
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings, <span class="spoil"> in guide HTML, sp: "n" | "d" | "g" on achievements */
+const SP = h => `<span class="spoil" tabindex="0">${h}</span>`;
+const nm = a => a.sp === "n" ? SP(esc(a.name)) : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? SP(esc(a.desc)) : esc(a.desc);
+const plain = s => String(s).replace(/\|\|/g, "");
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\|\|(.+?)\|\|/g, (_, x) => SP(x));
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(t);
+}
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+/* PSN guide HTML: button tokens, trophy lists as jump chips, wide tables scroll inside their box */
+function rich(h) {
+  return buttons(h)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${nm(BY_ID[id])}</a>`).join("")}</div>`)
+    .replace(/<(span|div) class="spoil">/g, '<$1 class="spoil" tabindex="0">')
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<\/table>/g, "</table></div>");
+}
+/* after inserting guide HTML: tables holding screenshots become labelled cards */
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && i.ch !== undefined && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre)) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => [].concat(rule.kind).includes(i.k) && (!rule.ch || rule.ch.includes(i.ch)) && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && (!rule.pre || String(i.key || "").startsWith(rule.pre))).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${a.sp === "n" ? "this achievement" : esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button></span>
+      <span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">Main game: a blind story, then Free Play levels, then the hubs and 100%. Then one short run per level pack, best once you own the stud multipliers and Minikit Finder. Each run\'s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2, 3 and the packs</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">Every story level with its Red Brick, Stan Lee, tokens, minikits and True Avenger target, then the hubs, the character sets (with where to unlock each) and the six packs.</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+  document.querySelector("#coll-top .intro").innerHTML = fmt(document.querySelector("#coll-top .intro").textContent);
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${a.sp === "n" ? "this achievement" : esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Collected: ${esc(plain(it.title))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { panel.innerHTML = BY_ID[id].sp ? `<div class="spoil" tabindex="0">${rich(GUIDES[id])}</div>` : rich(GUIDES[id]); panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+/* phone tab bar: slide the highlight under the selected tab */
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+function reveal(e) {
+  const sp = e.target.closest && e.target.closest(".spoil");
+  if (!sp || state.spoil || sp.classList.contains("shown")) return false;
+  e.preventDefault(); e.stopPropagation(); sp.classList.add("shown"); return true;
+}
+mainEl.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("spoil")) reveal(e); });
+mainEl.addEventListener("click", e => {
+  if (reveal(e)) return;
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.id === "spoilers") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+/* tap a screenshot to see it full size */
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", state.spoil);
+  const b = document.getElementById("spoilers"); if (b) { b.setAttribute("aria-pressed", String(state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers"; }
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm = document.getElementById("no-match"); if (!nm) { nm = document.createElement("p"); nm.id = "no-match"; nm.className = "empty"; document.getElementById("view-ach").appendChild(nm); } nm.hidden = !(query && n === 0); nm.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "powerwash-simulator-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as powerwash-simulator-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a powerwash-simulator-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

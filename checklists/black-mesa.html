@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0d">
+<title>Black Mesa 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #0b0c0d; --bg-2: #131517; --card: #181a1d; --card-2: #212428; --ink: #ece8e2; --ink-soft: #a2a5a8;
+    --accent: #f07a22; --accent-ink: #1a0d03; --gold: #e8c38a; --green: #9cc57a; --blue: #8fb5cc; --violet: #b9a6d8; --orange: #f5a45a; --warn: #ff8a72;
+    --line: rgba(162, 165, 168, .2); --done-bg: rgba(156, 197, 122, .08);
+    --check-line: #4d5257; --task-line: #33373b; --kbd-bg: #24282c; --kbd-line: #3f454b; --header-ink: #e2ddd5; --desc-ink: #d9d4cc; --totop-bg: rgba(33, 36, 40, .92);
+    /* one colour per part of the game */
+    --c-base: var(--accent);
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(11,12,13,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: #1a0705; }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+  /* ---- parts ---- */
+  [data-p="base"] { --pc: var(--c-base); }
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds */
+  .kind.k-ach { color: var(--accent); } .kind.k-story { color: var(--blue); } .kind.k-survivor { color: var(--green); } .kind.k-juice { color: var(--orange); }
+  .kind.k-sticker { color: var(--gold); } .kind.k-book { color: var(--violet); } .kind.k-item { color: var(--warn); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .tablewrap.narrow table { min-width: 0; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  .tag.issue { color: var(--warn); border-style: dashed; }
+  .issue { border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 7%, transparent); padding: .55rem .7rem; }
+  .issue > b:first-child { display: block; color: var(--warn); font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .issue ul { margin: .3rem 0 0; }
+  .vid { display: inline-block; font-weight: 600; }
+  .kind.k-follower { color: var(--green); } .kind.k-experiment { color: var(--violet); } .kind.k-body { color: var(--blue); } .kind.k-protozoa { color: var(--orange); }
+  /* spoilers: inline bars and whole blocks that collapse to a tap-to-reveal bar */
+  body:not(.spoilers) div.spoil:not(.shown) { color: var(--ink-soft); background: var(--bg); border: 1px dashed var(--kbd-line); padding: .5rem .7rem; border-radius: 3px; cursor: pointer; user-select: none; }
+  body:not(.spoilers) div.spoil:not(.shown) > * { display: none; }
+  body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; font-weight: 600; font-size: .9rem; }
+  div.spoil > * + * { margin-top: .5rem; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/black-mesa.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/black-mesa.webp" alt="Black Mesa" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">Black Mesa</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 50 achievements, a five-run plan that starts with a blind playthrough, and a chapter-by-chapter 100% guide with every follower, experiment, body and secret item. Achievements that players report as buggy are flagged with backup methods. Story spoilers stay hidden until you tap them. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoil-all" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names and descriptions from Steam (app 362890, 9 of 50 unlocked when this was made). Strategies, screenshots and the reported problems come from two Steam Community guides, the Black Mesa 100% Achievements Guide by Otternosk and the Black Mesa 100% Achievement Guide by Minxy, plus their comment sections, linked in every section. Minxy's videos are linked where they help.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "black-mesa-checklist-v1";
+
+const G1 = "https://steamcommunity.com/sharedfiles/filedetails/?id=2049387337";
+const G2 = "https://steamcommunity.com/sharedfiles/filedetails/?id=2303703792";
+
+/* Already unlocked on Steam when this guide was made (ticked on a fresh save). */
+const PRE = ["welldone", "caffeine", "prophylactic", "resonance", "convection", "tinkerer", "lessthan", "inflammatory", "brownian"];
+
+const PARTS = [{ key: "base", label: "Base game", short: "Base game" }];
+
+/* Achievement categories. Each achievement object starts id, name, desc, pct (Steam sync reads these). */
+const SECTIONS = [
+{ id: "anomalous", game: "base", title: "Anomalous Materials", src: G2,
+  intro: "Five jokes and mishaps in Chapter 2, before and during the experiment. You already have all of them.",
+  items: [
+  { id: "brownian", name: "Brownian Motion", desc: "Pass the toilet paper to the Scientist in need.", pct: 61.2, tags: [], runs: ["r2"] },
+  { id: "convection", name: "Convection Refinement", desc: "Ruin the microwave casserole.", pct: 50.4, tags: [], runs: ["r2"] },
+  { id: "tinkerer", name: "Proverbial Tinkerer", desc: "Interfere with the alarm and laptop in Anomalous Materials.", pct: 16.4, tags: [], runs: ["r2"] },
+  { id: "resonance", name: "Resonance Procrastinator", desc: "Refuse to insert the specimen into the Anti-Mass Spectrometer.", pct: 9.6, tags: [], runs: ["r2"] },
+  { id: "lessthan", name: "Less Than Desirable Consequences", desc: "Die in the AMS Beam before starting the experiment.", pct: 15.8, tags: [], runs: ["r2"] }
+  ] },
+{ id: "combat", game: "base", title: "Weapons and kills", src: G2,
+  intro: "Counters and weapon tricks. Counted achievements keep their progress between saves and runs, so chip away at them whenever you can.",
+  items: [
+  { id: "caffeine", name: "Caffeine Extraction", desc: "Perform surgical caffeine extraction from 20 vending machines.", pct: 21.0, tags: [], runs: ["r1"] },
+  { id: "prophylactic", name: "Prophylactic Suggested", desc: "Get overtaken by a Headcrab's ample anterior.", pct: 33.4, tags: [], runs: ["r2"] },
+  { id: "inflammatory", name: "Inflammatory Actions", desc: "Kill a Headcrab using fire.", pct: 25.8, tags: [], runs: ["r2"] },
+  { id: "welldone", name: "Well-Done", desc: "Cook a Grenade for too long.", pct: 19.1, tags: [], runs: ["r2"] },
+  { id: "megahertz", name: "Mega Hertz", desc: "Kill 5 Enemies with one Grenade.", pct: 18.8, tags: [], runs: ["r2"] },
+  { id: "calc", name: "Calculated Trajectory", desc: "Kill 10 airborne Headcrabs using the Shotgun.", pct: 13.5, tags: [], runs: ["r1"] },
+  { id: "graymatter", name: "Gray Matter Propulsion", desc: "Headshot 20 Enemies with the .357 Magnum.", pct: 36.8, tags: [], runs: ["r1"] },
+  { id: "deadreck", name: "Dead Reckoning", desc: "Kill an Assassin with the .357 Magnum.", pct: 23.3, tags: [], runs: ["r2"] },
+  { id: "remote", name: "Remote Detonation", desc: "Kill a Barnacle with a Satchel.", pct: 11.3, tags: [], runs: ["r2"] },
+  { id: "digital", name: "Digital Wizardry", desc: "Kill 10 enemies with a reprogrammed Sentry.", pct: 8.9, tags: ["issue"], runs: ["r2"] },
+  { id: "kinetic", name: "Kinetic Repulsion", desc: "Kill a Marine with their own Grenade.", pct: 7.9, tags: ["issue"], runs: ["r2"] },
+  { id: "onestep", name: "One Step Ahead", desc: "Kill 10 Enemies with Tripmines.", pct: 7.6, tags: [], runs: ["r2"] },
+  { id: "quantum", name: "Quantum Capacitance", desc: "Overcharge it anyway.", pct: 18.8, tags: [], runs: ["r2"] },
+  { id: "universal", name: "Universal Gravitation", desc: "Get killed by your own Snarks.", pct: 10.7, tags: [], runs: ["r2"] },
+  { id: "futile", name: "Futile Resistance", desc: "Kill 10 Enemies with Snarks.", pct: 8.5, tags: [], runs: ["r1"] },
+  { id: "centripetal", name: "Centripetal Attraction", desc: "Kill 20 Enemies with the Hivehand.", pct: 22.8, tags: [], runs: ["r1"] },
+  { id: "premature", name: "Premature Expulsion", desc: "Use an entire clip of Gluon ammo in one continuous shot.", pct: 26.7, tags: [], runs: ["r1"] },
+  { id: "nuclear", name: "Nuclear Fishin'", desc: "Kill an Ichthyosaur with either the Tau or Gluon.", pct: 12.4, tags: [], runs: ["r3"] }
+  ] },
+{ id: "facility", game: "base", title: "Facility chapter tasks", src: G2,
+  intro: "One-off tasks tied to a single chapter between Unforeseen Consequences and Lambda Core. Chapter select makes these easy to replay.",
+  items: [
+  { id: "unified", name: "Unified Coupling Theorum", desc: "Help the Barnacle and Headcrab find true love.", pct: 8.2, tags: [], runs: ["r2"] },
+  { id: "ourbrains", name: "Our Brains And Your Brawn", desc: "Assemble all the possible Scientists and Guards at the end of Office Complex.", pct: 6.4, tags: ["collect"], runs: ["r2"] },
+  { id: "permeable", name: "Permeable Infrastructure", desc: "Use the alternate path in Office Complex.", pct: 23.5, tags: [], runs: ["r2"] },
+  { id: "ethically", name: "Ethically Questionable", desc: "Conduct all of the questionable research experiments.", pct: 6.7, tags: ["collect", "issue"], runs: ["r2"] },
+  { id: "stealth", name: "Stealth Technology", desc: "Escape the Hangar in Surface Tension without alerting the Soldiers.", pct: 10.8, tags: ["issue"], runs: ["r2"] },
+  { id: "hyper", name: "Hyper Saturation Conundrum", desc: "Drown in Lambda Core's coolant.", pct: 7.3, tags: [], runs: ["r2"] },
+  { id: "xenwhen", name: "xen when", desc: "Wait too long to jump into the Lambda Teleporter.", pct: 4.8, tags: ["issue"], runs: ["r2"], sp: "n" }
+  ] },
+{ id: "secrets", game: "base", title: "Secret items", src: G2,
+  intro: "Two hidden items you carry through most of the game. Each gets its own run; one source warns against carrying both at once unless you know what you're doing.",
+  items: [
+  { id: "rare", name: "Rare Specimen", desc: "Send the Hidden Hat to Xen.", pct: 4.6, tags: ["missable"], runs: ["r4"], sp: "d" },
+  { id: "rarest", name: "The Rarest Specimen", desc: "Carry the Hidden Hat to Endgame.", pct: 2.5, tags: ["missable", "issue"], runs: ["r4"], sp: "d" },
+  { id: "pepperoni", name: "Pepperoni Precipitation", desc: "View the *other* secret ending.", pct: 2.8, tags: ["missable", "issue"], runs: ["r5"], sp: "g" }
+  ] },
+{ id: "late", game: "base", title: "The final chapters", src: G2,
+  intro: "Everything after Lambda Core. Names stay visible, but descriptions and guides are hidden until you tap them, since they give away where the story goes.",
+  items: [
+  { id: "orbital", name: "Orbital Trajectory", desc: "Skip the opening Xen island with a secret jump.", pct: 6.1, tags: [], runs: ["r3"], sp: "d" },
+  { id: "rules", name: "Following the Rules", desc: "Use the welcome mat.", pct: 4.5, tags: [], runs: ["r3"], sp: "g" },
+  { id: "popper", name: "Prolific Popper", desc: "Kill all Protozoans in the Borderworld.", pct: 3.7, tags: ["issue"], runs: ["r3"], sp: "d" },
+  { id: "plan", name: "The Plan", desc: "Use Cyanogen to kill Gonarch.", pct: 4.2, tags: [], runs: ["r3"], sp: "d" },
+  { id: "unquestionably", name: "Unquestionably Ethical", desc: "Don't use the Cyanogen and let the Gonarch live.", pct: 4.0, tags: [], runs: ["r3"], sp: "d" },
+  { id: "gonad", name: "Gonad Glider", desc: "Get whacked into oblivion in the ledge fight.", pct: 7.0, tags: ["issue"], runs: ["r3"], sp: "g" },
+  { id: "doctor", name: "Doctor’s Signature", desc: "Deliver the finishing blow to Gonarch with your Crowbar.", pct: 5.5, tags: [], runs: ["r3"], sp: "d" },
+  { id: "postmortem", name: "Post-Mortem Interval", desc: "Find each member of the missing research teams.", pct: 4.0, tags: ["collect", "issue"], runs: ["r3"], sp: "g" },
+  { id: "antimatter", name: "Anti-Matter Over Mind", desc: "Kill a Controller without killing any of its mind-controlled Vortigaunt slaves.", pct: 28.0, tags: [], runs: ["r3"], sp: "d" },
+  { id: "phd", name: "PhD in Pacifism", desc: "Don't kill any Vortigaunts in the Borderworld.", pct: 11.9, tags: [], runs: ["r3"], sp: "d" },
+  { id: "laser", name: "Laser Immunization", desc: "Complete Interloper without taking any laser damage.", pct: 4.3, tags: [], runs: ["r3"], sp: "d" },
+  { id: "contest", name: "Contest Propellant", desc: "Find the snack supply canister.", pct: 5.0, tags: [], runs: ["r3"], sp: "g" },
+  { id: "decathlon", name: "Black Mesa Decathlon Winner", desc: "Escape the Gargantua’s Lair without taking any damage from Gargantuas.", pct: 5.8, tags: ["issue"], runs: ["r3"], sp: "d" },
+  { id: "specimengg", name: "Specimen GG", desc: "Take out all three Healing Crystals in Nihilanth’s Chamber at the same time.", pct: 4.9, tags: [], runs: ["r3"], sp: "d" },
+  { id: "lateforwork", name: "Late for Work", desc: "Defeat Nihilanth in under 4 minutes.", pct: 5.2, tags: [], runs: ["r3"], sp: "d" }
+  ] },
+{ id: "ending", game: "base", title: "The ending", src: G2,
+  intro: "Two opposite choices at the very end. Make a manual save before it so you can take both.",
+  items: [
+  { id: "limitless", name: "Limitless Potential", desc: "Accept G-Man’s offer of employment.", pct: 25.2, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "anticlimax", name: "Rather an Anticlimax", desc: "Decline G-Man’s offer of employment.", pct: 16.7, tags: ["story"], runs: ["r3"], sp: "d" }
+  ] }
+];
+
+const V = (id, label) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${label} ↗</a>`;
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {
+brownian: `<p>In Chapter 2, keep following the green line past the break room to the locker room with the HEV suit. Before putting the suit on, go into the toilets on the other side: a scientist in a stall asks for toilet paper. Pick up a roll from the counter and pass it to him under the door.</p><img data-img="s_brown1" alt="The toilets next to the locker room"><img data-img="s_brown2" alt="Toilet paper passed under the stall door">`,
+convection: `<p>From the front desk, follow the green line on the wall to the break room (a guard and a scientist are inside). Use the microwave and wait a few seconds for the casserole to burn.</p><img data-img="s_micro" alt="The break room microwave">`,
+tinkerer: `<p>At the front desk after the train ride, use the computer on your left as you walk in. Then go behind the desk and press the button to the left of the scientist. The button only works once the security guard has finished talking, so wait for him.</p><img data-img="s_tink1" alt="The front desk computer"><img data-img="s_tink2" alt="The alarm button behind the desk">`,
+resonance: `<p>During the experiment a cart arrives that you are meant to push into the beam. Don't touch it. After about a minute the achievement unlocks (and the experiment goes ahead anyway).</p><img data-img="s_reso" alt="The test chamber with the specimen cart">`,
+lessthan: `<p>Early in the experiment a large beam appears in the middle of the chamber. Walk into it before inserting the specimen.</p><img data-img="s_beam" alt="The beam in the test chamber">`,
+caffeine: `<p>Use vending machines until the buttons go red and no more cans come out; 20 cans in total. Cans only drop if you are hurt, so take a little damage first. The break room machine before the incident counts too. It can take a couple of machines after reaching 20 before it pops.</p><img data-img="s_vend" alt="The break room vending machine"><div class="issue"><b>Reported issues</b><p>The count may lag behind. If it hasn't popped after 20, keep using another machine or two.</p></div>`,
+prophylactic: `<p>Let a Headcrab kill you. Don't fight back.</p><img data-img="s_proph" alt="A Headcrab attacking a guard">`,
+inflammatory: `<p>Pick up a flare and touch a Headcrab (not a zombie) with it until it burns to death. In Chapter 3, take a flare from the front desk and head out towards the train stop: there is a Headcrab in a small room on your left. A guard following you may shoot it first, so leave him behind.</p><img data-img="s_flare" alt="Flares by a dead scientist">`,
+welldone: `<p>Pull the pin on a grenade and keep holding the throw or roll button until it explodes in your hand.</p><img data-img="s_grenade" alt="Grenades in the security room">`,
+megahertz: `<p>Kill 5 enemies with one grenade. In Chapter 3 there is a hallway with 6 Barnacles: use the barrels to get past without killing them, take the scientist along so he opens the security room with the grenades, then come back and throw one at the right-most Barnacle. Any tight group of enemies works later on.</p>`,
+calc: `<p>Shoot Headcrabs with the shotgun while they are mid-leap. Ten in total, from Office Complex onwards.</p><img data-img="s_calc" alt="An Office Complex room with Headcrabs">`,
+graymatter: `<p>Get 20 headshots with the .357 Magnum. You first find it in Blast Pit, at the bottom of the pit after the tentacle fight. Houndeyes and Marines are the easiest targets. Assassins reportedly don't count.</p><img data-img="s_magnum" alt="The pit where the Magnum is">`,
+deadreck: `<p>Kill an Assassin with the .357 Magnum. They first appear in Apprehension; in Lambda Core some practically jump in front of you.</p><img data-img="s_assassin" alt="Where the first Assassins appear">`,
+remote: `<p>Satchels arrive in Blast Pit. Throw one onto a Barnacle's tongue and detonate it once it has been pulled up to the mouth.</p><img data-img="s_satchel" alt="A satchel on a Barnacle tongue">`,
+digital: `<p>From We've Got Hostiles, stand behind a Sentry gun and pick it up: it is now "reprogrammed" and fires at enemies instead of you. Carry it round and aim it at enemies until 10 die.</p><img data-img="s_turret" alt="A Sentry gun to pick up"><div class="issue"><b>Reported issues</b><ul><li>Guide 1 says Marines don't count and to aim only at other enemies. A commenter says turrets do shoot Marines once you've picked them up. If kills against Marines don't seem to count, switch to aliens.</li><li>Quicksave before grabbing a turret in case it turns on you.</li></ul></div>`,
+kinetic: `<p>When a Marine throws a grenade, grab it with the use key and throw it back. The first Marine you meet in We've Got Hostiles is the easiest: hide behind a corner and wait; he keeps throwing grenades until one works. ${V("sD5lfqVAfPg", "Video")}</p><img data-img="s_kinetic" alt="Where the first Marines are"><div class="issue"><b>Reported issues</b><ul><li>Players find the throw-back unreliable. A commenter's alternative: grab the grenade and run up to the Marine so it goes off next to both of you (save first, it may kill you too).</li><li>Quicksave before each attempt.</li></ul></div>`,
+onestep: `<p>Tripmines arrive in Power Up. Get 10 kills with them. Quick farm: lay a mine, save, lure an enemy into it, reload and repeat.</p><img data-img="s_trip" alt="The Tripmine crate">`,
+quantum: `<p>Pick up the Tau Cannon in Questionable Ethics and hold the alternate fire until it overcharges and hurts you.</p><img data-img="s_tau" alt="The Tau Cannon on the floor">`,
+universal: `<p>Snarks arrive in Questionable Ethics. Drop a few somewhere with nobody else around (no aliens, guards or scientists) and let them kill you.</p><img data-img="s_snark1" alt="A Snark nest on a lab bench">`,
+futile: `<p>Drop Snarks near enemies and let them do the work; 10 kills.</p><img data-img="s_snark2" alt="Somewhere to use Snarks">`,
+centripetal: `<p>The Hivehand arrives in Surface Tension. Kill 20 enemies with it.</p><img data-img="s_hive" alt="The Hivehand">`,
+premature: `<p>Hold the Gluon Gun's trigger until the whole clip is gone in one go.</p><img data-img="s_gluon" alt="The Gluon Gun in Lambda Core">`,
+nuclear: `<p>Kill an Ichthyosaur with the Tau Cannon or Gluon Gun. You meet them in Apprehension but don't have the weapons yet. Spots: Surface Tension, Forget About Freeman, and <span class="spoil" tabindex="0">a cave near the start of Xen with very clear water, the easiest of all</span>.</p><img data-img="s_fish1" alt="Ichthyosaur water in Surface Tension"><div class="spoil"><img data-img="s_fish2" alt="The clear-water cave"></div>`,
+unified: `<p>Get a Headcrab caught by a Barnacle 10 times. Progress counts each grab, so you can farm it with a single Headcrab.</p><h4>Method 1 (We've Got Hostiles)</h4><p>At the end of the first conveyor belt there is a Barnacle, with a room of Headcrabs beyond it. Lure one onto the conveyor, stand on the other side of the Barnacle, quicksave just before it is grabbed, then reload after each grab.</p><img data-img="s_ucoup1" alt="The conveyor belt and Barnacle"><h4>Method 2 (Unforeseen Consequences)</h4><p>A commenter's spot: the hallway right after the freezer room has one Headcrab and two Barnacles. Quicksave just before it jumps and quickload each time it hits a tongue. Make a manual save first in case the quicksave goes wrong. Their screenshots: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3729678009" target="_blank" rel="noopener">hallway ↗</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3729681228" target="_blank" rel="noopener">outside the freezer room ↗</a>.</p><div class="spoil"><p>Guide 1 also mentions a spot later in the game:</p><img data-img="s_ucoup2" alt="Another Barnacle spot"></div>`,
+ourbrains: `<p>Bring every possible guard and scientist (4 guards and 2 scientists) to the lift at the end of Office Complex. They may look different in your game. Tick them off in the 100% Guide as you go.</p><table><tr><th>Who</th><th>Image</th></tr><tr><td>1. Guard</td><td><img data-img="s_f1" alt="Guard 1"></td></tr><tr><td>2. Guard</td><td><img data-img="s_f2" alt="Guard 2"></td></tr><tr><td>3. Female scientist (and the scientist beside her)</td><td><img data-img="s_f3" alt="Female scientist"></td></tr><tr><td>4. Guard</td><td><img data-img="s_f4" alt="Guard 4"></td></tr><tr><td>5 and 6. Guard and scientist</td><td><img data-img="s_f5" alt="Guard and scientist"></td></tr><tr><td>Bring them here</td><td><img data-img="s_fend" alt="The meeting point at the end"></td></tr></table><p>You also need the alternate path to switch off a sentry turret, so {{permeable|Permeable Infrastructure}} comes with it.</p>`,
+permeable: `<p>After beating the Vortigaunts with your new companions, carry straight on to a room with a couch, chairs and a dead scientist. Break the tiles blocking the ladder in front of you and take the shortcut. You use it anyway for {{ourbrains|Our Brains And Your Brawn}}.</p><img data-img="s_perm" alt="The ladder behind the broken tiles">`,
+ethically: `<p>Questionable Ethics has five optional experiments. Do all five. ${V("xi15JOdPPjs", "Video")}</p><table><tr><th>Experiment</th><th>Image</th></tr><tr><td>1. Alien Grunt: press a button on the console in the room on your left.</td><td><img data-img="s_e1" alt="Alien Grunt console"></td></tr><tr><td>2. Snark cannon: press the big red button on your right, then keep pressing the small red button until no Snarks are left.</td><td><img data-img="s_e2" alt="Snark cannon controls"></td></tr><tr><td>3. Vaporiser room (just after the Snark cannon): go up the stairs on the left to the control room, press "Door Release" to free the Bullsquid, then the big red button.</td><td><img data-img="s_e3" alt="Vaporiser control room"></td></tr><tr><td>4. Gas canister: in the room with the Snarks and the Xenarium, take the canister from the counter, put it in its compartment and press the button to fill the Xenarium with cyanogen.</td><td><img data-img="s_e4" alt="The gas canister compartment"></td></tr><tr><td>5. Laser: after switching on the four AUX lasers, fire the main one without unplugging the shield.</td><td><img data-img="s_e5" alt="The laser room"></td></tr></table><div class="issue"><b>Reported issues</b><ul><li>A commenter did the whole sequence three times and it never unlocked.</li><li><b>Save at the start of the chapter</b> (and before each experiment) so you can redo any one of them.</li><li>Do them exactly in the order above and finish each one fully (empty the Snark cannon completely, leave the shield plugged in for the laser).</li><li>If it still won't pop, replay the chapter from chapter select and try the video's order instead.</li></ul></div>`,
+stealth: `<p>Near the end of Surface Tension you escort a guard through a hangar. Do exactly what he says and reach the exit without the soldiers noticing either of you. Stay behind him rather than in front. ${V("9roSGWvmcTs", "Video")}</p><img data-img="s_hangar" alt="The hangar"><div class="issue"><b>Reported issues</b><ul><li>The soldiers sometimes spot you or the guard for no obvious reason.</li><li><b>Save before the hangar</b> and retry.</li><li>One player only managed it with the method in this <a href="https://steamcommunity.com/app/362890/discussions/0/5086242673972588003/#c3165462410661362108" target="_blank" rel="noopener">Steam discussion ↗</a>.</li></ul></div>`,
+hyper: `<p>Jump into the coolant in Lambda Core and stay under until you drown. There are a few places in the chapter where you can.</p><img data-img="s_coolant" alt="Coolant in Lambda Core">`,
+xenwhen: `<p>At the end of Lambda Core, don't jump into the portal when you're told to. Keep running around until it overloads and explodes, after a minute or two.</p><img data-img="s_portal" alt="The teleporter chamber"><div class="issue"><b>Reported issues</b><ul><li>It often doesn't trigger. <b>Save before the portal opens.</b></li><li>A commenter says the achievement can still pop if you die there without reloading.</li><li>Guide 1's fix if the portal hasn't exploded after two minutes: reload, and once you're told to jump, open the console and enter <code>sv_cheats 1</code>, <code>ent_fire sequence_timer_portalfail enable</code>, <code>sv_cheats 0</code>. Quicksave, enter <code>disconnect</code>, reload that save, and the portal should explode within a minute. Achievements stay off while cheats are on, which is why the reload matters.</li></ul></div>`,
+rare: `<p>The Hidden Hat is in Unforeseen Consequences (map bm_c1a1b). A little way into the chapter you come back to the front desk from the start. Instead of taking the vent on your right, head back out towards the train stop: on your right are pipes you can jump onto, and the hat is in the corner. Carry it all the way to the end of Lambda Core and take it through the teleporter with you.</p><img data-img="s_hat1" alt="Back at the front desk"><img data-img="s_hat2" alt="Heading out towards the train"><img data-img="s_hat3" alt="The pipes on the right"><img data-img="s_hat4" alt="The hat in the corner"><img data-img="s_hat5" alt="Another view of the area"><img data-img="s_hat6" alt="The hat on the pipes"><p>See {{r4|Run 4}} for the full plan.</p>`,
+rarest: `<p>Same as {{rare|Rare Specimen}}, but keep going. After the teleport the hat isn't next to you: finish the opening section first. After the jumping sections you reach orange crystals that drain your suit power and health; just past them, across from you, is a cave with a dead scientist. Double jump over, and the hat is in a small hole in the back corner. Carry it on to the very end.</p><img data-img="s_cave1" alt="The approach to the cave"><img data-img="s_cave2" alt="The orange crystals"><img data-img="s_cave4" alt="The island before the cave"><img data-img="s_cave5" alt="The cave mouth"><img data-img="s_cave3" alt="The hole in the back of the cave"><div class="issue"><b>Reported issues</b><ul><li>There are <b>two</b> hat achievements. A commenter got the first, found the hat again on the other side and threw it into the void, not realising they still needed it. Don't throw it away after Rare Specimen.</li><li>Use manual saves throughout; a lost hat means reloading.</li><li>Don't carry the pizza at the same time unless you know what you're doing. They share a spawn spot.</li></ul></div>`,
+pepperoni: `<p>The pizza box is on the bench in the cafeteria in Questionable Ethics. Carry it all the way to the final fight. It reappears in the same cave as the hat after the teleport.</p><img data-img="s_pizza1" alt="The pizza on the cafeteria bench"><img data-img="s_pizza2" alt="The cafeteria"><img data-img="s_pizza3" alt="The cafeteria counter"><img data-img="s_cave3" alt="Where it reappears"><div class="issue"><b>Reported issues</b><ul><li>Guide 1's warning: don't try to bring the pizza and the hat together without knowing what you're doing.</li><li>Save often; dropping it somewhere unreachable means reloading.</li></ul></div><p>See {{r5|Run 5}}.</p>`,
+orbital: `<p>Instead of taking the normal path to the left on the first island, do the jumping route on the right. ${V("W4WuAxWSUL4", "Video")}</p><img data-img="s_orb1" alt="First jump"><img data-img="s_orb2" alt="Second jump"><img data-img="s_orb3" alt="Third jump"><img data-img="s_orb4" alt="Overview of the route">`,
+rules: `<p>On the far side of the clear-water cave you reach the first research area. After turning the power on and opening the first door, there is a door with a welcome mat. The whiteboard says to keep the labs clean: stand (or crouch) on the mat for a couple of seconds and press use on it.</p><img data-img="s_lab" alt="The research area entrance"><img data-img="s_mat1" alt="The whiteboard"><img data-img="s_mat2" alt="The welcome mat">`,
+popper: `<p>Kill all 64 Protozoans: 37 in the first of these chapters, 22 in the second and 5 in the third. Minxy's video covers them together with the research team bodies. Kill every one you see and keep a tally per area.</p><img data-img="s_proto" alt="A Protozoan"><div class="issue"><b>Reported issues</b><ul><li>A player followed the video exactly and still didn't get it.</li><li><b>Make manual saves regularly</b>; autosaves get overwritten, so you can't go back for a missed one otherwise.</li><li>Keep a written count of where you got each batch (the 100% Guide has counters per area).</li></ul></div>`,
+plan: `<p>In the lab you find a canister of cyanogen. Take it to the next chapter. After your first run-in with the big boss creature you arrive at a room with a teleporter: put the canister on it and activate it, so you don't have to carry it. Later, when the chase begins, look for a supply pod just before the arena; a narrow passage opens on your left. Inside are the canister and a machine: put it in the compartment and press the button.</p><img data-img="s_can1" alt="The canister in the lab"><img data-img="s_can2" alt="The teleporter"><img data-img="s_can3" alt="The supply pod near the passage"><img data-img="s_can4" alt="The machine and canister"><p>Leave by the ledges on your far left. <b>Save before pressing the button</b>, so you can reload for {{unquestionably|Unquestionably Ethical}}.</p>`,
+unquestionably: `<p>Do everything for {{plan|The Plan}} up to the secret room, but don't put the canister in. Leave by jumping along the ledges on your far left without killing her.</p><img data-img="s_can4" alt="The secret room">`,
+gonad: `<p>At the start of the chapter you activate three orange glowing pedestals. A scripted charge follows; after it, stand still and let her hit you again so you fly off the edge.</p><img data-img="s_ledge" alt="The ledge fight"><div class="issue"><b>Reported issues</b><ul><li>It doesn't always pop. Running to the edge and waiting there often fails; standing still where you are after the scripted charge works better.</li><li><b>Save before the pedestals</b> and retry until it pops.</li></ul></div>`,
+doctor: `<p>Once you have both dropped to the lower floor, hit her a few times with rockets (about 6 on the easiest difficulty, according to a commenter), then finish her off with the crowbar while dodging. There is an autosave right as you drop.</p><img data-img="s_finish" alt="The final arena">`,
+postmortem: `<p>Seven bodies in this chapter. Press use on each until you hear a faint beep. Turning subtitles on makes it easier to confirm.</p><table><tr><th>Body</th><th>Image</th></tr><tr><td>1. Just before the healing pool and crystal, in the area full of Bullsquids.</td><td><img data-img="s_b1a" alt="Body 1"><img data-img="s_b1b" alt="Body 1, closer"></td></tr><tr><td>2. When she is stomping over you and there's no way out.</td><td><img data-img="s_b2" alt="Body 2"></td></tr><tr><td>3. In the area with purple crystals.</td><td><img data-img="s_b3" alt="Body 3"></td></tr><tr><td>4. After she blocks the cave exit and after the healing pool, stuck in a web. Hard to miss.</td><td><img data-img="s_b4" alt="Body 4"></td></tr><tr><td>5. When she jumps: before running off, a small cave on the left.</td><td><img data-img="s_b5" alt="Body 5"></td></tr><tr><td>6. Before setting everything alight, while she waits for you, on your left.</td><td><img data-img="s_b6" alt="Body 6"></td></tr><tr><td>7. Only via the secret room from The Plan: after the canister room, jump along the ledges on the far left; just before leaving, hanging on a spike.</td><td><img data-img="s_b7" alt="Body 7"></td></tr></table><div class="issue"><b>Reported issues</b><ul><li>A player tagged all seven with subtitles on and still got 6 of 7; tagging the first four again didn't fix it. Press use several times on each body and listen for the beep.</li><li><b>Make a manual save at each body</b> so you can go back.</li><li>Body 7 needs the canister route. If you missed the canister, guide 1's workaround: at the empty pod before the arena, enter <code>sv_cheats 1</code>, <code>noclip</code>, <code>sv_cheats 0</code>, quicksave, enter <code>disconnect</code>, reload the save and walk into the room. Reload the clean save afterwards for other achievements.</li></ul></div>`,
+antimatter: `<p>Controllers (the flying creatures with big heads) mind-control Vortigaunts. Kill a Controller without killing any of its Vortigaunts. Comes naturally while going for {{phd|PhD in Pacifism}}.</p><img data-img="s_ctrl" alt="A Controller with Vortigaunts">`,
+phd: `<p>Get through the chapter without killing a single Vortigaunt (they appear on 7 maps). Focus on the Controllers and ignore the Vortigaunts.</p><img data-img="s_vort" alt="The Vortigaunt village">`,
+laser: `<p>Finish the chapter without taking laser damage. Save the moment you see red lasers and reload if one touches you; watch your health to notice hits.</p><img data-img="s_las1" alt="Laser section 1"><img data-img="s_las2" alt="Laser section 2"><img data-img="s_las3" alt="Laser section 3"><img data-img="s_las4" alt="Laser section 4"><img data-img="s_las5" alt="Laser section 5">`,
+contest: `<p>After the attack on the Vortigaunt village, once the Controllers are dead and a small exit opens, don't climb through. Break or move the two crates blocking a doorway on your left and go up the stairs to the snack canister.</p><img data-img="s_snack1" alt="The crates"><img data-img="s_snack2" alt="The snack canister">`,
+decathlon: `<p>Get through the Gargantua chase without taking any damage from the Gargantuas. Damage from smaller enemies doesn't matter. Run.</p><img data-img="s_garg" alt="The chase"><div class="issue"><b>Reported issues</b><ul><li><b>Saving or loading during the chase cancels it.</b> Make a manual save before the chase starts and reload that if you get hit.</li></ul></div>`,
+specimengg: `<p>Before the healing crystals appear, put a satchel on each of the three crystal spots. When they appear and start healing, detonate all three at once.</p><img data-img="s_cry1" alt="A crystal spot"><img data-img="s_cry3" alt="A crystal pad"><img data-img="s_cry2" alt="The three crystals">`,
+lateforwork: `<p>Win the final fight in under 4 minutes. Easier than it sounds:</p><ul><li>Straight away, put satchels on the three crystal spots.</li><li>Destroy the three shield beams with rockets (or the Tau or Gluon).</li><li>When the crystals appear, detonate the satchels ({{specimengg|Specimen GG}}).</li><li>Finish with the Gluon Gun. There are plenty of health and ammo canisters around.</li></ul><p>Save before starting.</p>`,
+limitless: `<p>When the man in the suit finishes talking, walk into the portal.</p><img data-img="s_end" alt="The final scene">`,
+anticlimax: `<p>Instead of walking into the portal, stay at the back of the tram and wait about 20 seconds. Make a manual save first so you can take both endings.</p><img data-img="s_end" alt="The final scene">`
+};
+
+/* Playthroughs. */
+const RUNS = [
+{ id: "r1", game: "base", n: "Run 1", title: "Blind first playthrough", mode: "New Game · your usual difficulty",
+  summary: "Play it blind and enjoy the story. The only extras are habits that make the later runs easier: manual saves at the start of every chapter and before anything big. A few counters fill up on their own if you use every weapon.",
+  tasks: [
+    ["Play the story blind", "No guide. Leave the 100% Guide closed."],
+    ["Make a manual save at the start of every chapter", "Name them by chapter. Later runs can also use chapter select."],
+    ["Use every new weapon a lot", "Counters for the Magnum, shotgun on leaping Headcrabs, Snarks, Hivehand and the Gluon fill up as you go."],
+    ["Drink from vending machines when hurt", "Caffeine Extraction is already done, but it's still free health."],
+    ["Save before the final choice", "||Keep a save just before the very end so Run 3 can take the other ending.||"]
+  ],
+  body: [{ box: "basics" }] },
+{ id: "r2", game: "base", n: "Run 2", title: "The facility clean-up", mode: "Chapter select · Chapters 2 to 14",
+  summary: "Now with the guide. Use chapter select or your saves to replay each chapter from Anomalous Materials to Lambda Core and pick off its achievements. Flagged ones have backup methods in their guides: save before trying them.",
+  tasks: [
+    ["Ch 3: Mega Hertz at the Barnacle hallway", "Get past the 6 Barnacles, fetch grenades with the scientist, then come back."],
+    ["Ch 3 or 5: Unified Coupling Theorum", "Quicksave loop with one Headcrab and a Barnacle."],
+    ["Ch 4: bring all 6 followers to the end", "Our Brains And Your Brawn; the shortcut gives Permeable Infrastructure."],
+    ["Ch 5: Sentry and grenade tricks", "Digital Wizardry and Kinetic Repulsion. Save first."],
+    ["Ch 6: satchel a Barnacle", "Remote Detonation."],
+    ["Ch 7: Tripmine farm", "Save, lure, reload. One Step Ahead."],
+    ["Ch 9 or 14: Magnum an Assassin", "Dead Reckoning."],
+    ["Ch 11: all five experiments", "Save at the start and before each one. Ethically Questionable."],
+    ["Ch 11: Tau overcharge and Snark death", "Quantum Capacitance, Universal Gravitation."],
+    ["Ch 12: sneak through the hangar", "Save before it. Stealth Technology."],
+    ["Ch 14: coolant, then the end of the chapter", "Hyper Saturation Conundrum, then ||xen when: don't jump into the portal, save before it opens||."],
+    ["Top up any counters", "Magnum headshots, shotgun Headcrabs, Snarks, Hivehand, grenade multi-kill."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r3", game: "base", n: "Run 3", title: "The final chapters", mode: "Chapter select · Chapters 15 to 19",
+  summary: "Everything after Lambda Core, in one careful pass with lots of manual saves. Story details are hidden until you tap them.",
+  tasks: [
+    ["Take the secret jump at the start", "||Orbital Trajectory.||"],
+    ["Kill an Ichthyosaur in the clear-water cave", "||Nuclear Fishin' with the Tau or Gluon.||"],
+    ["Use the welcome mat and take the canister", "||Following the Rules; the canister is needed for The Plan and body 7.||"],
+    ["Count Protozoans in every area", "||37, then 22, then 5. Manual saves often.||"],
+    ["Ledge fight: get knocked off", "||Gonad Glider. Save before the pedestals.||"],
+    ["Find all seven research team bodies", "||Press use until it beeps; subtitles on.||"],
+    ["Secret room: save, use the canister, reload, leave without it", "||The Plan and Unquestionably Ethical. Body 7 is past the ledges.||"],
+    ["Finish her with the crowbar", "||Doctor's Signature.||"],
+    ["Spare every Vortigaunt, kill the Controllers", "||PhD in Pacifism and Anti-Matter Over Mind.||"],
+    ["Avoid every laser and grab the snacks", "||Laser Immunization and Contest Propellant.||"],
+    ["Run the chase without a hit", "||Save before it, never during. Black Mesa Decathlon Winner.||"],
+    ["Satchel the crystals and win in under 4 minutes", "||Specimen GG and Late for Work.||"],
+    ["Take the ending you didn't pick in Run 1", "||Rather an Anticlimax (wait about 20 seconds).||"]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r4", game: "base", n: "Run 4", title: "The Hidden Hat", mode: "Chapter select · Chapter 3 to the end",
+  summary: "Start at Unforeseen Consequences, pick up the hat and carry it through the rest of the game. Put it down to fight, pick it up again, and save often.",
+  tasks: [
+    ["Pick up the hat in Unforeseen Consequences", "Pipes on the right, heading back towards the train stop from the front desk."],
+    ["Carry it to the end of Lambda Core", "||Take it through the teleporter with you: Rare Specimen.||"],
+    ["Find it again after the teleport", "||The cave with the dead scientist, past the orange crystals.||"],
+    ["Don't throw it away", "There's a second achievement; keep carrying."],
+    ["Carry it to the very end", "The Rarest Specimen."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r5", game: "base", n: "Run 5", title: "The pizza", mode: "Chapter select · Chapter 11 to the end",
+  summary: "Start at Questionable Ethics, take the pizza from the cafeteria and carry it to the final fight for the other secret ending.",
+  tasks: [
+    ["Take the pizza from the cafeteria bench", "Questionable Ethics."],
+    ["Keep carrying it", "||Through the teleporter at the end of Lambda Core.|| Save often."],
+    ["Find it again after the teleport", "||Same cave as the hat.||"],
+    ["Bring it to the final fight", "Pepperoni Precipitation."]
+  ],
+  body: [{ box: "savers" }] }
+];
+
+/* 100% Guide chapters. */
+const A = (ach, note) => ({ k: "ach", ach, note });
+const COLL = [
+{ key: "c02", game: "base", title: "Chapter 2: Anomalous Materials", obj: "The morning before the experiment.", sections: [
+  { title: "Achievements here", items: [A("tinkerer", "Front desk computer, then the alarm button after the guard finishes talking."), A("convection", "Break room microwave."), A("caffeine", "The break room machine counts; take damage first."), A("brownian", "Toilets by the HEV locker room."), A("lessthan", "Walk into the beam before the specimen goes in."), A("resonance", "Leave the cart alone for about a minute.")] }
+] },
+{ key: "c03", game: "base", title: "Chapter 3: Unforeseen Consequences", sections: [
+  { title: "Achievements here", items: [A("inflammatory", "Flare from the front desk, Headcrab in a small room towards the train stop."), A("megahertz", "Hallway with 6 Barnacles, grenades from the security room."), A("welldone", ""), A("prophylactic", ""), A("unified", "Hallway after the freezer room: one Headcrab, two Barnacles.")] },
+  { title: "Secret item", items: [{ key: "hat_pick", k: "item", title: "Hidden Hat", loc: "Back towards the train stop from the front desk, on the pipes to the right", html: `<p>Run 4 only. See Rare Specimen.</p><img data-img="s_hat4" alt="The hat">` }] }
+] },
+{ key: "c04", game: "base", title: "Chapter 4: Office Complex", obj: "Gather six companions and take the shortcut.", sections: [
+  { title: "Achievements here", items: [A("ourbrains", "Tick the followers below as they join."), A("permeable", "Break the tiles over the ladder."), A("calc", "Shotgun on leaping Headcrabs from here on.")] },
+  { title: "Followers", items: [
+    { key: "f1", k: "follower", title: "Guard 1", html: `<img data-img="s_f1" alt="Guard 1">` },
+    { key: "f2", k: "follower", title: "Guard 2", html: `<img data-img="s_f2" alt="Guard 2">` },
+    { key: "f3", k: "follower", title: "Female scientist", html: `<img data-img="s_f3" alt="Female scientist">` },
+    { key: "f4", k: "follower", title: "Guard 3", html: `<img data-img="s_f4" alt="Guard 3">` },
+    { key: "f5", k: "follower", title: "Guard 4", html: `<img data-img="s_f5" alt="Guard 4 and the scientist">` },
+    { key: "f6", k: "follower", title: "Scientist", loc: "Same room as guard 4. Bring everyone to the lift at the end.", html: `<img data-img="s_fend" alt="The meeting point">` }] }
+] },
+{ key: "c05", game: "base", title: "Chapter 5: We've Got Hostiles", sections: [
+  { title: "Achievements here", items: [A("digital", "Pick up a Sentry from behind."), A("kinetic", "The first Marine keeps throwing grenades."), A("unified", "End of the first conveyor belt.")] }
+] },
+{ key: "c06", game: "base", title: "Chapter 6: Blast Pit", sections: [
+  { title: "Achievements here", items: [A("remote", "Satchel on a Barnacle tongue."), A("graymatter", "The Magnum is at the bottom of the pit after the tentacle fight.")] }
+] },
+{ key: "c07", game: "base", title: "Chapters 7 and 8: Power Up, On A Rail", sections: [
+  { title: "Achievements here", items: [A("onestep", "Tripmines: save, lure, reload.")] }
+] },
+{ key: "c09", game: "base", title: "Chapters 9 and 10: Apprehension, Residue Processing", obj: "Neither guide covers Residue Processing; it has no achievements of its own.", sections: [
+  { title: "Achievements here", items: [A("deadreck", "First Assassins appear here.")] }
+] },
+{ key: "c11", game: "base", title: "Chapter 11: Questionable Ethics", sections: [
+  { title: "Achievements here", items: [A("ethically", "Save at the start and before each experiment."), A("quantum", "Hold alt fire on the Tau Cannon."), A("universal", "Snarks, alone."), A("futile", "")] },
+  { title: "Experiments", items: [
+    { key: "e1", k: "experiment", title: "1. Alien Grunt", loc: "Console in the room on your left", html: `<img data-img="s_e1" alt="Alien Grunt console">` },
+    { key: "e2", k: "experiment", title: "2. Snark cannon", loc: "Big red button, then the small one until it's empty", html: `<img data-img="s_e2" alt="Snark cannon">` },
+    { key: "e3", k: "experiment", title: "3. Vaporiser room", loc: "Control room up the stairs: Door Release, then the big red button", html: `<img data-img="s_e3" alt="Vaporiser">` },
+    { key: "e4", k: "experiment", title: "4. Gas canister", loc: "Snark and Xenarium room: canister into its compartment, then the button", html: `<img data-img="s_e4" alt="Gas canister">` },
+    { key: "e5", k: "experiment", title: "5. Laser", loc: "Four AUX lasers, then the main one, shield still plugged in", html: `<img data-img="s_e5" alt="Laser">` }] },
+  { title: "Secret item", items: [{ key: "pizza_pick", k: "item", title: "Pizza box", loc: "Bench in the cafeteria", html: `<p>Run 5 only.</p><img data-img="s_pizza1" alt="The pizza">` }] }
+] },
+{ key: "c12", game: "base", title: "Chapter 12: Surface Tension", sections: [
+  { title: "Achievements here", items: [A("centripetal", "The Hivehand arrives here."), A("nuclear", "Ichthyosaurs in the water, with the Tau."), A("stealth", "Save before the hangar.")] }
+] },
+{ key: "c13", game: "base", title: "Chapter 13: ||Forget About Freeman!||", sections: [
+  { title: "Achievements here", items: [A("nuclear", ""), A("kinetic", "")] }
+] },
+{ key: "c14", game: "base", title: "Chapter 14: Lambda Core", sections: [
+  { title: "Achievements here", items: [A("premature", "Hold the Gluon trigger."), A("hyper", "Several coolant pools."), A("deadreck", "Assassins jump right in front of you."), A("xenwhen", "||Save before the portal opens.||"), A("rare", "||Take the hat through the portal.||")] }
+] },
+{ key: "c15", game: "base", title: "Chapter 15: ||Xen||", sections: [
+  { title: "Achievements here", items: [A("orbital", ""), A("nuclear", "||Clear-water cave near the start.||"), A("rules", ""), A("popper", "")] },
+  { title: "Counts and items", items: [
+    { key: "p15", k: "protozoa", title: "Protozoans: 37 here", loc: "Kill every one; keep a tally." },
+    { key: "canister", k: "item", title: "||Cyanogen canister||", loc: "||In the research lab||", html: `<div class="spoil"><img data-img="s_can1" alt="The canister"></div>` },
+    { key: "hat_find", k: "item", title: "Hidden Hat (again)", loc: "||Cave with a dead scientist, past the orange crystals||", html: `<div class="spoil"><img data-img="s_cave3" alt="The cave"></div>` }] }
+] },
+{ key: "c16", game: "base", title: "Chapter 16: ||Gonarch's Lair||", sections: [
+  { title: "Achievements here", items: [A("gonad", ""), A("postmortem", ""), A("plan", ""), A("unquestionably", ""), A("doctor", ""), A("popper", "")] },
+  { title: "Research team bodies", items: [
+    { key: "b1", k: "body", title: "Body 1", loc: "||Before the healing pool and crystal, Bullsquid area||", html: `<div class="spoil"><img data-img="s_b1a" alt="Body 1"></div>` },
+    { key: "b2", k: "body", title: "Body 2", loc: "||When she stomps over you with no way out||", html: `<div class="spoil"><img data-img="s_b2" alt="Body 2"></div>` },
+    { key: "b3", k: "body", title: "Body 3", loc: "||Area with purple crystals||", html: `<div class="spoil"><img data-img="s_b3" alt="Body 3"></div>` },
+    { key: "b4", k: "body", title: "Body 4", loc: "||Stuck in a web after the cave exit is blocked||", html: `<div class="spoil"><img data-img="s_b4" alt="Body 4"></div>` },
+    { key: "b5", k: "body", title: "Body 5", loc: "||Small cave on the left when she jumps||", html: `<div class="spoil"><img data-img="s_b5" alt="Body 5"></div>` },
+    { key: "b6", k: "body", title: "Body 6", loc: "||On your left before setting everything alight||", html: `<div class="spoil"><img data-img="s_b6" alt="Body 6"></div>` },
+    { key: "b7", k: "body", title: "Body 7", loc: "||Past the secret room's ledges, on a spike. Needs the canister route.||", html: `<div class="spoil"><img data-img="s_b7" alt="Body 7"></div>` },
+    { key: "p16", k: "protozoa", title: "Protozoans: 22 here", loc: "Running total should reach 59." }] }
+] },
+{ key: "c17", game: "base", title: "Chapter 17: ||Interloper||", sections: [
+  { title: "Achievements here", items: [A("phd", ""), A("antimatter", ""), A("laser", "Save at every laser section."), A("contest", ""), A("decathlon", "Save before the chase, never during."), A("popper", "")] },
+  { title: "Counts", items: [{ key: "p17", k: "protozoa", title: "Protozoans: final 5 here", loc: "Running total 64." }] }
+] },
+{ key: "c18", game: "base", title: "Chapters 18 and 19: ||Nihilanth, Endgame||", sections: [
+  { title: "Achievements here", items: [A("specimengg", ""), A("lateforwork", "Save before the fight."), A("rarest", ""), A("pepperoni", ""), A("limitless", ""), A("anticlimax", "Save before the final choice.")] }
+] }
+];
+
+/* Screenshots from the guides (WebP files). */
+const IMGS = {
+"s_brown1": "../img/guides/black-mesa/black-mesa-ch02-bathroom.webp",
+"s_brown2": "../img/guides/black-mesa/black-mesa-ch02-paper.webp",
+"s_micro": "../img/guides/black-mesa/black-mesa-ch02-microwave.webp",
+"s_vend": "../img/guides/black-mesa/black-mesa-ch02-vending.webp",
+"s_tink1": "../img/guides/black-mesa/black-mesa-ch02-laptop.webp",
+"s_tink2": "../img/guides/black-mesa/black-mesa-ch02-alarm.webp",
+"s_reso": "../img/guides/black-mesa/black-mesa-ch02-cart.webp",
+"s_beam": "../img/guides/black-mesa/black-mesa-ch02-beam.webp",
+"s_proph": "../img/guides/black-mesa/black-mesa-ch03-headcrab.webp",
+"s_flare": "../img/guides/black-mesa/black-mesa-ch03-flare.webp",
+"s_ucoup1": "../img/guides/black-mesa/black-mesa-ch05-conveyor.webp",
+"s_ucoup2": "../img/guides/black-mesa/black-mesa-ch15-barnacle.webp",
+"s_hat1": "../img/guides/black-mesa/black-mesa-ch03-hat-route-1.webp",
+"s_hat2": "../img/guides/black-mesa/black-mesa-ch03-hat-route-2.webp",
+"s_hat3": "../img/guides/black-mesa/black-mesa-ch03-hat-route-3.webp",
+"s_hat4": "../img/guides/black-mesa/black-mesa-ch03-hat-spot.webp",
+"s_hat5": "../img/guides/black-mesa/black-mesa-ch03-hat-area.webp",
+"s_hat6": "../img/guides/black-mesa/black-mesa-ch03-hat-pipe.webp",
+"s_grenade": "../img/guides/black-mesa/black-mesa-ch03-grenades.webp",
+"s_perm": "../img/guides/black-mesa/black-mesa-ch04-shortcut.webp",
+"s_calc": "../img/guides/black-mesa/black-mesa-ch04-shotgun.webp",
+"s_f1": "../img/guides/black-mesa/black-mesa-ch04-follower-1.webp",
+"s_f2": "../img/guides/black-mesa/black-mesa-ch04-follower-2.webp",
+"s_f3": "../img/guides/black-mesa/black-mesa-ch04-follower-3.webp",
+"s_f4": "../img/guides/black-mesa/black-mesa-ch04-follower-4.webp",
+"s_f5": "../img/guides/black-mesa/black-mesa-ch04-follower-5.webp",
+"s_fend": "../img/guides/black-mesa/black-mesa-ch04-meeting-point.webp",
+"s_turret": "../img/guides/black-mesa/black-mesa-ch05-sentry.webp",
+"s_kinetic": "../img/guides/black-mesa/black-mesa-ch05-marine.webp",
+"s_satchel": "../img/guides/black-mesa/black-mesa-ch06-barnacle.webp",
+"s_magnum": "../img/guides/black-mesa/black-mesa-ch07-magnum.webp",
+"s_trip": "../img/guides/black-mesa/black-mesa-ch07-tripmines.webp",
+"s_assassin": "../img/guides/black-mesa/black-mesa-ch09-assassin.webp",
+"s_e1": "../img/guides/black-mesa/black-mesa-ch11-experiment-1.webp",
+"s_e2": "../img/guides/black-mesa/black-mesa-ch11-experiment-2.webp",
+"s_e3": "../img/guides/black-mesa/black-mesa-ch11-experiment-3.webp",
+"s_e4": "../img/guides/black-mesa/black-mesa-ch11-experiment-4.webp",
+"s_e5": "../img/guides/black-mesa/black-mesa-ch11-experiment-5.webp",
+"s_tau": "../img/guides/black-mesa/black-mesa-ch11-tau.webp",
+"s_snark1": "../img/guides/black-mesa/black-mesa-ch11-snarks.webp",
+"s_snark2": "../img/guides/black-mesa/black-mesa-ch11-snark-kills.webp",
+"s_pizza1": "../img/guides/black-mesa/black-mesa-ch11-pizza.webp",
+"s_pizza2": "../img/guides/black-mesa/black-mesa-ch11-cafeteria.webp",
+"s_pizza3": "../img/guides/black-mesa/black-mesa-ch11-counter.webp",
+"s_hive": "../img/guides/black-mesa/black-mesa-ch12-hivehand.webp",
+"s_fish1": "../img/guides/black-mesa/black-mesa-ch12-water.webp",
+"s_hangar": "../img/guides/black-mesa/black-mesa-ch12-hangar.webp",
+"s_gluon": "../img/guides/black-mesa/black-mesa-ch14-gluon.webp",
+"s_coolant": "../img/guides/black-mesa/black-mesa-ch14-coolant.webp",
+"s_portal": "../img/guides/black-mesa/black-mesa-ch14-portal.webp",
+"s_fish2": "../img/guides/black-mesa/black-mesa-ch15-water.webp",
+"s_cave1": "../img/guides/black-mesa/black-mesa-ch15-cave-approach.webp",
+"s_cave2": "../img/guides/black-mesa/black-mesa-ch15-crystals.webp",
+"s_cave3": "../img/guides/black-mesa/black-mesa-ch15-cave.webp",
+"s_cave4": "../img/guides/black-mesa/black-mesa-ch15-island.webp",
+"s_cave5": "../img/guides/black-mesa/black-mesa-ch15-cave-mouth.webp",
+"s_proto": "../img/guides/black-mesa/black-mesa-ch15-protozoan.webp",
+"s_orb1": "../img/guides/black-mesa/black-mesa-ch15-jump-1.webp",
+"s_orb2": "../img/guides/black-mesa/black-mesa-ch15-jump-2.webp",
+"s_orb3": "../img/guides/black-mesa/black-mesa-ch15-jump-3.webp",
+"s_orb4": "../img/guides/black-mesa/black-mesa-ch15-jump-4.webp",
+"s_lab": "../img/guides/black-mesa/black-mesa-ch15-lab.webp",
+"s_mat1": "../img/guides/black-mesa/black-mesa-ch15-whiteboard.webp",
+"s_mat2": "../img/guides/black-mesa/black-mesa-ch15-mat.webp",
+"s_can1": "../img/guides/black-mesa/black-mesa-ch15-canister.webp",
+"s_can2": "../img/guides/black-mesa/black-mesa-ch16-teleporter.webp",
+"s_can3": "../img/guides/black-mesa/black-mesa-ch16-pod.webp",
+"s_can4": "../img/guides/black-mesa/black-mesa-ch16-machine.webp",
+"s_ledge": "../img/guides/black-mesa/black-mesa-ch16-ledge.webp",
+"s_finish": "../img/guides/black-mesa/black-mesa-ch16-finish.webp",
+"s_b1a": "../img/guides/black-mesa/black-mesa-ch16-body-1a.webp",
+"s_b1b": "../img/guides/black-mesa/black-mesa-ch16-body-1b.webp",
+"s_b2": "../img/guides/black-mesa/black-mesa-ch16-body-2.webp",
+"s_b3": "../img/guides/black-mesa/black-mesa-ch16-body-3.webp",
+"s_b4": "../img/guides/black-mesa/black-mesa-ch16-body-4.webp",
+"s_b5": "../img/guides/black-mesa/black-mesa-ch16-body-5.webp",
+"s_b6": "../img/guides/black-mesa/black-mesa-ch16-body-6.webp",
+"s_b7": "../img/guides/black-mesa/black-mesa-ch16-body-7.webp",
+"s_ctrl": "../img/guides/black-mesa/black-mesa-ch17-controller.webp",
+"s_las1": "../img/guides/black-mesa/black-mesa-ch17-laser-1.webp",
+"s_las2": "../img/guides/black-mesa/black-mesa-ch17-laser-2.webp",
+"s_las3": "../img/guides/black-mesa/black-mesa-ch17-laser-3.webp",
+"s_las4": "../img/guides/black-mesa/black-mesa-ch17-laser-4.webp",
+"s_las5": "../img/guides/black-mesa/black-mesa-ch17-laser-5.webp",
+"s_vort": "../img/guides/black-mesa/black-mesa-ch17-village.webp",
+"s_snack1": "../img/guides/black-mesa/black-mesa-ch17-crates.webp",
+"s_snack2": "../img/guides/black-mesa/black-mesa-ch17-canister.webp",
+"s_garg": "../img/guides/black-mesa/black-mesa-ch17-chase.webp",
+"s_cry1": "../img/guides/black-mesa/black-mesa-ch18-pads.webp",
+"s_cry2": "../img/guides/black-mesa/black-mesa-ch18-crystals.webp",
+"s_cry3": "../img/guides/black-mesa/black-mesa-ch18-pad.webp",
+"s_end": "../img/guides/black-mesa/black-mesa-ch19-tram.webp"
+};
+
+/* Reference boxes (HTML) shown inside runs. */
+const BOXES = {
+basics: { title: "Blind-run basics (no spoilers)", html: `<ul>
+<li><b>Manual saves</b> at the start of each chapter and before big fights. Autosaves get overwritten.</li>
+<li><b>Vending machines</b> only give cans when you're hurt.</li>
+<li><b>Sentry guns</b> can be picked up from behind.</li>
+<li><b>Counted achievements</b> (Magnum headshots, Snark kills and so on) keep their progress between saves and runs.</li>
+</ul>` },
+savers: { title: "Time savers: Black Mesa", html: `<ul>
+<li><b>Chapter select:</b> counted achievements carry over between runs, so replay single chapters instead of whole runs.</li>
+<li><b>Quicksave loops:</b> Unified Coupling Theorum (one Headcrab, quickload after each grab), One Step Ahead (lay a mine, save, lure, reload) and Kinetic Repulsion (the first Marine keeps throwing grenades).</li>
+<li><b>Mega Hertz:</b> the 6-Barnacle hallway in Unforeseen Consequences is a guaranteed multi-kill.</li>
+<li><b>Permeable Infrastructure</b> comes free with Our Brains And Your Brawn.</li>
+<li><b>Specimen GG</b> is part of the fast strategy for Late for Work: do them together.</li>
+<li><b>Manual saves in the final chapters</b> for Protozoans and bodies; autosaves get overwritten.</li>
+<li><b>buddha</b> works without sv_cheats and makes risky attempts safer. <b>sv_infinite_ammo</b> needs cheats, so don't use it.</li>
+<li><b>If you ever enable sv_cheats:</b> set <code>sv_cheats 0</code>, quicksave and reload before going for achievements.</li>
+<li><b>Resetting one achievement:</b> <code>achievement_reset &lt;name&gt;</code> in the console. <a href="https://docs.google.com/spreadsheets/d/1YMQITFwiwU3XwjpqW27wbtqmhXSUy5sYX9Nx8Zi30ck/edit?usp=sharing" target="_blank" rel="noopener">Internal names ↗</a></li>
+</ul>` }
+};
+
+/* No automatic ticks: several of these achievements are reported to fail even when every step is done. */
+const AUTO = [];
+
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", issue: "Reported issues" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", follower: "Follower", experiment: "Experiment", body: "Research team", protozoa: "Protozoans", item: "Secret item" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", follower: "Followers", experiment: "Experiments", body: "Research team", protozoa: "Protozoans", item: "Secret items" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  if (src.spoil === true) out.spoil = true;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings becomes a tap-to-reveal bar */
+const SP = t => t.replace(/\|\|(.+?)\|\|/g, '<span class="spoil" tabindex="0">$1</span>');
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(SP(t));
+}
+const nm = a => a.sp === "n" ? `<span class="spoil" tabindex="0">${esc(a.name)}</span>` : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? `<span class="spoil" tabindex="0">${esc(a.desc)}</span>` : esc(a.desc);
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+function rich(h) {
+  return buttons(h)
+    .replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${esc(BY_ID[id].name)}</a>`).join("")}</div>`)
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<table class="narrow">/g, '<div class="tablewrap narrow"><table>').replace(/<\/table>/g, "</table></div>");
+}
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => i.k === rule.kind && i.ch !== undefined && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => i.k === rule.kind && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part)).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button><button data-filter="issue" aria-pressed="false">Issues</button></span>
+      ${PARTS.length > 1 ? `<span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>` : ""}
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">Five runs. Run 1 is a blind playthrough on your normal difficulty just to enjoy the game, with manual saves at each chapter so the later runs can start anywhere. Runs 2 and 3 clean up every chapter achievement using New Game\u2019s chapter select, and runs 4 and 5 are the two long carrying jobs for the secret items. Each run\u2019s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2 to 5</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">${fmt("Chapter by chapter, with every achievement you can get there, the six Office Complex followers, the five experiments, the seven research team bodies, the Protozoan counts and the secret items. Chapters from ||Xen|| onwards keep their names hidden until tapped. Best left closed during your blind first run.")}</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Done: ${esc(it.title.replace(/\|\|/g, ""))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { const h = rich(GUIDES[id]); panel.innerHTML = BY_ID[id].sp ? `<div class="spoil">${h}</div>` : h; panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+/* tap a hidden spoiler to reveal it (without ticking a checkbox or following a link) */
+function reveal(e) {
+  if (state.spoil) return;
+  const s = e.target.closest && e.target.closest(".spoil:not(.shown)");
+  if (!s) return;
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault(); e.stopPropagation();
+  s.classList.add("shown");
+}
+document.addEventListener("click", reveal, true);
+document.addEventListener("keydown", reveal, true);
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", !!state.spoil);
+  const b = document.getElementById("spoil-all");
+  b.setAttribute("aria-pressed", String(!!state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers";
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+mainEl.addEventListener("click", e => {
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "spoil-all") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (filter === "issue" && !(a.tags || []).includes("issue")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm2 = document.getElementById("no-match"); if (!nm2) { nm2 = document.createElement("p"); nm2.id = "no-match"; nm2.className = "empty"; document.getElementById("view-ach").appendChild(nm2); } nm2.hidden = !(query && n === 0); nm2.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "black-mesa-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as black-mesa-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a black-mesa-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.23";
+const CACHE = "checklists-v1.4.24";
 const FILES = [
   "./",
   "manifest.json",
@@ -147,7 +147,10 @@ const FILES = [
   "img/guides/lego-star-wars-skywalker-saga/lego-star-wars-skywalker-saga-upgrades-menu.webp",
   "img/cards/dead-rising-deluxe-remaster.webp",
   "img/logos/dead-rising-deluxe-remaster.webp",
-  "img/banners/dead-rising-deluxe-remaster.webp"
+  "img/banners/dead-rising-deluxe-remaster.webp",
+  "img/cards/black-mesa.webp",
+  "img/logos/black-mesa.webp",
+  "img/banners/black-mesa.webp"
 ];
 
 self.addEventListener("install", e => {

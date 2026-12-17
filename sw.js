@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.24";
+const CACHE = "checklists-v1.4.25";
 const FILES = [
   "./",
   "manifest.json",
@@ -150,7 +150,10 @@ const FILES = [
   "img/banners/dead-rising-deluxe-remaster.webp",
   "img/cards/black-mesa.webp",
   "img/logos/black-mesa.webp",
-  "img/banners/black-mesa.webp"
+  "img/banners/black-mesa.webp",
+  "img/cards/half-life-2.webp",
+  "img/logos/half-life-2.webp",
+  "img/banners/half-life-2.webp"
 ];
 
 self.addEventListener("install", e => {

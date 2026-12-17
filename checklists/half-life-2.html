@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#0c0c0b">
+<title>Half-Life 2 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #0c0c0b; --bg-2: #141412; --card: #1a1a18; --card-2: #23231f; --ink: #ecebe6; --ink-soft: #a5a49c;
+    --accent: #e8892e; --accent-ink: #1a0e03; --gold: #e6c07a; --green: #9cc47a; --blue: #8fb3cc; --violet: #b9a6d8; --orange: #f5a85c; --warn: #ff8a72;
+    --line: rgba(165, 164, 156, .2); --done-bg: rgba(156, 196, 122, .08);
+    --check-line: #4f4e48; --task-line: #34342f; --kbd-bg: #26261f; --kbd-line: #42423a; --header-ink: #e3e2dc; --desc-ink: #d9d8d1; --totop-bg: rgba(35, 35, 31, .92);
+    /* one colour per part: Half-Life 2, Episode One, Episode Two */
+    --c-base: var(--accent); --c-ep1: #79b4c6; --c-ep2: #9bbf6e;
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(12,12,11,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: #1a0705; }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+  /* ---- parts ---- */
+  [data-p="base"] { --pc: var(--c-base); } [data-p="ep1"] { --pc: var(--c-ep1); } [data-p="ep2"] { --pc: var(--c-ep2); }
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds */
+  .kind.k-ach { color: var(--accent); } .kind.k-story { color: var(--blue); } .kind.k-survivor { color: var(--green); } .kind.k-juice { color: var(--orange); }
+  .kind.k-sticker { color: var(--gold); } .kind.k-book { color: var(--violet); } .kind.k-item { color: var(--warn); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .tablewrap.narrow table { min-width: 0; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  .tag.issue { color: var(--warn); border-style: dashed; }
+  .issue { border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 7%, transparent); padding: .55rem .7rem; }
+  .issue > b:first-child { display: block; color: var(--warn); font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .issue ul { margin: .3rem 0 0; }
+  .vid { display: inline-block; font-weight: 600; }
+  .kind.k-lambda { color: var(--accent); } .kind.k-grub { color: var(--green); } .kind.k-web { color: var(--violet); } .kind.k-radar { color: var(--blue); } .kind.k-gunship { color: var(--warn); } .kind.k-sniper { color: var(--orange); } .kind.k-flare { color: var(--gold); }
+  /* spoilers: inline bars and whole blocks that collapse to a tap-to-reveal bar */
+  body:not(.spoilers) div.spoil:not(.shown) { color: var(--ink-soft); background: var(--bg); border: 1px dashed var(--kbd-line); padding: .5rem .7rem; border-radius: 3px; cursor: pointer; user-select: none; }
+  body:not(.spoilers) div.spoil:not(.shown) > * { display: none; }
+  body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; font-weight: 600; font-size: .9rem; }
+  div.spoil > * + * { margin-top: .5rem; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/half-life-2.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/half-life-2.webp" alt="Half-Life 2" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">Half-Life 2</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 69 achievements for Half-Life 2, Episode One and Episode Two, a four-run plan that starts with a blind story playthrough, and a chapter-by-chapter 100% guide with every Lambda Cache, Antlion Grub cluster, Web and Radar Cache, sniper and gunship. Achievements that players report as buggy are flagged. Story spoilers stay hidden until you tap them. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoil-all" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names and descriptions from Steam (app 220, which now includes both Episodes; 5 of 69 unlocked when this was made). Strategies, collectible locations and the reported problems come from Cynic 0055's 100% Achievement Guides for Half-Life 2, Episode One and Episode Two on Steam Community and their comment sections, linked in every section.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "half-life-2-checklist-v1";
+
+/* Already unlocked on Steam when this guide was made (ticked on a fresh save). */
+const PRE = ["malcontent", "trusty", "anchor", "barnacle", "submissive"];
+
+const PARTS = [
+  { key: "base", label: "Half-Life 2", short: "HL2" },
+  { key: "ep1", label: "Episode One", short: "Ep. One" },
+  { key: "ep2", label: "Episode Two", short: "Ep. Two" }
+];
+
+const SECTIONS = [
+{ id: "b_story", game: "base", title: "Half-Life 2: story", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2241627455", intro: "Unlock as you play through Half-Life 2. Nothing to hunt for; they come with the story.",
+  items: [
+  { id: "malcontent", name: "Malcontent", desc: "Escape the apartment block raid.", pct: 85.0, tags: ["story"], runs: ["r1"] },
+  { id: "trusty", name: "Trusty Hardware", desc: "Get the crowbar.", pct: 83.8, tags: ["story"], runs: ["r1"] },
+  { id: "anchor", name: "Anchor's Aweigh!", desc: "Get the airboat.", pct: 82.5, tags: ["story"], runs: ["r1"] },
+  { id: "heavy", name: "Heavy Weapons", desc: "Get the airboat's mounted gun.", pct: 81.2, tags: ["story"], runs: ["r1"] },
+  { id: "revenge", name: "Revenge!", desc: "Destroy the hunter-chopper in Half-Life 2.", pct: 80.0, tags: ["story"], runs: ["r1"] },
+  { id: "zeropoint", name: "Zero-Point Energy", desc: "Get the Gravity Gun in Black Mesa East.", pct: 78.8, tags: ["story"], runs: ["r1"] },
+  { id: "hallowed", name: "Hallowed Ground", desc: "Escort Gregori safely through the church cemetery.", pct: 40.0, tags: ["story"], runs: ["r1"] },
+  { id: "cubbage", name: "Where Cubbage Fears to Tread", desc: "Defend Little Odessa from the gunship attack.", pct: 38.0, tags: ["story"], runs: ["r1"] },
+  { id: "warden", name: "Warden Freeman", desc: "Survive the second turret standoff in Nova Prospekt.", pct: 75.0, tags: ["story"], runs: ["r1"] },
+  { id: "follow", name: "Follow Freeman", desc: "Gain command of a squad of rebels in the uprising.", pct: 73.8, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "radiation", name: "Radiation Levels Detected", desc: "Get through the toxic tunnel under City 17 in Half-Life 2.", pct: 72.5, tags: ["story"], runs: ["r1"] },
+  { id: "plaza", name: "Plaza Defender", desc: "Survive the generator plaza standoff in chapter Anticitizen One.", pct: 71.2, tags: ["story"], runs: ["r1"] },
+  { id: "fightpower", name: "Fight the Power", desc: "Shut down the supression device by disabling its generators.", pct: 70.0, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "giantkiller", name: "Giant Killer", desc: "Survive the rooftop strider battle in the ruins of City 17.", pct: 67.5, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "singularity", name: "Singularity Collapse", desc: "Destroy the Citadel's reactor core.", pct: 33.0, tags: ["story"], runs: ["r1"], sp: "d" }
+  ] },
+{ id: "b_extra", game: "base", title: "Half-Life 2: challenges and secrets", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2241627455", intro: "Optional tasks, counters and the 45 Lambda Caches. Chapter select lets you replay any chapter for these, so nothing is permanently missable, but several have only one chance per chapter.",
+  items: [
+  { id: "defiant", name: "Defiant", desc: "Hit the trashcan cop with the can.", pct: 45.0, tags: [], runs: ["r2"] },
+  { id: "submissive", name: "Submissive", desc: "Put the can in the trash.", pct: 55.0, tags: [], runs: ["r2"] },
+  { id: "whatcat", name: "What cat?", desc: "Break the mini-teleporter in Kleiner's lab.", pct: 61.2, tags: [], runs: ["r2"] },
+  { id: "barnacle", name: "Barnacle Bowling", desc: "Kill five barnacles with one barrel.", pct: 77.5, tags: [], runs: ["r2"] },
+  { id: "vorticough", name: "Vorticough", desc: "Discover the hidden singing vortigaunt cave in chapter Water Hazard.", pct: 56.2, tags: ["issue"], runs: ["r2"] },
+  { id: "blast", name: "Blast from the Past", desc: "Find the HEV Suit Charger faceplate in Eli's scrapyard.", pct: 65.0, tags: [], runs: ["r2"] },
+  { id: "twopoints", name: "Two Points", desc: "Use DOG's ball to make a basket in Eli's scrapyard.", pct: 60.0, tags: ["missable", "issue"], runs: ["r2"] },
+  { id: "zombiechopper", name: "Zombie Chopper", desc: "Play through Ravenholm using only the Gravity Gun.", pct: 47.5, tags: ["missable"], runs: ["r2"] },
+  { id: "osha", name: "OSHA Violation", desc: "Kill 3 enemies using the crane.", pct: 66.2, tags: ["missable"], runs: ["r2"] },
+  { id: "targetted", name: "Targetted Advertising", desc: "Pin a soldier to the billboard in chapter Highway 17.", pct: 63.8, tags: ["missable"], runs: ["r2"] },
+  { id: "keepoff", name: "Keep Off the Sand!", desc: "Cross the antlion beach in chapter Sandtraps without touching the sand.", pct: 35.0, tags: ["missable"], runs: ["r2"] },
+  { id: "bughunt", name: "Bug Hunt", desc: "Use the antlions to kill 50 enemies.", pct: 76.2, tags: [], runs: ["r2"], sp: "d" },
+  { id: "onemanarmy", name: "One Man Army", desc: "Destroy six gunships in Half-Life 2.", pct: 68.8, tags: ["collect"], runs: ["r2"] },
+  { id: "flushed", name: "Flushed", desc: "Kill an enemy with a toilet.", pct: 50.0, tags: [], runs: ["r2"] },
+  { id: "hackattack", name: "Hack Attack!", desc: "Kill five enemies with a Manhack.", pct: 48.8, tags: [], runs: ["r2"] },
+  { id: "countersniper", name: "Counter-Sniper", desc: "Kill all of the snipers in City 17.", pct: 58.8, tags: ["collect"], runs: ["r2"] },
+  { id: "atomizer", name: "Atomizer", desc: "Disintegrate 15 soldiers by throwing them into a Combine ball field.", pct: 62.5, tags: [], runs: ["r2"], sp: "d" },
+  { id: "lambda", name: "Lambda Locator", desc: "Find all lambda caches in Half-Life 2.", pct: 30.0, tags: ["collect"], runs: ["r2"] }
+  ] },
+{ id: "e1_story", game: "ep1", title: "Episode One: story", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2241677679", intro: "Unlock as you play through Episode One. Descriptions are hidden because they give away how Half-Life 2 ends.",
+  items: [
+  { id: "watchhead", name: "Watch Your Head!", desc: "Make it to the bottom of the Citadel's main elevator shaft in one piece.", pct: 55.0, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "containment", name: "Containment", desc: "Contain the Citadel core.", pct: 53.8, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "elevator", name: "Elevator Action", desc: "Survive long enough to get on the parking garage elevator.", pct: 51.2, tags: ["story"], runs: ["r1"] },
+  { id: "attica", name: "Attica!", desc: "Destroy the gunship in the hospital attic.", pct: 45.0, tags: ["story"], runs: ["r1"] },
+  { id: "escape", name: "Escape From City 17", desc: "Escape City 17 with Alyx.", pct: 43.8, tags: ["story"], runs: ["r1"], sp: "d" }
+  ] },
+{ id: "e1_extra", game: "ep1", title: "Episode One: challenges", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2241677679", intro: "All in one careful run, built around The One Free Bullet: after the one padlock shot, only the Crowbar, Gravity Gun, grenades and rockets.",
+  items: [
+  { id: "thinkfast", name: "Think Fast!", desc: "Kill an Elite Soldier with his own energy ball.", pct: 25.0, tags: [], runs: ["r3"] },
+  { id: "conservationist", name: "Conservationist", desc: "Kill five enemies with the same energy ball.", pct: 16.2, tags: [], runs: ["r3"] },
+  { id: "pacifist", name: "Pacifist", desc: "Contain the Citadel core without killing any stalkers.", pct: 17.5, tags: ["missable"], runs: ["r3"], sp: "d" },
+  { id: "carcrusher", name: "Car Crusher", desc: "Use the cars to squash 15 antlions in Episode One.", pct: 20.0, tags: [], runs: ["r3"] },
+  { id: "zombieque", name: "Zombie-que", desc: "Use flares to light 15 zombies on fire.", pct: 13.8, tags: [], runs: ["r3"] },
+  { id: "livebait", name: "Live Bait", desc: "Help Alyx snipe 30 enemies in Episode One.", pct: 23.8, tags: [], runs: ["r3"], sp: "d" },
+  { id: "citizenescort", name: "Citizen Escort", desc: "Don't let any citizens die when escorting them to the escape train.", pct: 31.2, tags: ["missable"], runs: ["r3"], sp: "d" },
+  { id: "onefreebullet", name: "The One Free Bullet", desc: "Finish the game firing exactly one bullet. Grenade, crowbar, rocket, and Gravity Gun kills are okay!", pct: 8.8, tags: ["missable", "issue"], runs: ["r3"] }
+  ] },
+{ id: "e2_story", game: "ep2", title: "Episode Two: story", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2246222046", intro: "Unlock as you play through Episode Two, plus Gnome Alone, which pops just from loading the game.",
+  items: [
+  { id: "gnomealone", name: "Gnome Alone", desc: "Launch Half-Life 2 after Gabe Newell launched a garden gnome into space.", pct: 57.5, tags: ["issue"], runs: ["r1"] },
+  { id: "intobreach", name: "Into the Breach", desc: "Help Griggs and Sheckley hold off the antlion invasion inside the mine shaft.", pct: 46.2, tags: ["story"], runs: ["r1"] },
+  { id: "twofer", name: "Twofer", desc: "Defeat both antlion guards outside the White Forest.", pct: 42.5, tags: ["story"], runs: ["r1"] },
+  { id: "meethunters", name: "Meet the Hunters", desc: "Survive the Hunter ambush with Alyx.", pct: 41.2, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "gunishment", name: "Gunishment!", desc: "Destroy the Combine Autogun in the junkyard.", pct: 40.0, tags: ["story"], runs: ["r1"] },
+  { id: "quietmountain", name: "Quiet Mountain Getaway", desc: "Survive the ambush at White Forest Inn.", pct: 37.5, tags: ["story"], runs: ["r1"] },
+  { id: "secondary", name: "Secondary Silo Secured", desc: "Secure the launch doors on missile silo 2.", pct: 36.2, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "defense", name: "Defense of the Armament", desc: "Save the missile silo from the Combine offensive.", pct: 33.8, tags: ["story"], runs: ["r1"], sp: "d" }
+  ] },
+{ id: "e2_extra", game: "ep2", title: "Episode Two: challenges and collectibles", src: "https://steamcommunity.com/sharedfiles/filedetails/?id=2246222046", intro: "One long, careful run: 333 Grubs and 9 Web Caches in the first two chapters, a garden gnome to carry to the end, and 5 Radar Caches.",
+  items: [
+  { id: "graverobber", name: "Grave Robber", desc: "Steal a Zombine's grenade.", pct: 26.2, tags: [], runs: ["r4"] },
+  { id: "acidreflex", name: "Acid Reflex", desc: "Kill an acid antlion worker.", pct: 52.5, tags: [], runs: ["r4"] },
+  { id: "deadlyharvest", name: "Deadly Harvest", desc: "Kill an enemy by planting a hopper mine.", pct: 38.8, tags: [], runs: ["r4"] },
+  { id: "bonebreaker", name: "Bone Breaker", desc: "Kill 30 enemies with thrown physics objects.", pct: 21.2, tags: [], runs: ["r4"] },
+  { id: "getsomegrub", name: "Get Some Grub", desc: "Squish every antlion grub in Episode Two.", pct: 6.2, tags: ["collect", "missable", "issue"], runs: ["r4"] },
+  { id: "pinata", name: "Piñata Party", desc: "Find and break every web cache in Episode Two.", pct: 15.0, tags: ["collect"], runs: ["r4"] },
+  { id: "payback", name: "Payback", desc: "Kill a Hunter with its own flechettes.", pct: 18.8, tags: [], runs: ["r4"] },
+  { id: "hotpotato", name: "Hot Potat0wned", desc: "Kill a Combine soldier with his own grenade.", pct: 10.0, tags: [], runs: ["r4"] },
+  { id: "clinic", name: "Puttin' On a Clinic", desc: "Defeat the chopper in Episode Two without any misses.", pct: 12.5, tags: ["missable"], runs: ["r4"] },
+  { id: "gpr", name: "Gordon Propelled Rocket", desc: "Unlock the rocket launcher lambda cache in chapter Under The Radar.", pct: 32.5, tags: [], runs: ["r4"] },
+  { id: "cachechecker", name: "Cache Checker", desc: "Find every radar cache in chapter Under The Radar.", pct: 28.8, tags: ["collect"], runs: ["r4"] },
+  { id: "pedal", name: "Pedal to the Metal", desc: "Beat DOG in a race to the White Forest base.", pct: 27.5, tags: [], runs: ["r4"] },
+  { id: "hitandrun", name: "Hit and Run", desc: "Run over 20 enemies with the car in Episode Two.", pct: 22.5, tags: [], runs: ["r4"] },
+  { id: "neighborhood", name: "Neighborhood Watch", desc: "Save all buildings outside the missile silo from destruction.", pct: 7.5, tags: ["missable"], runs: ["r4"], sp: "d" },
+  { id: "littlerocket", name: "Little Rocket Man", desc: "Send the garden gnome into space.", pct: 11.2, tags: ["missable", "issue"], runs: ["r4"] }
+  ] },
+];
+
+const ISSUE = (items) => `<div class="issue"><b>Reported issues</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {
+malcontent: `<p>Story. Comes at the end of Point Insertion when you escape the raid over the rooftops.</p>`,
+trusty: `<p>Story. In A Red Letter Day, after the teleport, you get stuck at some wooden planks while running from Scanners. Go back the way you came and someone drops it off for you.</p>`,
+anchor: `<p>Story. You get the airboat at the end of Route Kanal.</p>`,
+heavy: `<p>Story. At the Resistance checkpoint in Water Hazard your airboat gets a mounted gun.</p>`,
+revenge: `<p>Story. In the big reservoir in Water Hazard the helicopter comes back; shoot it down with the airboat gun.</p>`,
+zeropoint: `<p>Story. You get the Gravity Gun in Black Mesa East.</p>`,
+hallowed: `<p>Story. Get through the cemetery in Ravenholm with Father Grigori. Let him do the shooting (useful if you're doing Zombie Chopper). It unlocks once you crawl under the gate he lifts.</p>`,
+cubbage: `<p>Story. Destroy the gunship that attacks New Little Odessa in Highway 17 with the RPG (three direct hits). It also counts towards {{onemanarmy|One Man Army}}.</p>`,
+warden: `<p>Story. Survive the second turret standoff in Entanglement.</p>`,
+follow: `<p>Story. <span class="spoil" tabindex="0">In Anticitizen One, collect rebels into your squad with the squad key (default C; Back on a controller). Four members unlocks it.</span></p>`,
+radiation: `<p>Story. In Anticitizen One, cross the radioactive water by hopping across crates (or sprint if your health allows). Unlocks once you climb the broken pipe and drop through the vent.</p>`,
+plaza: `<p>Story. Defend Alyx in the plaza while she opens the gate, then get through it.</p>`,
+fightpower: `<p>Story. Disable the three generators in Follow Freeman!</p>`,
+giantkiller: `<p>Story. On the rooftop with the rocket resupply crate in Follow Freeman!, kill the two Striders.</p>`,
+singularity: `<p>Story. The final objective of Half-Life 2.</p>`,
+defiant: `<p>In Point Insertion, after you escape the interrogation through a window and climb the stairs back into the processing building, a guard knocks a can off a bin in front of a gate. <b>Save here.</b> Pick up the can and throw it at him.</p><p>You already have {{submissive|Submissive}}; just replay the chapter from chapter select.</p>`,
+submissive: `<p>Same spot as {{defiant|Defiant}}: put the can in the bin instead. Hitting him first and then binning it doesn't count, so reload between the two.</p>`,
+whatcat: `<p>In Kleiner's lab, after getting the HEV suit and before following everyone into the next room, find the small teleporter with a potted cactus near the door you came in by. Press its button to send the cactus (or anything else) across, and keep sending it back and forth. On the 11th trip the teleporter explodes.</p>`,
+barnacle: `<p>Route Kanal: after blowing up the wooden bridge, head under an overpass to two Barnacles, then round the corner to explosive barrels and a line of 14 Barnacles. Save, roll a barrel towards the middle so one grabs it, and shoot it near the top to kill at least 5.</p>`,
+vorticough: `<p>Water Hazard: after destroying the helicopter and opening the next sluice, don't drive up the broken wooden walkway. Go past it to the left to a concrete wall with two drain pipes, one with its grate hanging open. Back the airboat up to it and jump from the fan up into the pipe (it's fiddly; you keep sliding off). <b>Save inside</b>, then sprint down the toxic tunnel and turn left into the cave with the singing Vortigaunt.</p>${ISSUE(["The achievement can be delayed. Let the song finish, loot the crates and wait, and check your achievements before leaving.", "The toxic tunnel will probably kill you on the way back, so keep the save from inside the pipe."])}`,
+blast: `<p>Right after getting the Gravity Gun in Black Mesa East, look at the wall to the right of where you took it. Climb the crates onto the old terminals, jump to look through the railing, and pull the yellow faceplate out with the Gravity Gun.</p>`,
+twopoints: `<p>In the scrapyard, catch three crates that Dog throws, then he fetches his ball. <b>Save as soon as the ball appears.</b> Get it through the hoop with the Gravity Gun, either by aiming or by stacking crates and dropping it in from above.</p><p>Take the ball with you: it's indestructible (except to fire and explosions) and is the best weapon for {{zombiechopper|Zombie Chopper}}.</p>${ISSUE(["If you wait around too long the chapter moves on and you're forced out of the scrapyard, so save first."])}`,
+zombiechopper: `<p>Save as soon as Ravenholm starts. Use only the Gravity Gun for the whole chapter: no shots, no grenades, not even the crowbar. Carry Dog's ball, cinder blocks or saw blades at all times; explosive barrels help too.</p><ul><li>Fight indoors where you can keep track of your projectiles (including the elevator and gondola waits).</li><li>Run from Poison Zombies.</li><li>Let Father Grigori do the killing in the cemetery; you can take the shotgun he gives you but don't fire it.</li><li>In the flooded mine, swim past the Barnacles rather than fighting.</li></ul><p>It unlocks when you step out of the mine.</p>`,
+osha: `<p>Highway 17, the shipping depot with the magnetic crane. <b>Save in the crane.</b> Turn right to face the Northern Petrol warehouse; soldiers come out of a garage door. Pick up the red container on the landing opposite and sweep it into them. All 3 must die from the crane. This is the only chance in the chapter, so reload if they die another way.</p>`,
+targetted: `<p>Highway 17: approaching the bridge with the laser gate, there's a car blockade with a tipped oil tanker. Before clearing it, go up the small hill on the right to get the Crossbow. Through the scope, a soldier stands in front of a Petrol billboard at the far end of the bridge: pin him to it. Only chance in the game; replay the chapter if missed.</p>`,
+keepoff: `<p>Sandtraps: after leaving the outpost by the secret exit, a Resistance member tells you to stay on the rocks. Cross the whole beach without touching the sand, building bridges from planks, pallets and anything else with the Gravity Gun, and carry them forward to reuse. If Antlions appear, you've failed: reload. Save at the start and often after. It unlocks when you drop into the big sand pit with explosive barrels.</p>`,
+bughunt: `<p><span class="spoil" tabindex="0">After the Antlion Guard on the beach you get Pheropod bait to command Antlions. On the way into Nova Prospekt, let the Antlions do the killing; there are more than 50 enemies.</span></p>`,
+onemanarmy: `<p>Destroy 6 gunships in Half-Life 2: three in Highway 17 and three in Sandtraps. Three rocket hits each. Locations are ticked in the 100% Guide.</p>`,
+flushed: `<p>Start of Nova Prospekt: take the toilet from the last cell on the left, carry it downstairs, enter the cell left of the stairs and climb through the hole. A Headcrab jumps out: kill it with the toilet. If the toilet breaks on a miss, reload.</p>`,
+hackattack: `<p>Grab Manhacks with the Gravity Gun and launch them into soldiers. Start in Nova Prospekt; the two turret holdouts in Entanglement have plenty of Manhacks.</p>`,
+countersniper: `<p>Follow Freeman! has 5 snipers. Throw grenades into their windows, and save before every throw so you don't run out.</p><ul><li>1: at the far end of the street when you come outside.</li><li>2: in the alley on the left you passed on the way (back-track and lob over the rubble; tricky).</li><li>3: after clearing the flooded basement, in the building opposite.</li><li>4 and 5: from the floor above, where your ally is pinned down.</li></ul>`,
+atomizer: `<p><span class="spoil" tabindex="0">Inside the Citadel, after the confiscation field supercharges the Gravity Gun, fight on to a circular room with a blue beam in the centre. Enemies keep coming: grab soldiers and throw them into the beam. They must touch the centre beam, otherwise they just float out the other side. 15 does it.</span></p>`,
+lambda: `<p>All 45 Lambda Caches, listed chapter by chapter in the 100% Guide. Each is marked with an orange λ symbol nearby. Some are easy to miss and a few need tricks (a fall means you can't get back up to cache 7, and cache 16 needs a fast run up a bank in the airboat).</p>`,
+watchhead: `<p>Story. <span class="spoil" tabindex="0">On the glass elevator down the Citadel shaft, knock falling rubble away with the Gravity Gun.</span></p>`,
+containment: `<p>Story. <span class="spoil" tabindex="0">Reactivate the three stabilisers in the core.</span></p>`,
+elevator: `<p>Story. Survive the zombie waves in the garage until the lift arrives, then ride it up.</p>`,
+attica: `<p>Story. On the hospital roof, destroy the gunship with rockets.</p>`,
+escape: `<p>Story. The final objective of Episode One.</p>`,
+thinkfast: `<p>Right at the start of Direct Intervention you come out through blast doors into a narrow hall. <b>Save.</b> Elite soldiers (white armour, red eye) come round the corner and usually fire an energy ball straight away. Catch it with the Gravity Gun and throw it back at the one who fired it.</p>`,
+conservationist: `<p>After the light bridge puzzle with the two Stalkers, climb the ladder in the centre of the core, cross the small light bridge and quicksave. Go left, grab an energy ball before the narrow hallway, and when 5 soldiers charge you, wait a moment for them to bunch up and launch it.</p>`,
+pacifist: `<p><span class="spoil" tabindex="0">From the elevator down into the Citadel core until the core is contained, don't kill either of the two Stalkers. Watch where your energy balls go. Quicksave after every bridge you cross.</span></p>`,
+carcrusher: `<p>Lowlife: in the garage you open with a wheel, there's a pit that spawns Antlions forever. Before covering it with a car, bounce the car into Antlions with the Gravity Gun until you have 15. Other pits later work too.</p>`,
+zombieque: `<p>Light 15 zombies with flares (picking a flare up with the Gravity Gun lights it, and one flare can light several zombies). Use every flare you find from Lowlife onwards. The surest spot is the zombie waves while waiting for the parking garage lift: save before calling it, and use the flare spots ticked in the 100% Guide.</p>`,
+livebait: `<p><span class="spoil" tabindex="0">In Urban Flight, after you kill a street sniper Alyx takes his rifle. Let her kill everything (handy for The One Free Bullet).</span> In the second street there's an Antlion pit you can farm if you're short.</p>`,
+citizenescort: `<p><span class="spoil" tabindex="0">Exit 17 opens with ferrying 14 citizens in 5 groups to the train. Save after every successful trip and reload if anyone dies. Clear hopper mines and snipers before fetching each group, and use rockets on soldiers in the way. It unlocks when the last group, with Barney, gets out.</span></p>`,
+onefreebullet: `<p>All of Episode One with exactly one bullet fired: the padlock shot in Lowlife is the only one, and it's needed to progress. Otherwise only the Crowbar, Gravity Gun, grenades and rockets. Easy difficulty is allowed and makes it much easier. Save often.</p><p>When you pick up the pistol and shotgun in Lowlife, fire one pistol shot at the padlock and never fire a gun again.</p>${ISSUE(["A commenter recommends the console command <code>physcannon_mega_enabled 1</code> to have the supercharged Gravity Gun from the start, and says it isn't a cheat. This is unverified: test it on a throwaway save first, or skip it to be safe.", "The Antlion Guard in Urban Flight is the hardest part with only the Gravity Gun: keep the soldiers alive to distract it and throw every explosive barrel."])}`,
+gnomealone: `<p>Should unlock just from loading Episode Two's main menu (now part of Half-Life 2).</p>${ISSUE(["One player could not get it to unlock until they reinstalled the game for the third time.", "If you still own the old separate Episodes (Library › Tools), their achievements count separately from these."])}`,
+intobreach: `<p>Story. <span class="spoil" tabindex="0">Hold off the Antlion waves in the mine with Griggs and Sheckley.</span></p>`,
+twofer: `<p>Story. Kill both Antlion Guards at the end of the valley in Freeman Pontifex. The vibratory devices give you a safe zone they won't enter.</p>`,
+meethunters: `<p>Story. Defeat all 5 Hunters at the radio tower.</p>`,
+gunishment: `<p>Story. Destroy the Autogun in the scrapyard by throwing a grenade into its control console.</p>`,
+quietmountain: `<p>Story. Survive the ambush at the White Forest Inn.</p>`,
+secondary: `<p>Story. <span class="spoil" tabindex="0">Close the doors of Silo 2 after the base is breached.</span></p>`,
+defense: `<p>Story. <span class="spoil" tabindex="0">Survive the Strider attack on White Forest.</span></p>`,
+graverobber: `<p>Right outside the mine tunnel at the start of To the White Forest, zombies fight Antlions, and there's a Zombine among them. <b>Save before leaving the tunnel.</b> When it pulls out a grenade, yank it away with the Gravity Gun.</p>`,
+acidreflex: `<p>The first glowing green Antlion in To the White Forest. Kill it.</p>`,
+deadlyharvest: `<p>In This Vortal Coil there are two crates of hopper mines by the tunnels before the Antlion waves. Plant them in all four tunnels; one is sure to kill an Antlion.</p>`,
+bonebreaker: `<p>30 kills with objects thrown by the Gravity Gun. Start straight away in To the White Forest and use thrown objects before guns whenever you can. Explosive barrels, propane tanks and fuel cans <b>don't count</b>. The Antlion area with the vibratory device in This Vortal Coil is a good spot.</p>`,
+getsomegrub: `<p>333 Antlion Grubs across the first two chapters, all at fixed spots. They glow yellow and squeak. Squish them with the Gravity Gun, crowbar or by walking on them, and save pistol ammo for the out-of-reach ones. Acid Antlions kill Grubs too; those still count, but they make your tally harder to trust.</p><p>The 100% Guide lists every cluster in order with its count. Tick them as you go.</p>${ISSUE(["<b>Compare with the in-game counter.</b> A commenter found the guide said 145 while the achievement's progress said 138; check Steam's progress for this achievement at each save so you know where you lost track.", "Miss one and you may have to replay the chapter. Keep a manual save at every cluster.", "Two Grubs pinned to a wall in This Vortal Coil are already dead and don't count.", "The guide's numbering repeats #30 (it lists 29 to 30, then 30 to 32); the 100% Guide numbers that pair as 31 to 32."])}`,
+pinata: `<p>9 Web Caches: 1 in To the White Forest, 8 in This Vortal Coil. Locations are in the 100% Guide. Cache 5 drops a live grenade and cache 7 hides a Poison Headcrab.</p>`,
+payback: `<p>At the radio tower 5 Hunters attack. Catch their flechettes on a medium object (tyre, wheelbarrow, steel barrel) held with the Gravity Gun, then fire it back so the flechettes explode on a Hunter. May take a few tries.</p>`,
+hotpotato: `<p>In the barn after the Advisor, kill the first three soldiers, go down the hall where the Crossbow is and <b>save</b>. Walk halfway down the next hall to trigger more soldiers, then run back through the doorway. Wait for Alyx to get behind you, then catch a thrown grenade with the Gravity Gun and fire it back. If you keep missing in tight spaces, hold the grenade and run into him: that counts too.</p>`,
+clinic: `<p>After the car crashes through a wooden wall with a λ on it, you fight the helicopter with Resistance fighters and no rocket launcher. Throw its own mines back at it with the Gravity Gun without a single miss. Hard save first, quicksave after every hit, reload on any miss. About three hits on Easy (more on harder difficulties).</p>`,
+gpr: `<p>Under the Radar: past the big water tower, turn right; a radar signal comes from a warehouse on the left with a white van stuck in its back wall. Crawl through the van, knock down the big metal plate, put a grenade under it (crate nearby) and stand on it to get launched to the walkway. Flip the switch. Also Radar Cache 2.</p>`,
+cachechecker: `<p>5 Radar Caches in Under the Radar, listed in the 100% Guide. The car's radar (from the garage) points you at each.</p>`,
+pedal: `<p>At the sluice gate, after you meet Dog again, Alyx challenges you to a race. Save first and leave the gnome on the ground (come back for him). Go as soon as she says "step on it": down the river, up the path on the right and round the corner. "Better luck next time, slow-poke" means you won.</p>`,
+hitandrun: `<p>Run over 20 enemies with the car. Zombies outside the garage in Under the Radar are a good start (drop the gnome somewhere safe first), and Hunters in the final battle are perfect for the last few.</p>`,
+neighborhood: `<p><span class="spoil" tabindex="0">In the final battle, 13 Striders attack. Kill them with Magnusson Devices; kill escorting Hunters with the car or guns. Strider 2 (sprints at the Sawmill from the north-east), 7 (from the north-west towards the western supply post) and 8 (from the east towards the eastern supply post) target buildings: deal with them first. If a building is destroyed, reload. Keep several saves and save after Strider 8.</span></p>`,
+littlerocket: `<p>Gnome Chompski is under a wooden shelf to the right of the exit of the communications room early in To the White Forest. Carry him all the way through the episode and put him in the rocket, then close the hatch.</p><p>The 100% Guide and {{r4|Run 4}} have gnome checks at every risky spot.</p>${ISSUE(["He can fall off the mine lift and get stuck underneath: take the crowbar off it carefully and grab him straight away.", "Never leave him on a table or other physics object; he can despawn.", "If the car is moved for you (parking far from the farm), he stays where the car was.", "The helicopter can shoot him out of the car. Save often while driving.", "<span class=\"spoil\" tabindex=\"0\">Placing him in the rocket isn't enough: you must close the hatch.</span>"])}`
+};
+
+/* Playthroughs. */
+const RUNS = [
+{ id: "r1", game: "base", n: "Run 1", title: "Blind story playthrough", mode: "New Game · Half-Life 2, then Episode One and Episode Two",
+  summary: "Play the whole story blind and enjoy it, with no achievement hunting. Story achievements unlock by themselves. Manual saves at each chapter make the later runs easier.",
+  tasks: [
+    ["Play Half-Life 2", "No guide. Leave the 100% Guide closed."],
+    ["Play Episode One", "Straight after Half-Life 2."],
+    ["Play Episode Two", "Gnome Alone should pop as soon as it loads."],
+    ["Make a manual save at the start of every chapter", "Name them by chapter."]
+  ],
+  body: [{ box: "basics" }] },
+{ id: "r2", game: "base", n: "Run 2", title: "Half-Life 2 clean-up", mode: "Chapter select · Half-Life 2",
+  summary: "Replay Half-Life 2 chapter by chapter for everything optional: 45 Lambda Caches, the 6 gunships, 5 snipers and the one-chance tricks. Save before each.",
+  tasks: [
+    ["Point Insertion: hit the cop with the can", "Defiant."],
+    ["A Red Letter Day: break the cactus teleporter", "What cat? (11 trips)."],
+    ["Water Hazard: the singing Vortigaunt cave", "Vorticough. Save inside the pipe."],
+    ["Black Mesa East: faceplate and Dog's ball", "Blast from the Past, Two Points. Keep the ball."],
+    ["Ravenholm with only the Gravity Gun", "Zombie Chopper."],
+    ["Highway 17: crane kills, billboard, 3 gunships", "OSHA Violation, Targetted Advertising."],
+    ["Sandtraps: stay off the sand, 3 gunships", "Keep Off the Sand!, then ||Bug Hunt|| on the way to Nova Prospekt."],
+    ["Nova Prospekt: the toilet and Manhacks", "Flushed, Hack Attack!"],
+    ["Follow Freeman!: all 5 snipers", "Counter-Sniper. Save before each grenade."],
+    ["||Citadel: 15 soldiers into the beam||", "Atomizer."],
+    ["All 45 Lambda Caches", "Lambda Locator."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r3", game: "ep1", n: "Run 3", title: "Episode One, one bullet", mode: "Episode One · Easy is fine",
+  summary: "One full run of Episode One without firing a gun except the padlock shot. Everything else in the episode fits around it.",
+  tasks: [
+    ["Throw an Elite's energy ball back at him", "Think Fast! Save at the start of Direct Intervention."],
+    ["One energy ball through 5 soldiers", "Conservationist."],
+    ["||Spare both Stalkers in the core||", "Pacifist."],
+    ["Fire exactly one pistol shot at the padlock", "Then guns stay holstered."],
+    ["Squash 15 Antlions with cars", "Car Crusher, at the garage pit."],
+    ["Burn 15 zombies with flares", "Zombie-que. Save before calling the garage lift."],
+    ["Let Alyx do the sniping", "Live Bait."],
+    ["||Get every citizen to the train||", "Citizen Escort. Save after each trip."],
+    ["Finish the episode", "The One Free Bullet."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r4", game: "ep2", n: "Run 4", title: "Episode Two, grubs and gnome", mode: "Episode Two · any difficulty",
+  summary: "The longest run: 333 Grubs and 9 Web Caches in the first two chapters, Gnome Chompski carried to the end, the 5 Radar Caches and the Strider battle.",
+  tasks: [
+    ["Steal a Zombine's grenade", "Grave Robber, right outside the first tunnel."],
+    ["Pick up Gnome Chompski", "Communications room, under a shelf right of the exit."],
+    ["Thrown-object kills from the start", "Bone Breaker (30; explosives don't count)."],
+    ["Grubs 1 to 91 and Web Cache 1", "To the White Forest. Compare with Steam's counter."],
+    ["Hopper mines, then Grubs 92 to 333 and Web Caches 2 to 9", "Deadly Harvest, Get Some Grub, Piñata Party."],
+    ["Hunters: flechettes back at them", "Payback."],
+    ["Barn: soldier's own grenade", "Hot Potat0wned."],
+    ["Helicopter with no misses", "Puttin' On a Clinic. Quicksave after each hit."],
+    ["Five Radar Caches and the rocket cache", "Cache Checker, Gordon Propelled Rocket."],
+    ["Run over 20 enemies", "Hit and Run."],
+    ["Beat Dog in the race", "Pedal to the Metal. Leave the gnome on the ground first."],
+    ["Gnome into the rocket, close the hatch", "Little Rocket Man."],
+    ["||Save every building from the Striders||", "Neighborhood Watch."]
+  ],
+  body: [{ box: "savers" }] }
+];
+
+/* 100% Guide chapters. */
+const A = (ach, note) => ({ k: "ach", ach, note });
+const S = (ach, note) => ({ k: "story", ach, note });
+const L = (n, loc, html) => ({ key: "l" + n, k: "lambda", title: "Lambda Cache " + n, loc, html: html ? `<p>${html}</p>` : "" });
+const W = (n, loc, html) => ({ key: "w" + n, k: "web", title: "Web Cache " + n, loc, html: html ? `<p>${html}</p>` : "" });
+const R = (n, loc) => ({ key: "r" + n, k: "radar", title: "Radar Cache " + n, loc });
+const GS = (n, loc) => ({ key: "gs" + n, k: "gunship", title: "Gunship " + n, loc });
+const SN = (n, loc) => ({ key: "sn" + n, k: "sniper", title: "Sniper " + n, loc });
+const FL = (n, loc) => ({ key: "fl" + n, k: "flare", title: "Flare spot " + n, loc });
+const GR = (a, b, loc) => ({ key: "g" + a, k: "grub", title: `Grubs ${a}${b > a ? " to " + b : ""} (${b - a + 1})`, loc });
+
+const COLL = [
+{ key: "h01", game: "base", title: "HL2 · 1: Point Insertion", sections: [
+  { title: "Achievements here", items: [A("defiant", "Save at the can, throw it at the guard."), A("submissive", "Same spot, bin it instead."), S("malcontent", "")] }] },
+{ key: "h02", game: "base", title: "HL2 · 2: A Red Letter Day", sections: [
+  { title: "Achievements here", items: [A("whatcat", "Cactus teleporter near the lab door, 11 trips."), S("trusty", "")] },
+  { title: "Lambda Caches", items: [L(1, "The vending machine secret door into the hideout", "Unmissable.")] }] },
+{ key: "h03", game: "base", title: "HL2 · 3: Route Kanal", sections: [
+  { title: "Achievements here", items: [A("barnacle", "Line of 14 Barnacles under the overpass after the wooden bridge."), S("anchor", "")] },
+  { title: "Lambda Caches", items: [
+    L(2, "Small building after crossing the moving train and climbing a ladder", "Under the λ on the left wall, where the floor is torn up."),
+    L(3, "Vent with a λ after hopping the fence behind that building", "In your way; can't be missed."),
+    L(4, "Large concrete pipe after the mounted gun fight", "λ on the left wall by a broken red car; climb over the car."),
+    L(5, "Through the blue door while the helicopter chases you", "λ on the wall below; ladder right of the grate at the far end."),
+    L(6, "The steam pipe after the turbine tunnel", "Break the boards on the right by the λ and drop down. Don't drop into the water; crawl back under the pipe to the cache by a corpse."),
+    L(7, "Top of the ladder after flooding the barrel room", "Save at the top. Walk the planks to the far λ. If you fall, you can't get back up."),
+    L(8, "Toxic sewer tunnel", "Walk up the planks on your left and use the rusty pipes to cross to a ledge with a corpse.")] }] },
+{ key: "h04", game: "base", title: "HL2 · 4: Water Hazard", sections: [
+  { title: "Achievements here", items: [A("vorticough", "Drain pipe left of the broken walkway after the helicopter. Save inside."), S("heavy", ""), S("revenge", "")] },
+  { title: "Lambda Caches", items: [
+    L(9, "Sunny area after the big drop at the start", "λ on the right wall; climb the ladder opposite to a broken walkway."),
+    L(10, "Red barn with a crane, once you're out of the city", "Climb to the loft, knock the barrel off the release and the crane drops the container."),
+    L(11, "Three drain pipes on the right after the ramp puzzle and dropship troops", "Open pipe by a λ; climb in from a barrel and go through the flooded part."),
+    L(12, "Second rocket artillery", "Drive under the wall below the APC, crawl through a hole in the bars, back left corner."),
+    L(13, "Underpass after the third artillery, where the tunnel turns right", "λ on a pillar. The cache hangs in a pulley; take the cinder blocks out of the pulley on the ground."),
+    L(14, "After Gate 5, under the bridge with a stalled train", "Park underneath and run left past the supports into the dark."),
+    L(15, "Small square room between segmented concrete pipes", "Look up left: λ over a wooden platform. Ram it with the airboat."),
+    L(16, "Narrow, sloped canal with two red-and-white chimneys ahead", "Drive fast up the left bank towards a red building with green graffiti; path to the cache. Slow down and the helicopter gets you."),
+    L(17, "Two bridges with Barnacles, round a left bend", "Before the first bridge, the second of two openings on the left, by a bedroll."),
+    L(18, "After the checkpoint, two more Barnacle bridges then a fork", "Take the right path, past some zombies, climb the ladder to a shelter.")] }] },
+{ key: "h05", game: "base", title: "HL2 · 5: Black Mesa East", sections: [
+  { title: "Achievements here", items: [A("blast", "Climb the crates right of where you take the Gravity Gun."), A("twopoints", "Save when Dog brings out his ball."), S("zeropoint", "")] },
+  { title: "Lambda Caches", items: [L(19, "The ladder marked with a λ, after dropping from the dam", "Counts automatically; unmissable.")] }] },
+{ key: "h06", game: "base", title: "HL2 · 6: We Don't Go To Ravenholm...", obj: "For Zombie Chopper: Gravity Gun only for the whole chapter.", sections: [
+  { title: "Achievements here", items: [A("zombiechopper", "Save at the start. Carry Dog's ball."), S("hallowed", "")] },
+  { title: "Lambda Caches", items: [
+    L(20, "Room with two green generators, after putting out the flames", "Climb the first generator, go through the vent and drop onto the cache outside."),
+    L(21, "The second car-drop trap", "Ride it up; look down to a λ on a wooden wall and leap into the dark area behind a metal structure."),
+    L(22, "Steel girders over the zombie street", "Carry on along the girders and go left into a different building; the real cache is in the attic, far right corner by a second λ."),
+    L(23, "Just after leaving the mine", "Turn round: λ above the exit. Climb the crates on the left to the ledge under a vent duct.")] }] },
+{ key: "h07", game: "base", title: "HL2 · 7: Highway 17", sections: [
+  { title: "Achievements here", items: [S("cubbage", "Gunship 1."), A("osha", "Save in the crane."), A("targetted", "Crossbow on the hill right of the oil tanker blockade."), A("onemanarmy", "")] },
+  { title: "Gunships", items: [
+    GS(1, "New Little Odessa (Where Cubbage Fears to Tread)"),
+    GS(2, "The bridge after the crane depot; rockets by a wrecked red lorry past the bridge"),
+    GS(3, "The long bridge after you drop its laser gate; rockets all along the underside")] },
+  { title: "Lambda Caches", items: [
+    L(24, "Shack to the left of a tunnel on the beach road", "Inside the shack."),
+    L(25, "Abandoned house on the hill", "Break into the cellar right of the locked door, climb the crates and jump to a side room with a Poison Zombie."),
+    L(26, "Down the road from the roadblock after gunship 2", "Inside a wrecked blue van on the left."),
+    L(27, "After unplugging the APC from the laser gate", "Gas tank behind a fence left of the bridge exit; jump the bent fence from the buggy."),
+    L(28, "Small community after the next tunnel (a dropship leaves)", "Past the first house, stop before the fence ends, cross left to jagged rocks behind you; square of wooden fencing.")] }] },
+{ key: "h08", game: "base", title: "HL2 · 8: Sandtraps", sections: [
+  { title: "Achievements here", items: [A("keepoff", "Save at the start of the beach."), A("bughunt", ""), A("onemanarmy", "")] },
+  { title: "Gunships", items: [
+    GS(4, "Lighthouse outpost; rockets on the lighthouse's upper floor"),
+    GS(5, "||Nova Prospekt outer compound||; resupply crate at the very back"),
+    GS(6, "Straight after gunship 5")] },
+  { title: "Lambda Caches", items: [
+    L(29, "The gate that needs two batteries", "On the roof of the small toilet block opposite the battery shack. Stand on a table or barrels and pull it with the Gravity Gun."),
+    L(30, "After the counterweight bridge on the beach", "Small white shack with a λ below the nearer wind turbine. Bridge across with the long plank (or go round via the red shack), climb the ruined red roof and pull it in.")] }] },
+{ key: "h09", game: "base", title: "HL2 · 9: Nova Prospekt", sections: [
+  { title: "Achievements here", items: [A("flushed", "Toilet from the last cell on the left."), A("hackattack", "Start throwing Manhacks here.")] },
+  { title: "Lambda Caches", items: [
+    L(31, "Cell block A5, upstairs past two sentry guns", "λ by white double doors; knock the planks off the window and climb through."),
+    L(32, "Checkpoint tower with a laser trip mine", "λ through the open door opposite; blast the cell door to its left."),
+    L(33, "The big laundry room", "Right side: hop the rail, small side room by a health station (Poison Zombie inside).")] }] },
+{ key: "h10", game: "base", title: "HL2 · 10: Entanglement", sections: [
+  { title: "Achievements here", items: [A("hackattack", "Both turret holdouts have Manhacks."), S("warden", "")] },
+  { title: "Lambda Caches", items: [L(34, "Behind the first gate opened for you", "Vending machine on the left with a λ above; pull the items off the top.")] }] },
+{ key: "h11", game: "base", title: "HL2 · 11: Anticitizen One", sections: [
+  { title: "Achievements here", items: [S("follow", ""), S("radiation", ""), S("plaza", "")] },
+  { title: "Lambda Caches", items: [
+    L(35, "Outside at the start of the chapter", "Upturned storage crate with two green bins on the right; climb up to the ledge, far right corner."),
+    L(36, "Alley after the Strider street with hopper mines", "λ by a red metal shack; move the metal sheet by the explosive barrel to a crawlspace."),
+    L(37, "After the basement with three sentry guns", "Drop through the hole, take the stairs right up to the street; cache behind bars, pull it with the Gravity Gun."),
+    L(38, "Manhack underpass, past the cave-in", "Walk back to the other side of the cave-in: small shelter with a campfire."),
+    L(39, "Rubble steps before the bridge you lower yourself", "Just before the exit to the bridge."),
+    L(40, "Basement where soldiers fight zombies", "λ by a doorway outside; supply crates behind the fence on the left, pull them in."),
+    L(41, "After the plaza, room with soldiers on a walkway", "Down two flights of stairs; λ on a lower ledge. Drop onto it or pull it in."),
+    L(42, "Sewer where soldiers abseil in", "Left passage, past a ladder on the right, two wall slots into a Poison Zombie room; right slot has a λ over a vent hole. Pull the cache through."),
+    L(43, "Past the Poison Zombie room", "Hop across the yellow metal caps to a dead end."),
+    L(44, "The big warehouse with the slow lift", "Climb to the very top, drop back to the walkway, and walk round the outside of the red metal shack (λ in a dark corner).")] }] },
+{ key: "h12", game: "base", title: "HL2 · 12: Follow Freeman!", sections: [
+  { title: "Achievements here", items: [A("countersniper", "Save before every grenade."), S("fightpower", ""), A("lambda", "Last cache here."), S("giantkiller", "")] },
+  { title: "Snipers", items: [
+    SN(1, "Far end of the street when you first come outside"),
+    SN(2, "The alley on the left you passed: lob a grenade over the rubble"),
+    SN(3, "Building opposite, after the flooded basement"),
+    SN(4, "From the floor above, where your ally is hiding"),
+    SN(5, "Same spot as sniper 4")] },
+  { title: "Lambda Caches", items: [L(45, "Top of a ruined building with a Strider and a rocket crate in the broken stairwell", "Jump across the hole opposite the rockets into the next building.")] }] },
+{ key: "h13", game: "base", title: "HL2 · 13 and 14: ||Our Benefactors, Dark Energy||", sections: [
+  { title: "Achievements here", items: [A("atomizer", ""), S("singularity", "")] }] },
+
+{ key: "e101", game: "ep1", title: "Ep. One · 1 and 2: Undue Alarm, Direct Intervention", sections: [
+  { title: "Achievements here", items: [S("watchhead", ""), A("thinkfast", "Narrow hall at the start of Direct Intervention."), A("pacifist", ""), A("conservationist", "Hallway after the small light bridge."), S("containment", "")] }] },
+{ key: "e103", game: "ep1", title: "Ep. One · 3: Lowlife", obj: "The padlock shot is your one bullet.", sections: [
+  { title: "Achievements here", items: [A("carcrusher", "Antlion pit in the garage."), A("zombieque", "Save before calling the lift."), S("elevator", "")] },
+  { title: "Flares at the garage lift", items: [
+    FL(1, "Two flares right in front of the lift"),
+    FL(2, "One in the far right corner near where you came in"),
+    FL(3, "Two down the left side behind a square wire fence"),
+    FL(4, "One in a padlocked wire enclosure: break the padlock with an explosion"),
+    FL(5, "One in the room with the lift control box")] }] },
+{ key: "e104", game: "ep1", title: "Ep. One · 4 and 5: Urban Flight, Exit 17", sections: [
+  { title: "Achievements here", items: [A("livebait", "Antlion pit in the second street to farm."), S("attica", ""), A("citizenescort", "Save after every trip."), S("escape", ""), A("onefreebullet", "")] }] },
+
+{ key: "e201", game: "ep2", title: "Ep. Two · 1: To the White Forest", obj: "Grubs 1 to 91 and Web Cache 1. Pick up the gnome.", sections: [
+  { title: "Achievements here", items: [A("gnomealone", "Loading the episode."), A("graverobber", "Save before leaving the first tunnel."), A("littlerocket", "Gnome: communications room, under a shelf right of the exit."), A("acidreflex", ""), A("bonebreaker", "Start now.")] },
+  { title: "Grubs", items: [
+    GR(1, 5, "Water room after dropping down the shaft: look back up at the walls"),
+    GR(6, 8, "Along the walls of the tunnel before a web wall"),
+    GR(9, 11, "One on the web wall, two on the ground below"),
+    GR(12, 14, "Next chamber: two on the left, one across the pond by high webbing"),
+    GR(15, 19, "Next tunnel: three in your way, two further down"),
+    GR(20, 23, "Second web wall: one in it, two below, one on the wall up left"),
+    GR(24, 26, "After the first Acid Antlion: right of the web dead end behind you"),
+    GR(27, 28, "Shotgun room: one opposite the hole, one in a blue locker"),
+    GR(29, 30, "The hole: one near the top on the wall, one at the bottom"),
+    GR(31, 32, "Next tunnel: one in webbing on the ground, one at the exit by the rubble"),
+    GR(33, 34, "Huge chamber: first rock slab"),
+    GR(35, 49, "Along the slab: web wall (1), floor (2), wall below a hole (4), above the hole (3); from the water, by a second hole (2) and above it (3, shoot them)"),
+    GR(50, 56, "Second section: two by the water, four round a glowing hole behind you and one inside it"),
+    GR(57, 60, "Third section: two in the second alcove on the left, one in the underwater tunnel, one above it"),
+    GR(61, 64, "Fourth section: two on the right wall, two on the ground ahead"),
+    GR(65, 67, "By the rowboat: two in an alcove to its right, one in an alcove further left"),
+    GR(68, 70, "Back of the room: two by a wooden crate, one right of the exit"),
+    GR(71, 72, "Past the last Barnacle on the way out"),
+    GR(73, 77, "Flooded tunnel: four in a web on the wall, one at the far end"),
+    GR(78, 80, "Next tunnel: two in the way, one on the right before the chamber"),
+    GR(81, 87, "Chamber with three Acid Antlions: one by the entrance, one in a side tunnel up left, three behind the stone pillar, two by a ribcage at the exit"),
+    GR(88, 91, "Web wall: one on it, two below, one just past it")] },
+  { title: "Web Caches", items: [W(1, "Third section of the huge chamber, down in the pool to the left", "Break the glowing web with corpses, swim down and break a second web.")] }] },
+{ key: "e202", game: "ep2", title: "Ep. Two · 2: This Vortal Coil", obj: "Grubs 92 to 333 and Web Caches 2 to 9. Leave the gnome near the central area while you search, with a save you don't overwrite.", sections: [
+  { title: "Achievements here", items: [A("deadlyharvest", "Hopper mines in all four tunnels."), S("intobreach", ""), A("bonebreaker", "Antlion area with the vibratory device."), A("getsomegrub", "Last Grub on the way out."), A("pinata", "")] },
+  { title: "Grubs", items: [
+    GR(92, 93, "Right in front of you as the chapter starts"),
+    GR(94, 98, "Side passage after the Vortigaunt: three in the way, two further on"),
+    GR(99, 102, "One outside Web Cache 2, three inside it"),
+    GR(103, 105, "Left of the web wall to the right of Web Cache 2"),
+    GR(106, 111, "Large chamber: three on entering, one below, two on the left wall"),
+    GR(112, 114, "Further along: one on the ground, two on the left wall"),
+    GR(115, 118, "Behind the large stalactite on the ceiling (2), tunnel entrance (2)"),
+    GR(119, 120, "Inside Web Cache 3 (one hides over the lip)"),
+    GR(121, 130, "Next chamber: two on entering, four on the wall where the path dips (one hidden in webs), one on the ledge, one at the switchback, two at the exit"),
+    GR(131, 134, "Two on the ground before a Web Cache, two behind Web Cache 4"),
+    GR(135, 139, "Three in the way, two on the right wall further down"),
+    GR(140, 142, "By the blood splatter: two on the wall, one in Web Cache 5"),
+    GR(143, 148, "Back in the mine: three on the left, three by a red fuel can in the zombie room (two pinned ones are already dead)"),
+    GR(149, 156, "Down the weighted lift: three on the shaft wall, then groups of two and three"),
+    GR(157, 165, "Three behind a fence; next room one left, one under the lift, two past it, two up the shaft"),
+    GR(166, 171, "Upstairs: one behind the lift, three and two along the old track"),
+    GR(172, 176, "Junction right: one in a minecart, four round a glowing hole"),
+    GR(177, 185, "Straight on along the track: nine (a minecart crushes most; check them all)"),
+    GR(186, 197, "After the ore chute ride: three above the water, three at the top of the pit, one by the ladder, two and three down the pit wall"),
+    GR(198, 209, "Back up the track: three in an alcove ceiling, three on a fuel can, three on the ceiling, three by the track"),
+    GR(210, 216, "Next chamber: three on the left, two in a crevice, two by the trench"),
+    GR(217, 226, "Across the trench: four in a glowing hole, one above, five on the far ceiling (snipe)"),
+    GR(227, 230, "Past the knocked-down wall: two on the wall, two on the ceiling"),
+    GR(231, 236, "Fork: two in the dead end on the left, four by the track on the right"),
+    GR(237, 240, "Past the vent turbine: one at a hole, two opposite, one down the hole"),
+    GR(241, 246, "Down the hole: two under the first web, four under the last (check up the hole)"),
+    GR(247, 248, "On the stalagmite in the water"),
+    GR(249, 256, "Past the underwater web: two in an alcove ceiling, four by Barnacles, two at the exit"),
+    GR(257, 259, "Yellow bloody tunnel: one on entering, one in blood, one round the corner"),
+    GR(260, 263, "Right-hand yellow side tunnel: one at the entrance, three at the back"),
+    GR(264, 272, "Fleeing: two at the entrance, three inside, one where you land, one before the web wall, two outside the exit"),
+    GR(273, 278, "Next yellow tunnel: two outside, one in the way, three before a drop"),
+    GR(279, 286, "After the drop: three and three on the ground, two outside the exit"),
+    GR(287, 292, "Right path's yellow tunnel: three outside, three inside"),
+    GR(293, 295, "One by the web wall, two outside"),
+    GR(296, 300, "Dead-end yellow tunnel: two outside, three inside"),
+    GR(301, 311, "Right at the crossroads: three outside, three inside, three by the exit web, two past it"),
+    GR(312, 316, "Big chamber (go anticlockwise): one in Web Cache 6, three in the corner, one in front of Web Cache 7"),
+    GR(317, 322, "Three on the ground, two round Web Cache 8 by the Barnacle, one behind it"),
+    GR(323, 328, "Three behind the lift, two outside and one inside Web Cache 9"),
+    GR(329, 332, "One by the generator the Vortigaunt powers, three past the gate"),
+    GR(333, 333, "On the way out: through the holes in the wall on the right, on an explosive barrel")] },
+  { title: "Web Caches", items: [
+    W(2, "Just outside the first web wall in the Vortigaunt's side passage", "Three Grubs inside."),
+    W(3, "Tunnel out of the first large chamber, on the right"),
+    W(4, "Ceiling up on the left after the next large chamber, by a skeleton"),
+    W(5, "Above a blood splatter further down the tunnel", "Drops a live grenade."),
+    W(6, "Big chamber, immediately right of where you enter"),
+    W(7, "Further anticlockwise round the chamber", "A Poison Headcrab hides inside."),
+    W(8, "In the ceiling by a Barnacle between steel beams"),
+    W(9, "Centre of the chamber by another Barnacle")] }] },
+{ key: "e203", game: "ep2", title: "Ep. Two · 3 and 4: Freeman Pontifex, Riding Shotgun", sections: [
+  { title: "Achievements here", items: [S("twofer", "Park the gnome by a vibratory device."), A("payback", ""), S("meethunters", ""), A("hotpotato", "Save in the hall where the Crossbow is."), A("clinic", "Hard save, then quicksave after each hit.")] }] },
+{ key: "e205", game: "ep2", title: "Ep. Two · 5: Under the Radar", obj: "Leave the gnome in a garage corner (not on a table) while you deal with the Autogun.", sections: [
+  { title: "Achievements here", items: [S("gunishment", ""), A("hitandrun", "Zombies outside the garage."), A("gpr", ""), S("quietmountain", ""), A("cachechecker", ""), A("pedal", "Leave the gnome on the ground first.")] },
+  { title: "Radar Caches", items: [
+    R(1, "Van with an explosive barrel inside, when Alyx mentions the radar"),
+    R(2, "The rocket launcher warehouse (Gordon Propelled Rocket)"),
+    R(3, "Metal shed at the back of the compound across the street: pull the saw blade out of the floor"),
+    R(4, "Fallen tree on the left after two switchbacks towards the Inn: crawl into a cave in the cliff and blast the rocks"),
+    R(5, "After the Inn, past a burning car: crate hanging from a tree, knock it down with a rock")] }] },
+{ key: "e206", game: "ep2", title: "Ep. Two · 6: Our Mutual Fiend", sections: [
+  { title: "Achievements here", items: [A("littlerocket", "Put him in and close the hatch."), S("secondary", ""), A("neighborhood", "Buildings first: Striders 2, 7 and 8."), A("hitandrun", "Run over Hunters."), S("defense", "")] }] }
+];
+
+/* No screenshots in the source guides. */
+const IMGS = {};
+
+/* Reference boxes (HTML) shown inside runs. */
+const BOXES = {
+basics: { title: "Blind-run basics (no spoilers)", html: `<ul>
+<li><b>Manual saves</b> at the start of every chapter. Chapter select exists, but your own saves land you exactly where you want.</li>
+<li><b>No difficulty achievements</b>: play on whatever you enjoy.</li>
+<li><b>The Episodes are part of Half-Life 2 now.</b> Launch them from the game's menu after the main story.</li>
+<li><b>Orange λ symbols</b> on walls mark hidden supply caches. Grab them if you like; the full list is for later.</li>
+</ul>` },
+savers: { title: "Time savers: Half-Life 2 and Episodes", html: `<ul>
+<li><b>Chapter select</b> replays any chapter, so one-chance achievements (crane, billboard, can, Ravenholm) only cost that chapter.</li>
+<li><b>Counters carry over</b> between saves and replays (Hack Attack!, Bone Breaker, Hit and Run and the rest).</li>
+<li><b>Dog's ball</b> is indestructible: carry it from the scrapyard through Ravenholm for Zombie Chopper.</li>
+<li><b>Antlion pits</b> respawn forever: farm Car Crusher at the Lowlife garage and Live Bait in Urban Flight's second street.</li>
+<li><b>Episode One on Easy</b> is allowed and makes The One Free Bullet much easier.</li>
+<li><b>Grubs:</b> check Steam's progress for Get Some Grub at each save so you know exactly where you lost count. Save pistol ammo for high-up Grubs.</li>
+<li><b>Gnome:</b> stash him near the central area during This Vortal Coil, throw him through the bay door in Freeman Pontifex before it closes, and leave him at the end of the tracks while you outrun the helicopter, then drive back for him.</li>
+<li><b>Hunters</b> in the final battle are the easiest Hit and Run kills.</li>
+<li><b>Old Episode copies:</b> if you owned the separate Episodes, they're under Library › Tools and keep their own achievements. With cloud saves from a 100% there, starting Half-Life 2 unlocks matching achievements here.</li>
+</ul>` }
+};
+
+/* Collectible totals that tick an achievement automatically. */
+const AUTO = [
+  { ach: "lambda", kind: "lambda", part: "base", label: "Lambda Caches" },
+  { ach: "onemanarmy", kind: "gunship", part: "base", label: "Gunships" },
+  { ach: "countersniper", kind: "sniper", part: "base", label: "Snipers" },
+  { ach: "pinata", kind: "web", part: "ep2", label: "Web Caches" },
+  { ach: "cachechecker", kind: "radar", part: "ep2", label: "Radar Caches" }
+];
+
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", issue: "Reported issues" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", lambda: "Lambda Cache", gunship: "Gunship", sniper: "Sniper", flare: "Flares", grub: "Grubs", web: "Web Cache", radar: "Radar Cache" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", lambda: "Lambda Caches", gunship: "Gunships", sniper: "Snipers", flare: "Flares", grub: "Grub clusters", web: "Web Caches", radar: "Radar Caches" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  if (src.spoil === true) out.spoil = true;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings becomes a tap-to-reveal bar */
+const SP = t => t.replace(/\|\|(.+?)\|\|/g, '<span class="spoil" tabindex="0">$1</span>');
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(SP(t));
+}
+const nm = a => a.sp === "n" ? `<span class="spoil" tabindex="0">${esc(a.name)}</span>` : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? `<span class="spoil" tabindex="0">${esc(a.desc)}</span>` : esc(a.desc);
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+function rich(h) {
+  return buttons(h)
+    .replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${esc(BY_ID[id].name)}</a>`).join("")}</div>`)
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<table class="narrow">/g, '<div class="tablewrap narrow"><table>').replace(/<\/table>/g, "</table></div>");
+}
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => i.k === rule.kind && i.ch !== undefined && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => i.k === rule.kind && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part)).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button><button data-filter="issue" aria-pressed="false">Issues</button></span>
+      ${PARTS.length > 1 ? `<span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>` : ""}
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">Four runs. Run 1 is a blind playthrough of Half-Life 2 and both Episodes just to enjoy the story, with no achievement hunting. Run 2 uses chapter select to clean up Half-Life 2, and runs 3 and 4 are full, careful runs of Episode One and Episode Two, which each have an achievement that covers the whole episode. Each run\u2019s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2 to 5</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">${fmt("Chapter by chapter for Half-Life 2, Episode One and Episode Two: every achievement you can get there, all 45 Lambda Caches, the 6 gunships, 5 snipers, Zombie-que flares, all 333 Antlion Grubs in clusters, 9 Web Caches and 5 Radar Caches. Ticking every Lambda Cache, gunship, sniper, Web Cache or Radar Cache ticks its achievement. Story details are hidden until tapped. Best left closed during your blind first run.")}</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Done: ${esc(it.title.replace(/\|\|/g, ""))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { const h = rich(GUIDES[id]); panel.innerHTML = BY_ID[id].sp ? `<div class="spoil">${h}</div>` : h; panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+/* tap a hidden spoiler to reveal it (without ticking a checkbox or following a link) */
+function reveal(e) {
+  if (state.spoil) return;
+  const s = e.target.closest && e.target.closest(".spoil:not(.shown)");
+  if (!s) return;
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault(); e.stopPropagation();
+  s.classList.add("shown");
+}
+document.addEventListener("click", reveal, true);
+document.addEventListener("keydown", reveal, true);
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", !!state.spoil);
+  const b = document.getElementById("spoil-all");
+  b.setAttribute("aria-pressed", String(!!state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers";
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+mainEl.addEventListener("click", e => {
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "spoil-all") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (filter === "issue" && !(a.tags || []).includes("issue")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm2 = document.getElementById("no-match"); if (!nm2) { nm2 = document.createElement("p"); nm2.id = "no-match"; nm2.className = "empty"; document.getElementById("view-ach").appendChild(nm2); } nm2.hidden = !(query && n === 0); nm2.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "half-life-2-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as half-life-2-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a half-life-2-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>

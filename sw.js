@@ -1,5 +1,5 @@
 // Bump CACHE (a version like 1.3.0) whenever any file changes, so phones pick up the new version.
-const CACHE = "checklists-v1.4.25";
+const CACHE = "checklists-v1.4.26";
 const FILES = [
   "./",
   "manifest.json",
@@ -153,7 +153,25 @@ const FILES = [
   "img/banners/black-mesa.webp",
   "img/cards/half-life-2.webp",
   "img/logos/half-life-2.webp",
-  "img/banners/half-life-2.webp"
+  "img/banners/half-life-2.webp",
+  "img/cards/first-berserker-khazan.webp",
+  "img/logos/first-berserker-khazan.webp",
+  "img/banners/first-berserker-khazan.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-01.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-02.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-03.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-04.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-05.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-06.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-07.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-08.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-09.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-10.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-11.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-12.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-13.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-14.webp",
+  "img/guides/first-berserker-khazan/first-berserker-khazan-boss-15.webp"
 ];
 
 self.addEventListener("install", e => {

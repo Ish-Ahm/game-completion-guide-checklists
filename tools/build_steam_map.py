@@ -54,6 +54,7 @@ GAMES = {
     "dead-rising-deluxe-remaster.html": {"appid": 2527390, "kind": "sections", "name": "Dead Rising Deluxe Remaster"},
     "black-mesa.html": {"appid": 362890, "kind": "sections", "name": "Black Mesa"},
     "half-life-2.html": {"appid": 220, "kind": "sections", "name": "Half-Life 2"},
+    "first-berserker-khazan.html": {"appid": 2680010, "kind": "sections", "name": "The First Berserker: Khazan"},
 }
 FLAT = {"sot-missables.html"}  # these store { id: true } instead of { got: { id: true } }
 

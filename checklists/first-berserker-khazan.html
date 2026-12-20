@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.85, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a0f">
+<title>The First Berserker: Khazan 100%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* ---- game palette: the only block that changes per game ---- */
+    --bg: #0d0a0f; --bg-2: #151018; --card: #1b1520; --card-2: #251c2b; --ink: #efe7ea; --ink-soft: #ab9ca8;
+    --accent: #d22a3f; --accent-ink: #fff; --gold: #e6c79e; --green: #9cc47a; --blue: #94a9d6; --violet: #b99ae0; --orange: #f0a05a; --warn: #ff8f86;
+    --line: rgba(171, 156, 168, .2); --done-bg: rgba(156, 196, 122, .08);
+    --check-line: #54465a; --task-line: #382d3e; --kbd-bg: #2a2030; --kbd-line: #46384d; --header-ink: #e8dde3; --desc-ink: #ddd2d8; --totop-bg: rgba(37, 28, 43, .92);
+    /* one colour per part of the game */
+    --c-base: var(--accent);
+    /* ---- layout (do not change) ---- */
+    --nav-h: 0px; --sm: 116px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); -webkit-tap-highlight-color: transparent; }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  .cond, h2, .tab, .count, .tag, .run-badge { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  h3 { font-weight: 700; font-size: 1.07rem; line-height: 1.3; }
+  a { color: var(--gold); }
+  button { font: inherit; }
+
+  /* header */
+  header { position: relative; overflow: hidden; padding: calc(1.6rem + env(safe-area-inset-top, 0px)) 1rem 2.6rem; text-align: center; background: #000; }
+  .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.38) saturate(.8); }
+  header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 40%, rgba(0,0,0,.45), transparent 75%), linear-gradient(180deg, rgba(0,0,0,.2), transparent 40%, rgba(13,10,15,.7) 80%, var(--bg)); }
+  header > :not(.hero) { position: relative; z-index: 1; }
+  .logo { display: block; width: min(560px, 88vw); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 14px #000); }
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .eyebrow { margin-top: .9rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-size: .85rem; }
+  header p { max-width: 38rem; margin: .5rem auto 0; color: var(--header-ink); text-shadow: 0 1px 3px #000; font-size: .97rem; }
+
+  main { max-width: 56rem; margin: 0 auto; padding: 0 .75rem 3rem; }
+
+  .topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -.75rem; padding: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .searchrow { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+  .searchbox { position: relative; flex: 1; min-width: 0; }
+  .searchbox svg { position: absolute; left: .65rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+  .topsearch { width: 100%; min-height: 42px; font: inherit; font-size: 16px; padding: .3rem 2.4rem .3rem 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--ink); }
+  .topsearch::-webkit-search-cancel-button { display: none; }
+  .topsearch:focus { border-color: var(--accent); outline: none; }
+  .clear-search { position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 1.2rem; cursor: pointer; }
+  .search-count { flex: none; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .tabs { display: flex; gap: 0; border-top: 1px solid var(--line); }
+  .totop { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 19; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--totop-bg); color: var(--ink); display: grid; place-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .totop.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totop svg { width: 20px; height: 20px; }
+  .tab { flex: 1; min-height: 48px; font-weight: 700; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-soft); display: flex; align-items: center; justify-content: center; gap: .45rem; padding: 0 .4rem; }
+  .tab svg { width: 20px; height: 20px; flex: none; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .panel { margin: 1rem 0; padding: .85rem .9rem; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .panel-top { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; }
+  .panel-top h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .count { font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .count small { font-family: "Source Sans 3", sans-serif; font-weight: 400; font-size: .85rem; color: var(--ink-soft); }
+  .meter { margin-top: .45rem; height: 10px; background: #000; border: 1px solid var(--line); display: flex; overflow: hidden; }
+  .meter span { display: block; height: 100%; transition: width .4s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .legend i { display: inline-block; width: .65rem; height: .65rem; margin-right: .3rem; vertical-align: -.05rem; }
+  .row-tools { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; margin-top: .7rem; }
+  .chip { min-height: 38px; font-weight: 600; font-size: .9rem; cursor: pointer; padding: .2rem .75rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip.reset { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+  .chip.reset.armed { background: var(--warn); color: #1a0705; }
+  .select, .search { min-height: 38px; font: inherit; font-size: 16px; padding: .2rem .6rem; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .search { flex: 1 1 12rem; min-width: 0; }
+  .select { flex: 1 1 12rem; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+  .seg { display: inline-flex; border: 1px solid var(--line); overflow: hidden; flex-wrap: wrap; }
+  .seg button { min-height: 36px; font-size: .88rem; font-weight: 600; padding: .2rem .65rem; border: 0; background: var(--card-2); color: var(--ink-soft); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  details.settings { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .55rem; }
+  details.settings > summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); font-size: .92rem; min-height: 32px; display: flex; align-items: center; }
+  .save-status { color: var(--ink-soft); font-size: .88rem; flex: 1 1 100%; }
+  button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, .spoil:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .jumps { display: flex; gap: .35rem; overflow-x: auto; margin: 0 -.75rem 1rem; padding: 0 .75rem .3rem; scrollbar-width: thin; }
+  .jump { flex: none; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; padding: .35rem .65rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .jump span { color: var(--ink-soft); }
+
+  section.sheet { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .9rem .85rem .4rem; margin-bottom: 1.3rem; scroll-margin-top: var(--sm); }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; flex-wrap: wrap; }
+  .sheet-head h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+  .sheet-head h2 small { display: block; font-size: .55em; letter-spacing: .16em; color: var(--accent); }
+  .sheet-head .sub { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .intro { margin: .3rem 0 .5rem; color: var(--ink-soft); font-size: .96rem; }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  li.item { border-top: 1px solid var(--line); padding: .55rem 0; scroll-margin-top: var(--sm); }
+  li.item.hidden { display: none; }
+  .row { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; padding: .35rem .3rem; }
+  .row > div { min-width: 0; }
+  li.item.done > .row { background: var(--done-bg); }
+  .flash { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .check { appearance: none; -webkit-appearance: none; margin: 0; width: 30px; height: 30px; cursor: pointer; border: 2px solid var(--check-line); background: var(--bg-2); border-radius: 3px; display: grid; place-content: center; flex: none; }
+  .check.small { width: 24px; height: 24px; }
+  .check::before { content: ""; width: 17px; height: 17px; clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 22%, 85% 8%, 39% 69%); background: #08130a; transform: scale(0); transition: transform .12s; }
+  .check.small::before { width: 13px; height: 13px; }
+  .check:checked { background: var(--green); border-color: var(--green); }
+  .check:checked::before { transform: scale(1); }
+  .check:indeterminate { border-color: var(--gold); }
+  .check:indeterminate::before { clip-path: none; height: 3px; width: 13px; background: var(--gold); transform: scale(1); }
+
+  .title-line { display: flex; align-items: center; gap: .25rem .45rem; flex-wrap: wrap; }
+  .title-line h3 { flex: 1 1 100%; }
+  .title-line h3 label { cursor: pointer; }
+  li.item.done .title-line h3 { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: 0 .4rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; line-height: 1.5; }
+  .tag.story { color: var(--blue); } .tag.missable { color: var(--warn); } .tag.collect { color: var(--green); } .tag.timed { color: var(--orange); }
+  .run-badge { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; padding: 0 .45rem; line-height: 1.55; background: var(--pc, var(--accent)); color: var(--accent-ink); text-decoration: none; }
+  .desc { margin: .15rem 0 0; color: var(--desc-ink); }
+
+  .steps { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .3rem; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; padding: .35rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); font-size: .94rem; min-height: 44px; }
+  .steps li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .steps li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .steps label { cursor: pointer; min-width: 0; }
+  .st-name { font-weight: 600; }
+  .st-desc { display: block; color: var(--ink-soft); font-size: .84rem; }
+  details.steps-wrap { margin-top: .5rem; }
+  details.steps-wrap > summary { cursor: pointer; font-weight: 600; color: var(--gold); font-size: .95rem; min-height: 36px; display: flex; align-items: center; }
+  .mini { min-height: 34px; font-size: .85rem; font-weight: 600; cursor: pointer; padding: .1rem .6rem; border: 1px solid var(--line); background: var(--card-2); color: var(--ink-soft); }
+  .step-tools { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+
+  .counter { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .step-btn { font-weight: 700; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--card-2); color: var(--ink); cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .count-input { font: inherit; font-size: 16px; font-weight: 700; width: 4.2rem; height: 42px; text-align: center; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); }
+  .counter .of { color: var(--ink-soft); }
+  .summary-line { margin-top: .45rem; font-size: .93rem; font-weight: 600; color: var(--ink-soft); }
+  .summary-line b { color: var(--ink); }
+
+  .guide-btn { min-height: 36px; font-weight: 600; font-size: .93rem; margin-top: .25rem; cursor: pointer; background: none; border: none; padding: .1rem 0; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .guide { margin: .4rem 0 0; padding: .7rem .8rem; border-left: 2px solid var(--accent); background: var(--bg-2); font-size: .97rem; }
+  .guide > * + *, .prose > * + * { margin-top: .5rem; }
+  .guide p, .prose p { margin: 0; }
+  .guide h4, .prose h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-top: .8rem; }
+  .guide ul, .prose ul { margin: 0; padding-left: 1.1rem; }
+  .guide li + li, .prose li + li { margin-top: .3rem; }
+  .note { color: var(--ink-soft); font-style: italic; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .spoil { background: var(--kbd-line); color: transparent; border-radius: 2px; cursor: pointer; user-select: none; }
+  .spoil.shown, body.spoilers .spoil { background: transparent; color: inherit; user-select: auto; cursor: auto; }
+
+  kbd.b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45em; height: 1.45em; padding: 0 .3em; margin: 0 .05em; border-radius: 999px; font: 700 .78em/1 "Source Sans 3", sans-serif; vertical-align: .08em; background: var(--kbd-bg); color: var(--ink); border: 1px solid var(--kbd-line); }
+  kbd.b.sh { border-radius: 3px; }
+  kbd.ps-X { color: #8ab8ff; } kbd.ps-SQ { color: #f29ac8; } kbd.ps-O { color: #ff7676; } kbd.ps-TR { color: #5fd6aa; }
+  kbd.xb-X { color: #7bd67b; } kbd.xb-SQ { color: #6aa8ff; } kbd.xb-O { color: #ff7676; } kbd.xb-TR { color: #f4cf55; }
+
+  .tlinks { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .tlink { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .15rem .5rem; border: 1px solid var(--line); color: var(--ink); background: var(--bg-2); }
+  .tlink.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 45%, transparent); }
+
+  /* runs */
+  .runmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: .4rem; margin-bottom: 1rem; }
+  .runmap a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: .45rem .55rem; }
+  .runmap a.full { background: var(--done-bg); }
+  .runmap b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 1.05rem; letter-spacing: .03em; }
+  .runmap span { font-size: .82rem; color: var(--ink-soft); }
+  .run { scroll-margin-top: var(--sm); }
+  .run .mode { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-size: .95rem; }
+  .run .tasks { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+  .run .tasks li { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: center; padding: .4rem .5rem; background: var(--bg-2); border-left: 2px solid var(--task-line); min-height: 48px; }
+  .run .tasks li.got { border-left-color: var(--green); background: var(--done-bg); }
+  .run .tasks li.got .st-name { text-decoration: line-through; color: var(--ink-soft); }
+  .box { margin-top: .7rem; padding: .7rem .8rem; background: var(--bg-2); border: 1px solid var(--line); }
+  .box h4 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-size: 1rem; margin-bottom: .3rem; }
+  .box ul, .box ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+  .box li + li { margin-top: .25rem; }
+  .ok { color: var(--green); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "Barlow Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 700; }
+
+  /* 100% guide */
+  .kinds { display: flex; gap: .35rem; flex-wrap: wrap; }
+  details.chapter { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); margin-bottom: .55rem; scroll-margin-top: var(--sm); }
+  details.chapter.full { border-left-color: var(--green); }
+  details.chapter > summary { list-style: none; cursor: pointer; padding: .7rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: center; min-height: 56px; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  .ch-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; }
+  .ch-count { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .15rem .7rem; font-size: .84rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .ch-meta .kd { color: var(--ink); font-weight: 600; }
+  .ch-body { padding: 0 .6rem .6rem; }
+  .ch-obj { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .4rem; }
+  .sec-h { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: .9rem 0 .35rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
+  .sec-note { font-size: .9rem; color: var(--ink-soft); font-style: italic; }
+  .ci { display: grid; grid-template-columns: auto 1fr; gap: .6rem; padding: .55rem .35rem; border-top: 1px solid var(--line); scroll-margin-top: var(--sm); }
+  .ci.got { background: var(--done-bg); }
+  .ci.got .ci-title { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--green); }
+  .ci.hidden { display: none; }
+  .ci > div { min-width: 0; }
+  .ci-head { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .5rem; }
+  .kind { font-family: "Barlow Condensed", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 .4rem; border: 1px solid currentColor; line-height: 1.5; color: var(--ink-soft); }
+  .ci-title { font-weight: 700; flex: 1 1 100%; }
+  .shot { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: .45rem; background: #000; border: 1px solid var(--line); cursor: zoom-in; }
+  .shot.zoom { max-width: none; cursor: zoom-out; }
+  .maplink { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 600; min-height: 30px; }
+  .ci ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+  .ci li + li { margin-top: .2rem; }
+
+  .empty { text-align: center; color: var(--ink-soft); font-weight: 600; padding: .5rem 0 1rem; }
+  footer { text-align: center; padding: 0 1rem 2rem; font-size: .87rem; color: var(--ink-soft); max-width: 50rem; margin: 0 auto; }
+
+  /* ---- parts ---- */
+  [data-p="base"] { --pc: var(--c-base); } [data-p="ep1"] { --pc: var(--c-ep1); } [data-p="ep2"] { --pc: var(--c-ep2); }
+  section.sheet, .runmap a { border-top-color: var(--pc, var(--accent)); }
+  .sheet-head h2 small { color: var(--pc, var(--accent)); }
+  .jump, details.chapter { border-left-color: var(--pc, var(--accent)); }
+  .guide { border-left-color: var(--pc, var(--accent)); }
+  .meter span { background: var(--pc, var(--accent)); }
+  .legend i { background: var(--pc, var(--accent)); }
+
+  .logo[src=""], .hero[src=""] { display: none; }
+  .logo:not([src=""]) ~ h1.title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  h1.title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: clamp(2.2rem, 9vw, 3.6rem); letter-spacing: .04em; text-transform: uppercase; line-height: 1; text-shadow: 0 3px 16px #000; }
+
+  /* 100% Guide item kinds */
+  .kind.k-ach { color: var(--accent); } .kind.k-story { color: var(--blue); } .kind.k-survivor { color: var(--green); } .kind.k-juice { color: var(--orange); }
+  .kind.k-sticker { color: var(--gold); } .kind.k-book { color: var(--violet); } .kind.k-item { color: var(--warn); }
+  .ci-loc { font-size: .85rem; color: var(--ink-soft); }
+  .ci-desc { margin-top: .3rem; font-size: .95rem; color: var(--desc-ink); }
+  .ci-desc > * + * { margin-top: .4rem; } .ci-desc p { margin: 0; }
+  .tablewrap { overflow-x: auto; margin-top: .4rem; }
+  .tablewrap table { min-width: 34rem; }
+  .tablewrap.narrow table { min-width: 0; }
+  .guide table, .box table { font-size: .9rem; }
+  .guide .tablewrap table td:first-child { white-space: nowrap; }
+  details.more { margin-top: .7rem; background: var(--bg-2); border: 1px solid var(--line); }
+  details.more > summary { cursor: pointer; padding: .55rem .8rem; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); min-height: 44px; display: flex; align-items: center; }
+  details.more > .prose { padding: 0 .8rem .8rem; }
+  .prose h4 { margin-top: .8rem; }
+  .prose table td, .guide table td { overflow-wrap: anywhere; }
+
+  .tag.issue { color: var(--warn); border-style: dashed; }
+  .issue { border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 7%, transparent); padding: .55rem .7rem; }
+  .issue > b:first-child { display: block; color: var(--warn); font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  .issue ul { margin: .3rem 0 0; }
+  .vid { display: inline-block; font-weight: 600; }
+  .kind.k-bonus { color: var(--violet); } .kind.k-letter { color: var(--gold); } .kind.k-digor { color: var(--green); }
+  /* spoilers: inline bars and whole blocks that collapse to a tap-to-reveal bar */
+  body:not(.spoilers) div.spoil:not(.shown) { color: var(--ink-soft); background: var(--bg); border: 1px dashed var(--kbd-line); padding: .5rem .7rem; border-radius: 3px; cursor: pointer; user-select: none; }
+  body:not(.spoilers) div.spoil:not(.shown) > * { display: none; }
+  body:not(.spoilers) div.spoil:not(.shown)::before { content: "Story spoiler · tap to reveal"; font-weight: 600; font-size: .9rem; }
+  div.spoil > * + * { margin-top: .5rem; }
+
+  @media (max-width: 699px) {
+    :root { --nav-h: 62px; --sm: 70px; }
+    .tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 20; margin: 0; padding: 0 0 env(safe-area-inset-bottom, 0px); background: var(--bg); }
+    .totop { width: 38px; height: 38px; right: .75rem; bottom: calc(var(--nav-h) + .7rem + env(safe-area-inset-bottom, 0px)); }
+    .totop svg { width: 17px; height: 17px; }
+    .tab { flex-direction: column; gap: .1rem; font-size: .8rem; min-height: var(--nav-h); border-bottom: 0; border-top: 3px solid transparent; }
+    .tab[aria-selected="true"] { border-top-color: var(--accent); }
+  }
+  @media (min-width: 700px) {
+    main { padding: 0 1.2rem 3rem; }
+    .topbar { margin: 0 -1.2rem; padding: 0 1.2rem; }
+    section.sheet { padding: 1.1rem 1.2rem .5rem; }
+    .title-line h3 { flex: 0 1 auto; }
+    .ci-title { flex: 0 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .meter span, .check::before { transition: none; } }
+
+#view-ach .row-tools > .seg { flex: 1 1 auto; display: flex; }
+#view-ach .row-tools > .seg > button { flex: 1 1 auto; text-align: center; }
+#view-ach .row-tools > .chip, #view-ach .row-tools > .select { flex: 1 1 auto; text-align: center; }
+
+img.shot { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: auto; object-fit: contain; margin-top: .5rem; border: 1px solid var(--line); background: #000; cursor: zoom-in; }
+img.card { display: block; width: 64px; height: auto; border-radius: 4px; }
+.tablewrap.stack { overflow: visible; }
+.tablewrap.stack table, .tablewrap.stack tbody, .tablewrap.stack tr, .tablewrap.stack td { display: block; min-width: 0 !important; width: auto; }
+.tablewrap.stack thead { display: none; }
+.tablewrap.stack tr { border: 1px solid var(--line); background: var(--card); padding: .5rem .6rem; margin-bottom: .5rem; }
+.tablewrap.stack tr:has(th):not(:has(td)) { display: none; }
+.tablewrap.stack td { border: 0; padding: .2rem 0; white-space: normal !important; }
+.tablewrap.stack td:empty { display: none; }
+.tablewrap.stack td[data-label]::before { content: attr(data-label); display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.tablewrap.stack td img.shot { margin-top: .2rem; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .92); display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* ---- phone tab bar: floating pill with a sliding highlight ---- */
+.tab-glow { display: none; }
+@media (max-width: 699px) {
+  :root { --nav-h: 70px; }
+  .tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; gap: 0;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); isolation: isolate; }
+  .tab { position: relative; z-index: 1; min-height: 46px; border: 0; border-radius: 999px; gap: .05rem; padding: 0 .3rem;
+    font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: .74rem; letter-spacing: .01em; line-height: 1.1; text-transform: none; color: var(--ink-soft); transition: color .25s; }
+  .tab svg { width: 19px; height: 19px; }
+  .tab[aria-selected="true"] { color: var(--ink); border: 0; }
+  .tab[aria-selected="true"] svg { color: var(--accent); }
+  .tab:active { transform: scale(.96); }
+  .tab-glow { display: block; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: rgba(255, 255, 255, .09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1); }
+  .totop { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)); }
+  .hub-back { bottom: calc(var(--nav-h) + .6rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+@media (max-width: 699px) {
+  .tabs { touch-action: none; -webkit-user-select: none; user-select: none; }
+  .tabs.ready .tab-glow { transition: transform .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), scale .2s ease, background-color .2s ease; }
+  .tabs.dragging .tab-glow { transition: scale .2s ease, background-color .2s ease; scale: 1.06 1.12; background: rgba(255, 255, 255, .15); }
+  .tabs.dragging .tab:active { transform: none; }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) { color: var(--ink-soft); }
+  .tabs.dragging .tab[aria-selected="true"]:not(.near) svg { color: inherit; }
+  .tabs.dragging .tab.near { color: var(--ink); }
+  .tabs.dragging .tab.near svg { color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) { .tabs.ready .tab-glow, .tabs.dragging .tab-glow { transition: none; scale: none; } .tab:active { transform: none; } }
+</style>
+<!-- hub:head -->
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+.hub-back{position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--hub-lift,0px));z-index:2147483000;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(14,16,22,.85);color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 2px 10px rgba(0,0,0,.35);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+.hub-back:hover{background:rgba(30,34,44,.95)}
+.hub-back:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.hub-spacer{height:60px}
+@media print{.hub-back,.hub-spacer{display:none}}
+</style>
+<!-- /hub:head -->
+</head>
+<body>
+<header>
+  <img class="hero" src="../img/banners/first-berserker-khazan.webp" alt="" width="1600" height="516" onerror="this.onerror=null;this.setAttribute('src','')">
+  <img class="logo" src="../img/logos/first-berserker-khazan.webp" alt="The First Berserker: Khazan" width="800" height="300" onerror="this.onerror=null;this.setAttribute('src','')">
+  <h1 class="title">The First Berserker: Khazan</h1>
+  <div class="eyebrow">Steam · 100% checklist</div>
+  <p>All 57 achievements, a four-run plan that starts with a blind playthrough on Expert, and a mission-by-mission 100% guide with every boss, all 24 bonus missions in the safe order, Digor&rsquo;s five visits and Ozma&rsquo;s letters. Achievements that are buggy or easy to lose are flagged. Story spoilers stay hidden until you tap them. Progress saves in this browser.</p>
+</header>
+
+<main>
+  <div class="topbar">
+  <div class="searchrow" role="search">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" class="topsearch" id="search" placeholder="Search achievements" aria-label="Search achievements" autocomplete="off" enterkeyhint="search">
+      <button class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+    </div>
+    <span class="search-count" id="search-count" aria-live="polite"></span>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"><span class="tab-glow" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-ach" data-tab="ach" aria-controls="view-ach" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Achievements</button>
+    <button class="tab" role="tab" id="tab-runs" data-tab="runs" aria-controls="view-runs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>Playthroughs</button>
+    <button class="tab" role="tab" id="tab-coll" data-tab="coll" aria-controls="view-coll" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>100% Guide</button>
+  </nav>
+  </div>
+
+  <div class="panel" role="region" aria-label="Progress">
+    <div class="panel-top"><h2>Completion</h2><span class="count" id="count"></span></div>
+    <div class="meter" role="progressbar" aria-label="Achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"></div>
+    <div class="legend" id="legend"></div>
+    <details class="settings">
+      <summary>Save, back up and settings</summary>
+      <div class="row-tools">
+        <span class="save-status" id="save-status">Saved in this browser automatically. To move progress to your phone, Back up here and Restore there.</span>
+        <button class="chip" id="export">Back up</button>
+        <button class="chip" id="import">Restore</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button class="chip" id="spoil-all" aria-pressed="false">Show all spoilers</button>
+        <span class="seg" role="group" aria-label="Button prompts"><button data-pad="ps" aria-pressed="true">PlayStation</button><button data-pad="xb" aria-pressed="false">Xbox</button></span>
+        <button class="chip reset" id="reset" data-steam-reset>Reset to Steam data</button>
+      </div>
+    </details>
+  </div>
+
+  <div id="view-ach" role="tabpanel" aria-labelledby="tab-ach"></div>
+  <div id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden></div>
+  <div id="view-coll" role="tabpanel" aria-labelledby="tab-coll" hidden></div>
+</main>
+
+<footer>
+  Achievement names, descriptions and unlock rates from Steam (11 of 57 unlocked when this was made). Strategies, bonus mission order, boss pictures and the Digor locations come from the PSNProfiles trophy guide by boomber85851, linked in every section; Soulstone and Jarling locations from Fextralife&rsquo;s video and Ozma&rsquo;s letters from GAMER ZONE&rsquo;s video.
+</footer>
+<button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function () {
+"use strict";
+const KEY = "first-berserker-khazan-checklist-v1";
+
+/* Already unlocked on Steam when this guide was made (ticked on a fresh save). */
+const PRE = ["ruler", "netherphantom", "tears", "upgradestats", "skilled", "combatess", "tracesstranger", "fullyequipped", "finishing", "ambush", "piercing"];
+
+const PARTS = [{ key: "base", label: "Base game", short: "Base game" }];
+
+const SECTIONS = [
+{ id: "bosses", game: "base", title: "Main mission bosses", src: "https://psnprofiles.com/guide/21994-the-first-berserker-khazan-trophy-guide", intro: "One per main mission, unlocked as you play. Boss names stay hidden after the first two, because the hidden Steam achievements give them away.",
+  items: [
+  { id: "ruler", name: "Ruler of the Frozen Mountain", desc: "Defeated Yetuga.", pct: 90.1, tags: ["story"], runs: ["r1"] },
+  { id: "netherphantom", name: "Netherworld's Phantom of Combat", desc: "Defeated Blade Phantom.", pct: 84.8, tags: ["story"], runs: ["r1"] },
+  { id: "berserkgeneral", name: "Berserk Dragon's General", desc: "Defeated Viper.", pct: 77.1, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "fallenguardian", name: "Fallen Guardian", desc: "Defeated Volbaino.", pct: 70.7, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "origin", name: "Origin of the Mutation", desc: "Defeated Aratra.", pct: 65.9, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "slayer", name: "Slayer in the Citadel", desc: "Defeated Rangkus.", pct: 61.9, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "consumed", name: "Consumed by Chaos", desc: "Defeated Maluca.", pct: 56.5, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "noturning", name: "No Turning Back", desc: "Defeated Elamein.", pct: 52.0, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "linon", name: "Linon's Beast", desc: "Defeated Shactuka.", pct: 48.3, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "witch", name: "Return of the Witch", desc: "Defeated Trokka.", pct: 44.1, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "hermit", name: "Hermit", desc: "Defeated Bellerian.", pct: 41.5, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "fiend", name: "Bloodthirsty Fiend", desc: "Defeated Skalpel.", pct: 39.2, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "tragedy", name: "Tragedy of Pell Los", desc: "Defeated Princess Ilyna.", pct: 37.5, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "hismar", name: "Hismar the Berserk Dragon", desc: "Defeated Hismar.", pct: 35.7, tags: ["story"], runs: ["r1"], sp: "d" },
+  { id: "faded", name: "Faded Memories", desc: "Defeated Reese.", pct: 34.2, tags: ["story"], runs: ["r1"], sp: "d" }
+  ] },
+{ id: "endings", game: "base", title: "Endings", src: "https://psnprofiles.com/guide/21994-the-first-berserker-khazan-trophy-guide", intro: "The hard part of this list. Three of these can be lost for the whole save with one mistake, so read them before you reach the final mission.",
+  items: [
+  { id: "challenger", name: "The Challenger's Journey", desc: "Reached the ending.", pct: 32.0, tags: ["story"], runs: ["r3"] },
+  { id: "expert", name: "The Expert's Journey", desc: "Reached the ending after a difficult journey.", pct: 22.4, tags: ["missable"], runs: ["r3"] },
+  { id: "standing", name: "Standing Alone", desc: "Reached the ending without summoning a Spirit of Advocacy.", pct: 20.4, tags: ["missable"], runs: ["r3"] },
+  { id: "firstberserker", name: "THE FIRST BERSERKER", desc: "Reached 'THE FIRST BERSERKER' ending.", pct: 16.8, tags: ["missable"], runs: ["r3"], sp: "d" },
+  { id: "newpath", name: "A New Path", desc: "Embarked on the second journey.", pct: 21.5, tags: [], runs: ["r4"] }
+  ] },
+{ id: "bonus", game: "base", title: "Bonus missions", src: "https://psnprofiles.com/guide/21994-the-first-berserker-khazan-trophy-guide", intro: "Short side missions that unlock as you go. Countless Tales and three others are buggy unless the bonus missions are done in the right order, back to back, so the 100% Guide lists all 24 in that order.",
+  items: [
+  { id: "countless", name: "Countless Tales", desc: "Completed all bonus missions.", pct: 29.7, tags: ["issue"], runs: ["r2"] },
+  { id: "xilence", name: "Human Xilence", desc: "Allowed Xilence to find peace at last.", pct: 52.1, tags: [], runs: ["r2"], sp: "d" },
+  { id: "desperate", name: "Desperate Escape", desc: "Rescued the wrongfully accused subordinates.", pct: 44.2, tags: [], runs: ["r2"], sp: "d" },
+  { id: "hiddenlab", name: "The Hidden Laboratory", desc: "Unveiled the mysteries of El Ravaca's laboratory.", pct: 34.6, tags: ["issue"], runs: ["r2"], sp: "d" },
+  { id: "undying", name: "Undying Loyalty", desc: "Learned of Yulian and Tristan's story.", pct: 33.9, tags: ["issue"], runs: ["r2"], sp: "d" },
+  { id: "order", name: "The Order", desc: "Discovered the fate of Princess Ilyna and Skalpel.", pct: 35.0, tags: ["issue"], runs: ["r2"], sp: "d" },
+  { id: "trial", name: "Trial of the Sword", desc: "Overcame the trial of the sword.", pct: 37.5, tags: [], runs: ["r2"], sp: "g" },
+  { id: "toolnether", name: "Tool of the Netherworld", desc: "Obtained Charon's Chains.", pct: 34.4, tags: [], runs: ["r2"], sp: "d" },
+  { id: "tracestwo", name: "Traces of Two", desc: "Learned of Andell and Seona's story.", pct: 33.7, tags: [], runs: ["r2"], sp: "d" },
+  { id: "reese", name: "Reese's Past", desc: "Uncovered Reese's past.", pct: 31.1, tags: [], runs: ["r2"], sp: "d" }
+  ] },
+{ id: "collect", game: "base", title: "Collectibles", src: "https://psnprofiles.com/guide/21994-the-first-berserker-khazan-trophy-guide", intro: "100 Soulstones, 44 Jarlings, 15 of Ozma's letters and Digor's five visits. The Soulstone, Jarling and letter locations are only in videos, linked in each guide.",
+  items: [
+  { id: "tracesstranger", name: "Traces of a Stranger", desc: "Discovered a collection item.", pct: 97.8, tags: [], runs: ["r1"] },
+  { id: "specialscroll", name: "Special Scroll", desc: "Obtained a special scroll.", pct: 76.9, tags: [], runs: ["r1"] },
+  { id: "soulstone", name: "Soulstone Unleashed", desc: "Upgraded abilities by unleashing the power of Soulstones.", pct: 81.6, tags: [], runs: ["r1"] },
+  { id: "agent", name: "Agent of the Netherworld", desc: "Destroyed every Soulstone.", pct: 16.2, tags: ["collect"], runs: ["r2"] },
+  { id: "danjin", name: "Danjin's Jars", desc: "Found one of Danjin's jarlings.", pct: 66.0, tags: [], runs: ["r1"] },
+  { id: "jarenthusiast", name: "Jar Enthusiast", desc: "Found all of Danjin's jarlings.", pct: 18.2, tags: ["collect", "issue"], runs: ["r2"] },
+  { id: "ozmapast", name: "Ozma's Past", desc: "Discovered the truth about Ozma.", pct: 20.5, tags: ["collect", "issue"], runs: ["r2"], sp: "d" },
+  { id: "bard", name: "The Bard's Lamentations", desc: "Learned about Digor's hidden past.", pct: 27.7, tags: ["collect"], runs: ["r2"] }
+  ] },
+{ id: "systems", game: "base", title: "Combat and the Crevice", src: "https://psnprofiles.com/guide/21994-the-first-berserker-khazan-trophy-guide", intro: "Mechanics and the hub's vendors. Nearly all come naturally in the first few missions.",
+  items: [
+  { id: "combatess", name: "Combat Essentials", desc: "Used a consumable for the first time.", pct: 97.5, tags: [], runs: ["r1"] },
+  { id: "upgradestats", name: "Upgrade Stats", desc: "Upgraded a stat.", pct: 96.9, tags: [], runs: ["r1"] },
+  { id: "tears", name: "Tears of the Soul", desc: "Retrieved Lacrima using the power of the ghost.", pct: 95.5, tags: [], runs: ["r1"] },
+  { id: "finishing", name: "Finishing Strike", desc: "Used a brutal attack.", pct: 93.8, tags: [], runs: ["r1"] },
+  { id: "ambush", name: "Ambush", desc: "Defeated an enemy using a breakfall.", pct: 93.6, tags: [], runs: ["r1"] },
+  { id: "skilled", name: "Skilled Combatant", desc: "Learned a combat skill.", pct: 90.5, tags: [], runs: ["r1"] },
+  { id: "piercing", name: "Piercing Power", desc: "Used the javelin.", pct: 90.0, tags: [], runs: ["r1"] },
+  { id: "fullyequipped", name: "Fully Equipped", desc: "Equipped a piece of gear in every slot.", pct: 90.0, tags: [], runs: ["r1"] },
+  { id: "awakened", name: "Awakened Ghost", desc: "Woke a dormant ghost from its slumber.", pct: 81.0, tags: [], runs: ["r1"] },
+  { id: "remnants", name: "Remnants of the Soul", desc: "Had Oksana extract Lacrima.", pct: 77.1, tags: [], runs: ["r1"] },
+  { id: "wandering", name: "Wandering Soul", desc: "Summoned a wandering soul of the rift.", pct: 75.1, tags: ["issue"], runs: ["r1"] },
+  { id: "blackresolve", name: "Blacksmith's Resolve", desc: "Had Qazumaka dismantle gear.", pct: 62.7, tags: [], runs: ["r1"] },
+  { id: "resourceful", name: "Resourceful Merchant", desc: "Purchased an item from Duimuk.", pct: 61.1, tags: [], runs: ["r1"] },
+  { id: "pact", name: "Pact", desc: "Formed a pact with Blade Phantom.", pct: 57.2, tags: ["story"], runs: ["r1"] },
+  { id: "artisanship", name: "Artisanship", desc: "Crafted a special item.", pct: 54.1, tags: [], runs: ["r1"] },
+  { id: "skilledsmith", name: "Skilled Blacksmith", desc: "Had Qazumaka craft gear.", pct: 51.7, tags: [], runs: ["r1"] },
+  { id: "merchantwis", name: "Merchant's Wisdom", desc: "Sold an item to Duimuk.", pct: 49.9, tags: [], runs: ["r1"] },
+  { id: "kaleido", name: "Kaleido", desc: "Had Oksana alter attributes.", pct: 45.7, tags: [], runs: ["r1"] },
+  { id: "indomitable", name: "Indomitable", desc: "Augmented gear.", pct: 43.5, tags: [], runs: ["r1"] }
+  ] },
+];
+
+const ISSUE = (items) => `<div class="issue"><b>Reported issues</b><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+const BONUSNOTE = `<p>See {{countless|Countless Tales}}: do every bonus mission in the order the 100% Guide lists them, back to back, with no main missions in between.</p>`;
+const V_STONES = `<a href="https://www.youtube.com/watch?v=6DIn7HN37Ds" target="_blank" rel="noopener">Soulstone and Jarling video (Fextralife) ↗</a>`;
+const V_LETTERS = `<a href="https://www.youtube.com/watch?v=JSQqP9Ehg58" target="_blank" rel="noopener">Ozma's letters video (GAMER ZONE) ↗</a>`;
+
+/* Guide text per achievement (HTML; [X] style tokens become button glyphs). */
+const GUIDES = {
+ruler: "<p>Boss 1 of 15. Mission 1: Banished Hero. Location: Mount Heinmach. Recommended level: 1.</p><p>The first boss, at the end of Mount Heinmach. A jocko (ape-like beast) that hurls rocks and breathes freezing blasts.</p><img data-img=\"s_boss01\" alt=\"Boss 1 artwork\">",
+netherphantom: "<p>Boss 2 of 15. Mission 2: Trials of the Frozen Mountain. Location: Stormpass. Recommended level: 9.</p><p>The second boss, at the end of Stormpass. A collective of ghosts serving the Netherworld's gatekeeper, who switches weapons mid-fight.</p><img data-img=\"s_boss02\" alt=\"Boss 2 artwork\">",
+berserkgeneral: "<p>Boss 3 of 15. Mission 3: Forgotten Temple. Location: Embars Ruin. Recommended level: 18.</p><img data-img=\"s_boss03\" alt=\"Boss 3 artwork\">",
+fallenguardian: "<p>Boss 4 of 15. Mission 4: First Act of Revenge. Location: Phraugh Village. Recommended level: 24.</p><img data-img=\"s_boss04\" alt=\"Boss 4 artwork\">",
+origin: "<p>Boss 5 of 15. Mission 5: Strange Stench. Location: Skoffa Cave. Recommended level: 34.</p><img data-img=\"s_boss05\" alt=\"Boss 5 artwork\">",
+slayer: "<p>Boss 6 of 15. Mission 6: Traitor Revealed. Location: Palemion Citadel. Recommended level: 43.</p><img data-img=\"s_boss06\" alt=\"Boss 6 artwork\">",
+consumed: "<p>Boss 7 of 15. Mission 7: Veiled Knives. Location: Nadin Quarry. Recommended level: 51.</p><img data-img=\"s_boss07\" alt=\"Boss 7 artwork\">",
+noturning: "<p>Boss 8 of 15. Mission 8: Devoured Village. Location: El Ravaca Village. Recommended level: 62.</p><img data-img=\"s_boss08\" alt=\"Boss 8 artwork\">",
+linon: "<p>Boss 9 of 15. Mission 9: Inconceivable Truth. Location: Linon Mine. Recommended level: 69.</p><img data-img=\"s_boss09\" alt=\"Boss 9 artwork\">",
+witch: "<p>Boss 10 of 15. Mission 10: Witch's Castle. Location: Lake City Aldevir. Recommended level: 81.</p><img data-img=\"s_boss10\" alt=\"Boss 10 artwork\">",
+hermit: "<p>Boss 11 of 15. Mission 11: Hermit Mountains. Location: Raphalan Mountains. Recommended level: 94.</p><img data-img=\"s_boss11\" alt=\"Boss 11 artwork\">",
+fiend: "<p>Boss 12 of 15. Mission 12: Corruptor's Fortress. Location: Vaisar Gate. Recommended level: 101.</p><img data-img=\"s_boss12\" alt=\"Boss 12 artwork\">",
+tragedy: "<p>Boss 13 of 15. Mission 13: Strange Melody. Location: Rovelion Imperial Theater. Recommended level: 111.</p><img data-img=\"s_boss13\" alt=\"Boss 13 artwork\">",
+hismar: "<p>Boss 14 of 15. Mission 14: Fall of the Empire. Location: Capital City Vitalon. Recommended level: 119.</p><img data-img=\"s_boss14\" alt=\"Boss 14 artwork\">",
+faded: "<p>Boss 15 of 15. Mission 15: Bloodied Sanctuary. Location: Great Temple. Recommended level: 130.</p><img data-img=\"s_boss15\" alt=\"Boss 15 artwork\">",
+challenger: `<p>Finish the game on any difficulty. You'll get it together with {{expert|The Expert's Journey}} and {{standing|Standing Alone}} if you follow Run 1.</p><p class="note">The guide's author got it on Normal (called Expert in your game); PowerPyx says it pops on Easy too.</p>`,
+expert: `<p>Finish the game on the higher difficulty (Expert in your game, "Normal" in the guide) <b>without ever lowering it to Easy</b>. Lowering it can't be undone: you'd need a new playthrough or NG+.</p><p>Simplest rule: never open the difficulty setting.</p>`,
+standing: `<p>Reach the ending without ever summoning a <b>Spirit of Advocacy</b>: the golden illusion waiting before every boss, in main and bonus missions alike.</p><p>One summon locks it for the save. NG+ doesn't reset it, so a mistake means a new game from level 1.</p><p>Get {{wandering|Wandering Soul}} from a <b>red</b> illusion instead.</p>`,
+firstberserker: `<p>The true ending has five conditions, all in the same playthrough:</p><ul><li>Finish the bonus missions <b>Transcendental Sword</b>, <b>Charon's Chains</b> and <b>The Vow</b> (The Vow needs all 3 disk fragments).</li><li>Find all 15 of Ozma's letters ({{ozmapast|Ozma's Past}}).</li><li>In the final mission, when Daphrona asks your goal next to the Corrupted Lounge Blade Nexus, choose <b>"I must know the truth"</b>.</li><li>The final fight should have <b>three phases</b>. Two phases means something above was missed.</li><li>Afterwards, interact with the furniture in the house until a drawing and a cutscene confirm it.</li></ul>${ISSUE(["Any mistake here means replaying the whole game. Keep a backup save from before the final boss so you can fix things.", "The guide calls the letters \"15 Golden Collections\" in one place; it means Ozma's letters."])}`,
+newpath: `<p>Start New Game+ after the ending. <b>Do this last</b>: NG+ resets half-finished collectible progress, so get everything else first.</p>`,
+countless: `<p>Complete all 24 bonus missions. Several achievements (The Hidden Laboratory, The Order, Undying Loyalty) are part of it.</p><p>They unlock gradually from NPCs in the Crevice and after main missions, spread over four Spectral Portals. Each is short, with 1 Jarling and up to 6 Soulstones.</p>${ISSUE(["The achievement is buggy unless every bonus mission is completed <b>in the guide's order, back to back, without starting a main mission in between</b>.", "Because they unlock over time, the guide suggests playing them once for their loot as they appear, then replaying the whole chain in order before the final mission. A replay only needs you to warp to the last Blade Nexus and beat the boss.", "Nobody knows whether dying during the chain breaks it. Save before each one to be safe."])}<p>The full order is in the 100% Guide under "Bonus missions in order".</p>`,
+xilence: `<p>Finish the bonus missions <b>Human Xilence</b> and <b>Final Conquest</b> (Oksana, after Veiled Knives; Pell Los Plateau portal).</p>${BONUSNOTE}`,
+desperate: `<p>Finish the bonus missions <b>Escaping Linon Mine</b> and <b>Last Command</b> (after Inconceivable Truth; Pell Los Plateau portal).</p>${BONUSNOTE}`,
+hiddenlab: `<p>Finish the El Ravaca laboratory set: <b>Why Have You Forsaken Us?</b>, <b>Valus's Axe</b> and <b>Remnants of Chaos</b> (the last from Tristan after Strange Melody; Heart of Pell Los portal).</p>${ISSUE(["Buggy unless the whole laboratory set is done in one go and in order. Part of the Countless Tales chain."])}${BONUSNOTE}`,
+undying: `<p>Finish <b>Unrequited Love</b> (Tristan, after Witch's Castle) and <b>Disobedience</b> (after Fall of the Empire).</p>${ISSUE(["Buggy unless both Yulian and Tristan missions are done in one go and in order."])}${BONUSNOTE}`,
+order: `<p>Finish <b>Crimson Trace</b> (after Corruptor's Fortress) and <b>Centurial Order</b> (after Strange Melody; Heart of Pell Los portal), beating the boss and its undead guards.</p>${ISSUE(["Buggy unless the whole set is done in one go and in order."])}${BONUSNOTE}`,
+trial: `<p>Finish <b>Transcendental Sword</b>, from Blade Phantom after Corruptor's Fortress (Heart of Pell Los portal). Also needed for {{firstberserker|THE FIRST BERSERKER}}.</p>${BONUSNOTE}`,
+toolnether: `<p>Finish <b>Charon's Chains</b>, given after Fall of the Empire (Vitalon portal): three bosses in a row. Also needed for {{firstberserker|THE FIRST BERSERKER}}.</p>${BONUSNOTE}`,
+tracestwo: `<p>Finish <b>Birth of Evil</b>, from Yulian after Fall of the Empire (Vitalon portal), beating the boss and his escorts.</p>${BONUSNOTE}`,
+reese: `<p>Finish <b>The Vow</b>, from Daphrona after Fall of the Empire (Vitalon portal). You need all 3 disk fragments first. Also needed for {{firstberserker|THE FIRST BERSERKER}}.</p>${BONUSNOTE}`,
+tracesstranger: `<p>Pick up any letter, book or manuscript. The first enemy you kill drops one.</p>`,
+specialscroll: `<p>Pick up any Special Scroll (crafting recipe). Some are lying around, others drop from bosses.</p>`,
+soulstone: `<p>Break a Soulstone and spend it with Daphrona in the Realm of the Immortal part of the Crevice. See {{agent|Agent of the Netherworld}}.</p>`,
+agent: `<p>Break all 100 Soulstones: glowing red crystals. Hit them with a melee weapon, or a javelin when they're out of reach. Daphrona turns them into stronger Netherworld Energy or more Lacrima drops.</p><p>${V_STONES}. Bonus missions hold up to 6 each.</p>`,
+danjin: `<p>Find one Jarling. See {{jarenthusiast|Jar Enthusiast}}.</p>`,
+jarenthusiast: `<p>Find all 44 Jarlings: small glowing jars that rattle and make a sound (and vibrate a controller) when you're near. One per mission, plus 6 in the Jar Enthusiasts bonus mission. Danjin in the Crevice sells items and headgear for them.</p><p>${V_STONES}</p>${ISSUE(["<b>You can't collect any until you've done the Jar Enthusiasts bonus mission</b> (Duimuk, after First Act of Revenge). Any you pass before that need a revisit.", "Danjin stops selling once every Jarling is found. The guide says to visit him after the 42nd, but there are 44: shop with him before handing in the last one."])}`,
+ozmapast: `<p>Find all 15 of Ozma's letters. Also required for {{firstberserker|THE FIRST BERSERKER}}.</p><p>${V_LETTERS}</p>${ISSUE(["An update seems to have moved or shuffled the letters. Use the newer video above and check its comments if one isn't where it should be.", "Tick them in the 100% Guide as you find them; all 15 ticks the achievement."])}`,
+bard: `<p>Talk to Digor, the only vendor outside the Crevice, in all five missions where he appears. Listen for his guitar. Locations are in the 100% Guide.</p>`,
+combatess: `<p>Use any consumable, for example Netherworld Energy to heal.</p>`,
+upgradestats: `<p>Spend Lacrima on a stat at a Blade Nexus.</p>`,
+tears: `<p>Die, then return to where you died and pick up your lost Lacrima. Die again first and it's gone for good.</p>`,
+finishing: `<p>Do a Brutal Attack: a stealth kill from behind, or an execution when an enemy's breath gauge is drained (a red circle appears on their chest).</p>`,
+ambush: `<p>Drop onto a weak enemy from a ledge and attack in mid-air.</p>`,
+skilled: `<p>Spend a skill point. The game walks you through it at the Snowfield of Trials Blade Nexus.</p>`,
+piercing: `<p>Aim with [L2] and throw with [R2]. Introduced in mission 2.</p>`,
+fullyequipped: `<p>Fill all 8 slots: weapon, 5 armour and 2 accessories.</p>`,
+awakened: `<p>Activate a Phantom at a Blade Nexus. Each of the eight Phantoms is unlocked with a Ghost relic you find (Ghost Necklace, Gem, Hilt, Shield, Hammer, Relic, Twin Blades, Spearhead), which also upgrades them.</p>`,
+remnants: `<p>Have Oksana in the Crevice extract Lacrima from gear you don't need. Available from your first visit.</p>`,
+wandering: `<p>Interact with an illusion to summon a soul.</p><p class="warn">Use a red illusion (Revenant of Adversity, a duel), never a golden one (Spirit of Advocacy, a boss helper), or you lose {{standing|Standing Alone}}.</p>`,
+blackresolve: `<p>After Strange Stench, do Qazumaka's bonus mission <b>Blacksmith's Heirloom</b> to get his hammer back, then have him dismantle any gear.</p>`,
+skilledsmith: `<p>Once Qazumaka has his hammer (Blacksmith's Heirloom), have him craft any gear.</p>`,
+artisanship: `<p>Have Qazumaka craft a special item. Special items need a Special Scroll, and some need legendary materials (glowing orange pickups or boss drops).</p>`,
+resourceful: `<p>Duimuk appears by the stairs in the Crevice after Forgotten Temple. Buy anything.</p>`,
+merchantwis: `<p>Sell anything to Duimuk.</p>`,
+pact: `<p>A new ability arrives after a later boss. Fill the gauge at the bottom of the screen, then press [L3] + [R3].</p>`,
+kaleido: `<p>After the sixth main mission, take Oksana's bonus mission <b>Kaleido</b> to get her cube back. Then have her alter an item's attributes.</p>`,
+indomitable: `<p>Once Oksana has her cube (Kaleido), augment a piece of gear by sacrificing a higher-level one.</p>`
+};
+
+/* Playthroughs. */
+const RUNS = [
+{ id: "r1", game: "base", n: "Run 1", title: "Blind playthrough on Expert", mode: "New Game · Expert · up to the final mission",
+  summary: "Play blind and enjoy it, but keep three rules so the hard achievements survive. Stop when you reach the final mission and switch to Run 2.",
+  tasks: [
+    ["Never summon a golden illusion", "Spirit of Advocacy, before bosses. Red illusions are fine."],
+    ["Never lower the difficulty", "Don't open the difficulty setting at all."],
+    ["Pick up every letter and note you see", "Ozma's letters are among them."],
+    ["Summon a red illusion once", "Wandering Soul."],
+    ["Use the Crevice's NPCs as they unlock", "Duimuk, Qazumaka, Oksana: buy, sell, craft, dismantle, extract, alter, augment."],
+    ["Do bonus missions as they appear, for loot", "Replay them in order later for Countless Tales."],
+    ["Do the Jar Enthusiasts bonus mission early", "Jarlings can't be collected before it."],
+    ["Stop at the final mission", "||Master of Chaos||. Do Run 2 first."]
+  ],
+  body: [{ box: "basics" }] },
+{ id: "r2", game: "base", n: "Run 2", title: "Clean-up before the end", mode: "Same save · before the final mission",
+  summary: "Everything that has to be done before the ending: the bonus mission chain, the true ending's requirements and the collectibles.",
+  tasks: [
+    ["Replay all 24 bonus missions in order, back to back", "Countless Tales and its buggy sub-achievements. No main missions in between."],
+    ["Make sure Transcendental Sword, Charon's Chains and The Vow are done", "Needed for the true ending."],
+    ["All 15 of Ozma's letters", "Ozma's Past, needed for the true ending."],
+    ["All 100 Soulstones", "Agent of the Netherworld."],
+    ["All 44 Jarlings", "Jar Enthusiast. Shop with Danjin before the last one."],
+    ["Digor in all five missions", "The Bard's Lamentations."],
+    ["Make a backup save before the final boss", "Copy it somewhere safe."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r3", game: "base", n: "Run 3", title: "The final mission", mode: "Same save · Expert",
+  summary: "Every ending achievement at once, if Run 1's rules held and Run 2 is complete.",
+  tasks: [
+    ["Choose \"I must know the truth\"", "||When Daphrona asks your goal at the Corrupted Lounge Blade Nexus.||"],
+    ["Check the final fight has three phases", "Two phases: reload the backup and fix what's missing."],
+    ["Explore the house afterwards", "||Interact with the furniture until the drawing and cutscene.||"],
+    ["Ending achievements", "The Challenger's Journey, The Expert's Journey, Standing Alone, THE FIRST BERSERKER."]
+  ],
+  body: [{ box: "savers" }] },
+{ id: "r4", game: "base", n: "Run 4", title: "New Game+", mode: "New Game+",
+  summary: "Start NG+ only once everything else is done.",
+  tasks: [["Start New Game+", "A New Path."]] }
+];
+
+/* 100% Guide chapters. */
+const A = (ach, note) => ({ k: "ach", ach, note });
+const S = (ach, note) => ({ k: "story", ach, note });
+const B = (n, title, giver, region, ach) => ({ key: "bm" + n, k: "bonus", title: `${n}. ${title}`, loc: `${giver} · ${region}`, html: ach ? `<p>Counts for: ${ach}</p>` : "" });
+const D = (n, mission, loc) => ({ key: "dg" + n, k: "digor", title: `Digor ${n}: ${mission}`, loc });
+const LT = n => ({ key: "oz" + n, k: "letter", title: `Letter ${n}`, loc: "See the video above" });
+
+const COLL = [
+{ key: "m01", game: "base", title: "1: Banished Hero", sections: [{ title: "Achievements here", items: [S("ruler", ""), A("tracesstranger", "The first enemy you kill drops a letter."), A("combatess", ""), A("finishing", ""), A("tears", "")] }] },
+{ key: "m02", game: "base", title: "2: Trials of the Frozen Mountain", obj: "Afterwards, Blade Phantom gives the bonus mission Stormpass' Phantom of Combat.", sections: [{ title: "Achievements here", items: [S("netherphantom", ""), A("piercing", "Javelins arrive here."), A("skilled", "Snowfield of Trials Blade Nexus."), A("awakened", "")] }] },
+{ key: "m03", game: "base", title: "3: Forgotten Temple", obj: "Afterwards: Duimuk opens his shop in the Crevice.", sections: [
+  { title: "Achievements here", items: [S("berserkgeneral", ""), A("resourceful", "After the mission."), A("merchantwis", "")] },
+  { title: "Digor", items: [D(1, "Forgotten Temple", "Shortly after the Forgotten Temple Entrance Blade Nexus, at the end of the right balcony")] }] },
+{ key: "m04", game: "base", title: "4: First Act of Revenge", obj: "Afterwards: Jar Enthusiasts (Duimuk) and Night of Tragedy (Daphrona). Do Jar Enthusiasts straight away so Jarlings can be collected.", sections: [{ title: "Achievements here", items: [S("fallenguardian", ""), A("danjin", "After Jar Enthusiasts.")] }] },
+{ key: "m05", game: "base", title: "5: Strange Stench", obj: "Afterwards: Blacksmith's Heirloom (Qazumaka).", sections: [
+  { title: "Achievements here", items: [S("origin", ""), A("skilledsmith", "After Blacksmith's Heirloom."), A("blackresolve", ""), A("artisanship", "")] },
+  { title: "Digor", items: [D(2, "Strange Stench", "Shortly before the Poisoned Depths Blade Nexus, near the poisonous water")] }] },
+{ key: "m06", game: "base", title: "6: ||Traitor Revealed||", obj: "||Afterwards: Kaleido (Oksana).||", sections: [{ title: "Achievements here", items: [S("slayer", ""), A("kaleido", "After Kaleido."), A("indomitable", "")] }] },
+{ key: "m07", game: "base", title: "7: ||Veiled Knives||", obj: "||Afterwards: Human Xilence and Final Conquest (Oksana).||", sections: [{ title: "Achievements here", items: [S("consumed", ""), A("pact", "The new ability arrives after this boss.")] }] },
+{ key: "m08", game: "base", title: "8: ||Devoured Village||", obj: "||Afterwards: Paval's Final Words.||", sections: [{ title: "Achievements here", items: [S("noturning", "")] }] },
+{ key: "m09", game: "base", title: "9: ||Inconceivable Truth||", obj: "||Afterwards: Why Have You Forsaken Us? (Tristan), Escaping Linon Mine (Yulian) and Last Command.||", sections: [{ title: "Achievements here", items: [S("linon", "")] }] },
+{ key: "m10", game: "base", title: "10: ||Witch's Castle||", obj: "||Afterwards: Lacrima, Valus's Axe and Unrequited Love (Tristan).||", sections: [{ title: "Achievements here", items: [S("witch", "")] }] },
+{ key: "m11", game: "base", title: "11: ||Hermit Mountains||", obj: "||Afterwards: Atlante the Precise.||", sections: [
+  { title: "Achievements here", items: [S("hermit", "")] },
+  { title: "Digor", items: [D(3, "Hermit Mountains", "Shortly after the Hermit's Cave Blade Nexus, behind the shortcut door you open on the right path")] }] },
+{ key: "m12", game: "base", title: "12: ||Corruptor's Fortress||", obj: "||Afterwards: Crimson Trace, Last Sentinel (Tristan) and Transcendental Sword (Blade Phantom).||", sections: [{ title: "Achievements here", items: [S("fiend", "")] }] },
+{ key: "m13", game: "base", title: "13: ||Strange Melody||", obj: "||Afterwards: Centurial Order and Remnants of Chaos (Tristan).||", sections: [
+  { title: "Achievements here", items: [S("tragedy", "")] },
+  { title: "Digor", items: [D(4, "Strange Melody", "Shortly after the Banquet Hall Entrance Blade Nexus: at the stairs up to the floor with the bridge, before the third encounter with the dancer, a false wall under the stairs hides a teleport to him")] }] },
+{ key: "m14", game: "base", title: "14: ||Fall of the Empire||", obj: "||Afterwards: Disobedience, Charon's Chains, Birth of Evil (Yulian) and The Vow (Daphrona).||", sections: [
+  { title: "Achievements here", items: [S("hismar", "")] },
+  { title: "Digor", items: [D(5, "Fall of the Empire", "A little before the Church Blade Nexus: a closed door opposite the exit of the building you came out of earlier")] }] },
+{ key: "m15", game: "base", title: "15: ||Bloodied Sanctuary||", sections: [{ title: "Achievements here", items: [S("faded", "")] }] },
+{ key: "m16", game: "base", title: "Final mission: ||Master of Chaos||", obj: "Backup save before the final boss.", sections: [{ title: "Achievements here", items: [A("firstberserker", "||\"I must know the truth\", three phases, then the house.||"), A("challenger", ""), A("expert", ""), A("standing", "")] }] },
+{ key: "bonus", game: "base", title: "Bonus missions in order", obj: "Play them in this order, back to back, with no main missions in between, for Countless Tales. Giver and region shown for each.", sections: [
+  { title: "Charnak Mountain Range portal", items: [
+    B(1, "Stormpass' Phantom of Combat", "Blade Phantom, first Crevice visit", "Stormpass", "Awakened Ghost"),
+    B(2, "Jar Enthusiasts", "Duimuk, after First Act of Revenge", "Phraugh Village", "Danjin's Jars"),
+    B(3, "Night of Tragedy", "Daphrona, after First Act of Revenge", "Phraugh Village"),
+    B(4, "Blacksmith's Heirloom", "Qazumaka, after Strange Stench", "Spiders' Tomb", "Qazumaka's services")] },
+  { title: "Pell Los Plateau and later portals", items: [
+    B(5, "Kaleido", "Oksana, after Traitor Revealed", "Silent Temple", "Oksana's services"),
+    B(6, "Human Xilence", "Oksana, after Veiled Knives", "Nadin Quarry", "Human Xilence"),
+    B(7, "Final Conquest", "Automatic, after Human Xilence", "Nadin Quarry", "Human Xilence"),
+    B(8, "Paval's Final Words", "Automatic, after Devoured Village", "Palemion Citadel"),
+    B(9, "Why Have You Forsaken Us?", "Tristan, after Inconceivable Truth", "El Ravaca Village", "The Hidden Laboratory"),
+    B(10, "Escaping Linon Mine", "Yulian, after Inconceivable Truth", "Linon Mine", "Desperate Escape"),
+    B(11, "Last Command", "Automatic, after Escaping Linon Mine", "Linon Mine", "Desperate Escape"),
+    B(12, "Lacrima", "Automatic, after Witch's Castle", "Lake City Aldevir"),
+    B(13, "Valus's Axe", "Automatic, after Witch's Castle", "Lake City Aldevir", "The Hidden Laboratory"),
+    B(14, "Unrequited Love", "Tristan, after Witch's Castle", "Lake City Aldevir", "Undying Loyalty"),
+    B(15, "Atlante the Precise", "Bellerian, after Hermit Mountains", "Raphalan Mountains"),
+    B(16, "Crimson Trace", "Automatic, after Corruptor's Fortress", "Vaisar Gate", "The Order"),
+    B(17, "Last Sentinel", "Tristan, after Corruptor's Fortress", "Vaisar Gate"),
+    B(18, "Transcendental Sword", "Blade Phantom, after Corruptor's Fortress", "Vaisar Gate", "Trial of the Sword, true ending"),
+    B(19, "Centurial Order", "Automatic, after Strange Melody", "Rovelion Imperial Theater", "The Order"),
+    B(20, "Remnants of Chaos", "Tristan, after Strange Melody", "Rovelion Imperial Theater", "The Hidden Laboratory")] },
+  { title: "Vitalon portal", items: [
+    B(21, "Disobedience", "Automatic, after Fall of the Empire", "Capital City Vitalon", "Undying Loyalty"),
+    B(22, "Charon's Chains", "Automatic, after Fall of the Empire", "Capital City Vitalon", "Tool of the Netherworld, true ending"),
+    B(23, "Birth of Evil", "Yulian, after Fall of the Empire", "Capital City Vitalon", "Traces of Two"),
+    B(24, "The Vow", "Daphrona, after Fall of the Empire (needs 3 disk fragments)", "Great Temple", "Reese's Past, true ending")] },
+  { title: "Achievement", items: [A("countless", "Ticks when the last one counts in game.")] }] },
+{ key: "letters", game: "base", title: "Ozma's letters", obj: "Locations are in GAMER ZONE's video (link in Ozma's Past). An update may have moved some, so check its comments if one is missing.", sections: [
+  { title: "Letters", items: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(LT) },
+  { title: "Achievement", items: [A("ozmapast", "")] }] },
+{ key: "stones", game: "base", title: "Soulstones and Jarlings", obj: "100 Soulstones and 44 Jarlings, all in Fextralife's video (link in each achievement's guide). One Jarling per mission, six in Jar Enthusiasts.", sections: [
+  { title: "Achievements", items: [A("soulstone", ""), A("agent", ""), A("danjin", ""), A("jarenthusiast", "Shop with Danjin before the last one.")] }] }
+];
+
+/* Boss pictures from the trophy guide (WebP files). */
+const IMGS = {
+"s_boss01": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-01.webp",
+"s_boss02": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-02.webp",
+"s_boss03": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-03.webp",
+"s_boss04": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-04.webp",
+"s_boss05": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-05.webp",
+"s_boss06": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-06.webp",
+"s_boss07": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-07.webp",
+"s_boss08": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-08.webp",
+"s_boss09": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-09.webp",
+"s_boss10": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-10.webp",
+"s_boss11": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-11.webp",
+"s_boss12": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-12.webp",
+"s_boss13": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-13.webp",
+"s_boss14": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-14.webp",
+"s_boss15": "../img/guides/first-berserker-khazan/first-berserker-khazan-boss-15.webp"
+};
+
+/* Reference boxes (HTML) shown inside runs. */
+const BOXES = {
+basics: { title: "Blind-run rules (no spoilers)", html: `<ul>
+<li><b>Golden illusion</b> before a boss = Spirit of Advocacy. Never use one: it locks Standing Alone for the whole save, even in NG+.</li>
+<li><b>Red illusion</b> = Revenant of Adversity (a duel). Safe, and gives Wandering Soul.</li>
+<li><b>Difficulty</b>: never lower it. It can't be raised again, and The Expert's Journey is lost.</li>
+<li><b>Lacrima</b>: die twice before collecting it and it's gone.</li>
+<li><b>Pick up every letter</b>: some of them count towards an ending.</li>
+</ul>` },
+savers: { title: "Time savers: Khazan", html: `<ul>
+<li><b>Bonus mission replays</b> only need you to warp to the last Blade Nexus and beat the boss; you don't replay the whole mission.</li>
+<li><b>Play bonus missions once as they unlock</b> for their gear and Lacrima, then replay the chain in order before the end for Countless Tales.</li>
+<li><b>Do Jar Enthusiasts early</b> (after First Act of Revenge) so every later Jarling counts first time.</li>
+<li><b>Listen</b>: Jarlings make a sound and rattle when you're close; Digor plays the guitar.</li>
+<li><b>Backup save before the final boss</b>: if the true ending fails, reload instead of replaying the game.</li>
+<li><b>Legendary materials</b> for special crafting drop from repeat boss fights or glow orange on the ground.</li>
+</ul>` }
+};
+
+/* Collectible totals that tick an achievement automatically. */
+const AUTO = [
+  { ach: "ozmapast", kind: "letter", part: "base", label: "Ozma's letters" },
+  { ach: "bard", kind: "digor", part: "base", label: "Digor visits" }
+];
+
+
+const PADS = {
+  ps: { X: ["✕", "ps-X"], SQ: ["□", "ps-SQ"], O: ["○", "ps-O"], TR: ["△", "ps-TR"], L1: ["L1", "sh"], L2: ["L2", "sh"], R1: ["R1", "sh"], R2: ["R2", "sh"], L3: ["L3", "sh"], R3: ["R3", "sh"], ST: ["Options", "sh"] },
+  xb: { X: ["A", "xb-X"], SQ: ["X", "xb-SQ"], O: ["B", "xb-O"], TR: ["Y", "xb-TR"], L1: ["LB", "sh"], L2: ["LT", "sh"], R1: ["RB", "sh"], R2: ["RT", "sh"], L3: ["LS", "sh"], R3: ["RS", "sh"], ST: ["Menu", "sh"] }
+};
+const TAGS = { story: "Story", missable: "Missable", collect: "Collectable", timed: "Time limited", issue: "Reported issues" };
+const KIND_LABEL = { ach: "Achievement", story: "Story", bonus: "Bonus mission", letter: "Ozma's letter", digor: "Digor" };
+const KIND_PLURAL = { ach: "Achievements", story: "Story", bonus: "Bonus missions", letter: "Ozma's letters", digor: "Digor visits" };
+const PART_BY = Object.fromEntries(PARTS.map(p => [p.key, p]));
+const RUN_BY_ID = Object.fromEntries(RUNS.map(r => [r.id, r]));
+const ALL = SECTIONS.flatMap(s => s.items.map(a => Object.assign(a, { game: s.game })));
+const BY_ID = Object.fromEntries(ALL.map(a => [a.id, a]));
+const CITEMS = COLL.flatMap(ch => ch.sections.flatMap(s => s.items.map(it => Object.assign(it, { ch: ch.key }))));
+const CBY = Object.fromEntries(CITEMS.filter(i => i.key).map(i => [i.key, i]));
+
+/* ---------------- state ---------------- */
+function blank() { return { got: {}, open: {}, tasks: {}, coll: {}, pad: "ps", tab: "ach", spoil: false }; }
+function fresh() { const s = blank(); PRE.forEach(id => { s.got[id] = true; }); return s; }
+function clean(src) {
+  const out = blank();
+  if (!src || typeof src !== "object") return out;
+  for (const k of ["got", "open", "tasks", "coll"]) if (src[k] && typeof src[k] === "object") for (const x in src[k]) if (src[k][x] === true) out[k][x] = true;
+  if (src.pad === "xb") out.pad = "xb";
+  if (["runs", "coll"].includes(src.tab)) out.tab = src.tab;
+  if (src.spoil === true) out.spoil = true;
+  return out;
+}
+let state;
+try { const raw = localStorage.getItem(KEY); state = raw ? clean(JSON.parse(raw)) : fresh(); } catch (e) { state = fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+let filter = "all", game = "all", runFilter = "all", query = "", kindFilter = "all", hideGot = false;
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function targetId(id) {
+  if (BY_ID[id]) return "a-" + id;
+  if (RUN_BY_ID[id]) return "run-" + id;
+  if (id === "coll") return "coll-top";
+  if (id === "runs") return "runs-top";
+  return id;
+}
+function buttons(t) { return t.replace(/\[(X|SQ|O|TR|L1|L2|R1|R2|L3|R3|ST)\]/g, (_, k) => { const [g, c] = PADS[state.pad][k]; return `<kbd class="b ${state.pad}-${k} ${c}">${g}</kbd>`; }); }
+/* spoilers: ||text|| in data strings becomes a tap-to-reveal bar */
+const SP = t => t.replace(/\|\|(.+?)\|\|/g, '<span class="spoil" tabindex="0">$1</span>');
+function fmt(s) {
+  let t = esc(s);
+  t = t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  t = t.replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`);
+  return buttons(SP(t));
+}
+const nm = a => a.sp === "n" ? `<span class="spoil" tabindex="0">${esc(a.name)}</span>` : esc(a.name);
+const ds = a => a.sp === "n" || a.sp === "d" ? `<span class="spoil" tabindex="0">${esc(a.desc)}</span>` : esc(a.desc);
+function blocks(list) {
+  return list.map(b => typeof b === "string" ? `<p>${fmt(b)}</p>` : b.h ? `<h4>${esc(b.h)}</h4>` : b.ul ? `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : b.box ? `<details class="more"><summary>${esc(BOXES[b.box].title)}</summary><div class="prose">${rich(BOXES[b.box].html)}</div></details>` : "").join("");
+}
+function rich(h) {
+  return buttons(h)
+    .replace(/\{\{([\w-]+)\|([^}]+)\}\}/g, (_, id, label) => `<a href="#${targetId(id)}" data-jump="${id}">${label}</a>`)
+    .replace(/<div class="achrefs" data-ids="([^"]*)"><\/div>/g, (_, ids) => `<div class="tlinks">${ids.split(",").filter(id => BY_ID[id]).map(id => `<a class="tlink" href="#a-${id}" data-jump="${id}" data-tl="${id}">${esc(BY_ID[id].name)}</a>`).join("")}</div>`)
+    .replace(/<img data-img="(\w+)" alt="([^"]*)">/g, (_, k, alt) => IMGS[k] ? `<img class="${k[0] === "c" ? "card" : "shot"}" src="${IMGS[k]}" alt="${alt}" loading="lazy" decoding="async">` : "")
+    .replace(/<table>/g, '<div class="tablewrap"><table>').replace(/<table class="narrow">/g, '<div class="tablewrap narrow"><table>').replace(/<\/table>/g, "</table></div>");
+}
+function enhance(root) {
+  root.querySelectorAll(".tablewrap").forEach(w => {
+    if (w.classList.contains("stack") || !w.querySelector("img.shot")) return;
+    w.classList.add("stack");
+    const rows = [...w.querySelectorAll("tr")];
+    const head = rows.find(r => r.querySelector("th") && !r.querySelector("td"));
+    const labels = head ? [...head.cells].map(c => c.textContent.trim()) : [];
+    rows.forEach(r => [...r.cells].forEach((c, i) => {
+      if (c.tagName === "TD" && labels[i] && !/^image$/i.test(labels[i]) && !c.querySelector("img.shot")) c.dataset.label = labels[i];
+    }));
+  });
+}
+const runBadge = id => { const r = RUN_BY_ID[id]; return `<a class="run-badge" data-p="${r.game}" href="#run-${id}" data-jump="${id}">${esc(r.n)}</a>`; };
+const autoGot = rule => CITEMS.filter(i => i.k === rule.kind && i.ch !== undefined && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part) && state.coll[i.key]).length;
+const autoTotal = rule => CITEMS.filter(i => i.k === rule.kind && (!rule.part || COLL.find(c => c.key === i.ch).game === rule.part)).length;
+
+/* ---------------- progress & auto ticks ---------------- */
+function snapshot() { return AUTO.map(autoGot); }
+function applyAuto(before) {
+  AUTO.forEach((r, i) => {
+    const now = autoGot(r), need = r.min || autoTotal(r);
+    if (now >= need && before[i] < need) state.got[r.ach] = true;
+  });
+}
+function change(fn) { const b = snapshot(); fn(); applyAuto(b); save(); update(); }
+
+/* ---------------- render: achievements ---------------- */
+function renderItem(a) {
+  const auto = AUTO.find(r => r.ach === a.id && !r.min);
+  return `<li class="item" id="a-${a.id}"><div class="row">
+    <input type="checkbox" class="check" id="c-${a.id}" data-ach="${a.id}" aria-label="Mark ${esc(a.name)} as unlocked">
+    <div>
+      <div class="title-line">
+        <h3><label for="c-${a.id}">${nm(a)}</label></h3>
+        ${a.runs.map(runBadge).join("")}
+        ${(a.tags || []).map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join("")}
+      </div>
+      <p class="desc">${ds(a)}</p>
+      ${auto ? `<div class="summary-line" data-autoline="${a.id}"></div>` : ""}
+      ${GUIDES[a.id] ? `<button class="guide-btn" aria-expanded="false" aria-controls="g-${a.id}">Show guide</button>
+      <div class="guide" id="g-${a.id}" data-p="${a.game}" hidden></div>` : ""}
+    </div></div></li>`;
+}
+function renderAch() {
+  const runOpts = RUNS.map(r => `<option value="${r.id}">${esc(r.n + ": " + r.title)}</option>`).join("");
+  document.getElementById("view-ach").innerHTML = `
+    <div class="row-tools" style="margin-bottom:.6rem">
+      <span class="seg" role="group" aria-label="Status"><button data-filter="all" aria-pressed="true">All</button><button data-filter="todo" aria-pressed="false">To do</button><button data-filter="done" aria-pressed="false">Unlocked</button><button data-filter="missable" aria-pressed="false">Missable</button><button data-filter="issue" aria-pressed="false">Issues</button></span>
+      ${PARTS.length > 1 ? `<span class="seg" role="group" aria-label="Game or DLC"><button data-game="all" aria-pressed="true">All</button>${PARTS.map(p => `<button data-game="${p.key}" aria-pressed="false">${esc(p.short)}</button>`).join("")}</span>` : ""}
+      <select class="select" id="run-filter" aria-label="Filter by playthrough"><option value="all">Any playthrough</option>${runOpts}</select>
+      <button class="chip" id="expand" aria-pressed="false">Show all guides</button>
+    </div>
+    <nav class="jumps" aria-label="Categories">${SECTIONS.map(s => `<a class="jump" data-p="${s.game}" href="#sec-${s.id}">${esc(s.title)} <span data-jcount="${s.id}"></span></a>`).join("")}</nav>
+    ${SECTIONS.map(sec => `<section class="sheet" data-p="${sec.game}" id="sec-${sec.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[sec.game].label)}</small>${esc(sec.title)}</h2><span class="sub" data-sub="${sec.id}"></span></div>
+      <p class="intro">${fmt(sec.intro)}${sec.src ? ` <a href="${sec.src}" target="_blank" rel="noopener">Guide source ↗</a>` : ""}</p>
+      <ul class="items">${sec.items.map(renderItem).join("")}</ul>
+      <p class="empty" data-empty="${sec.id}" hidden>Nothing here for this filter.</p>
+    </section>`).join("")}`;
+}
+
+/* ---------------- render: runs ---------------- */
+function renderRuns() {
+  const achFor = id => ALL.filter(a => a.runs.includes(id));
+  document.getElementById("view-runs").innerHTML = `
+    <section class="sheet" id="runs-top"><div class="sheet-head"><h2><small>Your plan</small>Playthroughs</h2><span class="sub" id="runs-count"></span></div>
+      <p class="intro">Four runs. Run 1 is a blind playthrough on Expert, stopping before the final mission, with three simple rules that keep the hard achievements alive. Run 2 cleans everything up in the same save before the end, Run 3 is the final mission for every ending achievement at once, and Run 4 starts New Game+ last. Each run\u2019s tasks are tickable, and its chips show which achievements it should unlock.</p>
+      <div class="runmap">${RUNS.map(r => `<a href="#run-${r.id}" data-jump="${r.id}" data-p="${r.game}" data-runcard="${r.id}"><b>${esc(r.n)}</b><span>${esc(r.title)}</span><br><span data-runprog="${r.id}"></span></a>`).join("")}</div>
+    </section>
+    ${RUNS.map(r => `<section class="sheet run" data-p="${r.game}" id="run-${r.id}">
+      <div class="sheet-head"><h2><small>${esc(PART_BY[r.game].label)} · ${esc(r.n)}</small>${esc(r.title)}</h2><span class="sub" data-runsub="${r.id}"></span></div>
+      <div class="mode">${esc(r.mode)}</div>
+      <p class="intro">${fmt(r.summary)}</p>
+      <ul class="tasks">${r.tasks.map((t, i) => `<li data-task="${r.id}:${i}"><input type="checkbox" class="check small" id="t-${r.id}-${i}" data-taskcheck="${r.id}:${i}"><label for="t-${r.id}-${i}"><span class="st-name">${fmt(t[0])}</span>${t[1] ? `<span class="st-desc">${fmt(t[1])}</span>` : ""}</label></li>`).join("")}</ul>
+      ${achFor(r.id).length ? `<div class="tlinks">${achFor(r.id).map(a => `<a class="tlink" href="#a-${a.id}" data-jump="${a.id}" data-tl="${a.id}">${nm(a)}</a>`).join("")}</div>` : ""}
+      ${r.body ? `<div class="prose" style="margin-top:.7rem">${blocks(r.body)}</div>` : ""}
+      <p></p>
+    </section>`).join("")}`;
+  enhance(document.getElementById("view-runs"));
+}
+
+/* ---------------- render: 100% guide ---------------- */
+function renderColl() {
+  const kinds = [...new Set(CITEMS.map(i => i.k))];
+  document.getElementById("view-coll").innerHTML = `
+    <section class="sheet" id="coll-top"><div class="sheet-head"><h2><small>Runs 2 to 4</small>100% Guide</h2><span class="sub" id="coll-count"></span></div>
+      <p class="intro">${fmt("Mission by mission: the boss, what unlocks afterwards, Digor's visits, then all 24 bonus missions in the order to play them for Countless Tales, Ozma's 15 letters and the Soulstone and Jarling videos. Ticking all 15 letters ticks Ozma's Past, and all five Digor visits tick The Bard's Lamentations. Boss names and later mission names are hidden until tapped. Best left closed during your blind first run.")}</p>
+      <div class="row-tools">
+        <span class="seg" role="group" aria-label="Show"><button data-kind="all" aria-pressed="true">All</button>${kinds.map(k => `<button data-kind="${k}" aria-pressed="false">${esc(KIND_PLURAL[k])}</button>`).join("")}</span>
+        <button class="chip" id="hide-got" aria-pressed="false">Hide ticked</button>
+      </div>
+      <div class="summary-line" id="coll-kinds"></div><p></p>
+    </section>
+    ${COLL.map(ch => `<details class="chapter" id="ch-${ch.key}" data-ch="${ch.key}" data-p="${ch.game}">
+      <summary><span class="ch-title">${fmt(ch.title)}</span><span class="ch-count" data-chcount="${ch.key}"></span><span class="ch-meta" data-chmeta="${ch.key}"></span></summary>
+      <div class="ch-body" data-chbody="${ch.key}"></div></details>`).join("")}`;
+}
+function ciHtml(it) {
+  if (it.k === "ach" || it.k === "story") {
+    const a = BY_ID[it.ach];
+    return `<div class="ci" data-ciach="${a.id}" data-k="${it.k}">
+      <input type="checkbox" class="check small" id="cca-${a.id}-${it.ch}" data-ach="${a.id}" aria-label="Unlocked: ${esc(a.name)}">
+      <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cca-${a.id}-${it.ch}">${nm(a)}</label></div>
+      <div class="ci-loc">${ds(a)}</div>
+      ${it.note ? `<div class="ci-desc"><p>${fmt(it.note)}</p></div>` : ""}
+      <a class="maplink" href="#a-${a.id}" data-jump="${a.id}">Open its guide ›</a></div></div>`;
+  }
+  return `<div class="ci" id="ci-${it.key}" data-ci="${it.key}" data-k="${it.k}">
+    <input type="checkbox" class="check small" id="cc-${it.key}" data-coll="${it.key}" aria-label="Done: ${esc(it.title.replace(/\|\|/g, ""))}">
+    <div><div class="ci-head"><span class="kind k-${it.k}">${KIND_LABEL[it.k]}</span><label class="ci-title" for="cc-${it.key}">${fmt(it.title)}</label></div>
+    ${it.loc ? `<div class="ci-loc">${fmt(it.loc)}</div>` : ""}
+    ${it.html ? `<div class="ci-desc">${rich(it.html)}</div>` : ""}</div></div>`;
+}
+function renderChapter(key) {
+  const ch = COLL.find(c => c.key === key), body = document.querySelector(`[data-chbody="${key}"]`);
+  if (body.dataset.done) return;
+  body.dataset.done = "1";
+  body.innerHTML = (ch.obj ? `<p class="ch-obj">${fmt(ch.obj)}</p>` : "") +
+    ch.sections.map(s => `${s.title ? `<div class="sec-h">${esc(s.title)}</div>` : ""}${s.items.map(ciHtml).join("")}`).join("");
+  enhance(body);
+  updateColl();
+}
+
+function render() {
+  renderAch(); renderRuns(); renderColl();
+  document.querySelectorAll(".guide-btn").forEach(b => { if (state.open[b.getAttribute("aria-controls").slice(2)]) toggleGuide(b, true); });
+  setTab(state.tab, true);
+  syncChips(); syncPad(); syncSpoil();
+  update();
+}
+
+/* ---------------- behaviour ---------------- */
+function toggleGuide(btn, force) {
+  const id = btn.getAttribute("aria-controls").slice(2), panel = document.getElementById("g-" + id);
+  const open = force !== undefined ? force : panel.hidden;
+  if (open && !panel.dataset.done) { const h = rich(GUIDES[id]); panel.innerHTML = BY_ID[id].sp ? `<div class="spoil">${h}</div>` : h; panel.dataset.done = "1"; enhance(panel); update(); }
+  panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide guide" : "Show guide";
+  if (open) state.open[id] = true; else delete state.open[id];
+}
+function moveGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow"), a = bar && bar.querySelector('.tab[aria-selected="true"]');
+  if (!glow || !a) return;
+  glow.style.width = a.offsetWidth + "px";
+  glow.style.transform = "translateX(" + a.offsetLeft + "px)";
+  if (!bar.classList.contains("ready")) requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("ready")));
+}
+window.addEventListener("resize", moveGlow);
+(function dragGlow() {
+  const bar = document.querySelector(".tabs"), glow = bar && bar.querySelector(".tab-glow");
+  if (!glow) return;
+  const phone = () => matchMedia("(max-width: 699px)").matches;
+  const tabs = () => [...bar.querySelectorAll(".tab")];
+  const nearest = x => tabs().reduce((b, t) => { const c = t.offsetLeft + t.offsetWidth / 2; return Math.abs(c - x) < b.d ? { t, d: Math.abs(c - x) } : b; }, { t: null, d: Infinity }).t;
+  let start = null, dragging = false, skipClick = false;
+  bar.addEventListener("pointerdown", e => { if (!phone() || e.button > 0) return; start = { x: e.clientX, id: e.pointerId }; dragging = false; });
+  bar.addEventListener("pointermove", e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!dragging) {
+      if (Math.abs(e.clientX - start.x) < 8) return;
+      dragging = true; bar.classList.add("dragging");
+      try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    const w = glow.offsetWidth, pad = 4;
+    let x = e.clientX - bar.getBoundingClientRect().left - bar.clientLeft - w / 2;
+    x = Math.max(pad, Math.min(bar.clientWidth - pad - w, x));
+    glow.style.transform = "translateX(" + x + "px)";
+    const n = nearest(x + w / 2);
+    tabs().forEach(t => t.classList.toggle("near", t === n));
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const was = dragging; start = null; dragging = false;
+    if (!was) return;
+    const n = bar.querySelector(".tab.near");
+    bar.classList.remove("dragging"); tabs().forEach(t => t.classList.remove("near"));
+    skipClick = true; setTimeout(() => { skipClick = false; }, 80);
+    if (e.type === "pointerup" && n && n.dataset.tab !== state.tab) setTab(n.dataset.tab); else moveGlow();
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+  bar.addEventListener("click", e => { if (skipClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+function setTab(t, quiet) {
+  state.tab = t;
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  ["ach", "runs", "coll"].forEach(v => document.getElementById("view-" + v).hidden = v !== t);
+  moveGlow();
+  if (!quiet) { save(); const v = document.getElementById("view-" + t); window.scrollTo({ top: Math.min(window.scrollY, v.getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 8), behavior: "auto" }); }
+}
+function jumpTo(id) {
+  const el = document.getElementById(targetId(id));
+  if (!el) return;
+  const view = el.closest("[role=tabpanel]").id.slice(5);
+  if (view !== state.tab) setTab(view, true), save();
+  if (el.classList.contains("hidden") || (el.closest("section.sheet") || {}).hidden) { filter = "all"; game = "all"; runFilter = "all"; query = ""; searchEl.value = ""; clearEl.hidden = true; document.getElementById("run-filter").value = "all"; syncChips(); update(); }
+  const btn = el.querySelector(":scope > .row .guide-btn");
+  if (btn && btn.getAttribute("aria-expanded") !== "true") { toggleGuide(btn, true); save(); }
+  requestAnimationFrame(() => {
+    el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600);
+  });
+}
+
+/* tap a hidden spoiler to reveal it (without ticking a checkbox or following a link) */
+function reveal(e) {
+  if (state.spoil) return;
+  const s = e.target.closest && e.target.closest(".spoil:not(.shown)");
+  if (!s) return;
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault(); e.stopPropagation();
+  s.classList.add("shown");
+}
+document.addEventListener("click", reveal, true);
+document.addEventListener("keydown", reveal, true);
+function syncSpoil() {
+  document.body.classList.toggle("spoilers", !!state.spoil);
+  const b = document.getElementById("spoil-all");
+  b.setAttribute("aria-pressed", String(!!state.spoil)); b.textContent = state.spoil ? "Hide spoilers" : "Show all spoilers";
+}
+
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.ach) change(() => { if (t.checked) state.got[t.dataset.ach] = true; else delete state.got[t.dataset.ach]; });
+  else if (t.dataset.taskcheck) { if (t.checked) state.tasks[t.dataset.taskcheck] = true; else delete state.tasks[t.dataset.taskcheck]; save(); update(); }
+  else if (t.dataset.coll) change(() => { if (t.checked) state.coll[t.dataset.coll] = true; else delete state.coll[t.dataset.coll]; });
+  else if (t.id === "run-filter") { runFilter = t.value; update(); }
+});
+const searchEl = document.getElementById("search"), clearEl = document.getElementById("clear-search");
+function runSearch(v) {
+  query = v.trim().toLowerCase();
+  clearEl.hidden = !v;
+  if (query && state.tab !== "ach") setTab("ach", true);
+  if (query) { filter = "all"; game = "all"; runFilter = "all"; const rf = document.getElementById("run-filter"); if (rf) rf.value = "all"; syncChips(); }
+  update();
+  if (query) {
+    const first = document.querySelector("#view-ach li.item:not(.hidden)");
+    const top = (first || document.getElementById("view-ach")).getBoundingClientRect().top + window.scrollY - document.querySelector(".topbar").offsetHeight - 12;
+    window.scrollTo({ top, behavior: "auto" });
+  }
+}
+searchEl.addEventListener("input", () => runSearch(searchEl.value));
+searchEl.addEventListener("keydown", e => { if (e.key === "Enter") searchEl.blur(); if (e.key === "Escape") { searchEl.value = ""; runSearch(""); } });
+clearEl.addEventListener("click", () => { searchEl.value = ""; runSearch(""); searchEl.focus(); });
+const toTop = document.getElementById("totop");
+let ticking = false;
+window.addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { toTop.classList.toggle("show", window.scrollY > 500); ticking = false; }); }, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+mainEl.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.chapter") && d.open) renderChapter(d.dataset.ch); }, true);
+mainEl.addEventListener("click", e => {
+  if (e.target.matches("img.shot")) { openShot(e.target); return; }
+  const t = e.target.closest("button, a[data-jump]");
+  if (!t) return;
+  if (t.classList.contains("tab")) setTab(t.dataset.tab);
+  else if (t.dataset.filter) { filter = t.dataset.filter; syncChips(); update(); }
+  else if (t.dataset.game) { game = t.dataset.game; syncChips(); update(); }
+  else if (t.dataset.kind) { kindFilter = t.dataset.kind; syncChips(); updateColl(); }
+  else if (t.id === "hide-got") { hideGot = !hideGot; syncChips(); updateColl(); }
+  else if (t.id === "spoil-all") { state.spoil = !state.spoil; save(); syncSpoil(); }
+  else if (t.id === "expand") { const open = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(open)); t.textContent = open ? "Hide all guides" : "Show all guides"; document.querySelectorAll("#view-ach .guide-btn").forEach(b => toggleGuide(b, open)); save(); }
+  else if (t.classList.contains("guide-btn")) { toggleGuide(t); save(); }
+  else if (t.dataset.pad) { state.pad = t.dataset.pad; save(); render(); }
+  else if (t.dataset.jump) { e.preventDefault(); jumpTo(t.dataset.jump); }
+});
+
+const lb = document.createElement("div");
+lb.className = "lightbox"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Screenshot, tap to close");
+lb.innerHTML = '<img alt="">';
+document.body.appendChild(lb);
+function openShot(img) { lb.firstChild.src = img.src; lb.firstChild.alt = img.alt; lb.hidden = false; }
+lb.addEventListener("click", () => { lb.hidden = true; lb.firstChild.removeAttribute("src"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) lb.click(); });
+
+function syncChips() {
+  document.querySelectorAll("[data-filter]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === filter)));
+  document.querySelectorAll("[data-game]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.game === game)));
+  document.querySelectorAll("[data-kind]").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.kind === kindFilter)));
+  const h = document.getElementById("hide-got"); if (h) h.setAttribute("aria-pressed", String(hideGot));
+}
+function syncPad() { document.querySelectorAll("[data-pad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pad === state.pad))); }
+
+const flat = h => String(h || "").replace(/<[^>]+>/g, " ");
+function matches(a) {
+  const d = !!state.got[a.id];
+  if (filter === "todo" && d) return false;
+  if (filter === "done" && !d) return false;
+  if (filter === "missable" && !(a.tags || []).some(t => t === "missable" || t === "timed")) return false;
+  if (filter === "issue" && !(a.tags || []).includes("issue")) return false;
+  if (game !== "all" && a.game !== game) return false;
+  if (runFilter !== "all" && !a.runs.includes(runFilter)) return false;
+  if (query && ![a.name, a.desc, flat(GUIDES[a.id])].join(" ").toLowerCase().includes(query)) return false;
+  return true;
+}
+
+const isGot = it => it.ach ? !!state.got[it.ach] : !!state.coll[it.key];
+function updateColl() {
+  const got = CITEMS.filter(isGot).length;
+  const cc = document.getElementById("coll-count"); if (cc) cc.textContent = `${got} / ${CITEMS.length}`;
+  const totals = {};
+  CITEMS.forEach(i => { (totals[i.k] = totals[i.k] || [0, 0])[1]++; if (isGot(i)) totals[i.k][0]++; });
+  const ck = document.getElementById("coll-kinds");
+  if (ck) ck.innerHTML = Object.keys(KIND_LABEL).filter(k => totals[k]).map(k => `${KIND_PLURAL[k]} <b>${totals[k][0]}/${totals[k][1]}</b>`).join(" · ");
+  COLL.forEach(ch => {
+    const items = ch.sections.flatMap(s => s.items), g = items.filter(isGot).length, kc = {};
+    items.forEach(i => { (kc[i.k] = kc[i.k] || [0, 0])[1]++; if (isGot(i)) kc[i.k][0]++; });
+    document.querySelector(`[data-chcount="${ch.key}"]`).textContent = `${g} / ${items.length}`;
+    document.querySelector(`[data-chmeta="${ch.key}"]`).innerHTML = Object.keys(KIND_LABEL).filter(k => kc[k]).map(k => `<span>${KIND_PLURAL[k]} <span class="kd">${kc[k][0]}/${kc[k][1]}</span></span>`).join("");
+    document.getElementById("ch-" + ch.key).classList.toggle("full", g === items.length);
+  });
+  document.querySelectorAll(".ci").forEach(el => {
+    const on = el.dataset.ci ? !!state.coll[el.dataset.ci] : !!state.got[el.dataset.ciach];
+    el.classList.toggle("got", on);
+    const cb = el.querySelector("input.check"); if (cb) cb.checked = on;
+    el.classList.toggle("hidden", (kindFilter !== "all" && el.dataset.k !== kindFilter) || (hideGot && on));
+  });
+}
+
+function update() {
+  const per = Object.fromEntries(PARTS.map(p => [p.key, [0, 0]]));
+  SECTIONS.forEach(sec => {
+    let sd = 0, vis = 0;
+    sec.items.forEach(a => {
+      const d = !!state.got[a.id];
+      per[a.game][1]++; if (d) { per[a.game][0]++; sd++; }
+      const li = document.getElementById("a-" + a.id);
+      li.classList.toggle("done", d);
+      const cb = document.getElementById("c-" + a.id);
+      cb.checked = d;
+      const rule = AUTO.find(r => r.ach === a.id && !r.min);
+      cb.indeterminate = !d && !!rule && autoGot(rule) > 0;
+      const al = li.querySelector("[data-autoline]");
+      if (al && rule) al.innerHTML = `${esc(rule.label)} ticked in the <a href="#coll-top" data-jump="coll">100% Guide</a>: <b>${autoGot(rule)} / ${autoTotal(rule)}</b>`;
+      const show = matches(a); li.classList.toggle("hidden", !show); if (show) vis++;
+    });
+    document.querySelector(`[data-sub="${sec.id}"]`).textContent = `${sd} / ${sec.items.length}`;
+    document.querySelector(`[data-jcount="${sec.id}"]`).textContent = `${sd}/${sec.items.length}`;
+    document.querySelector(`[data-empty="${sec.id}"]`).hidden = vis > 0;
+    document.getElementById("sec-" + sec.id).hidden = vis === 0 && (game !== "all" || runFilter !== "all" || !!query);
+  });
+  const sc = document.getElementById("search-count");
+  if (sc) { const n = ALL.filter(matches).length; sc.textContent = query ? `${n} found` : ""; let nm2 = document.getElementById("no-match"); if (!nm2) { nm2 = document.createElement("p"); nm2.id = "no-match"; nm2.className = "empty"; document.getElementById("view-ach").appendChild(nm2); } nm2.hidden = !(query && n === 0); nm2.textContent = "No achievements match that search."; }
+  let runsDone = 0;
+  RUNS.forEach(r => {
+    let g = 0;
+    r.tasks.forEach((_, i) => { const on = !!state.tasks[`${r.id}:${i}`]; if (on) g++; document.getElementById(`t-${r.id}-${i}`).checked = on; document.querySelector(`[data-task="${r.id}:${i}"]`).classList.toggle("got", on); });
+    const ach = ALL.filter(a => a.runs.includes(r.id)), ag = ach.filter(a => state.got[a.id]).length;
+    const full = g === r.tasks.length; if (full) runsDone++;
+    document.querySelector(`[data-runsub="${r.id}"]`).textContent = `${g} / ${r.tasks.length} tasks`;
+    document.querySelector(`[data-runprog="${r.id}"]`).textContent = `${g}/${r.tasks.length} tasks · ${ag}/${ach.length} achievements`;
+    document.querySelector(`[data-runcard="${r.id}"]`).classList.toggle("full", full);
+  });
+  document.getElementById("runs-count").textContent = `${runsDone} / ${RUNS.length} done`;
+  document.querySelectorAll("[data-tl]").forEach(l => l.classList.toggle("done", !!state.got[l.dataset.tl]));
+  updateColl();
+  const done = Object.values(per).reduce((s, v) => s + v[0], 0), total = Object.values(per).reduce((s, v) => s + v[1], 0), pct = Math.round(done / total * 100);
+  document.getElementById("count").innerHTML = `${done} / ${total} <small>unlocked · ${pct}%</small>`;
+  document.getElementById("bar").innerHTML = PARTS.map(p => `<span data-p="${p.key}" style="width:${per[p.key][0] / total * 100}%"></span>`).join("");
+  document.getElementById("legend").innerHTML = PARTS.map(p => `<span data-p="${p.key}"><i></i>${esc(p.label)} ${per[p.key][0]}/${per[p.key][1]}</span>`).join("");
+  document.getElementById("bar").setAttribute("aria-valuenow", pct);
+}
+
+/* ---------------- panel ---------------- */
+let statusTimer = null;
+function status(msg) { const el = document.getElementById("save-status"), d = el.dataset.d || (el.dataset.d = el.textContent); el.textContent = msg; clearTimeout(statusTimer); statusTimer = setTimeout(() => { el.textContent = d; }, 4500); }
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "first-berserker-khazan-progress.json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  status("Backup saved as first-berserker-khazan-progress.json.");
+});
+const fileInput = document.getElementById("import-file");
+document.getElementById("import").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", () => {
+  const f = fileInput.files[0]; if (!f) return;
+  f.text().then(txt => { const d = JSON.parse(txt); if (!d || typeof d !== "object" || !d.got || typeof d.got !== "object") throw new Error(); state = clean(d); save(); render(); status("Backup restored."); })
+    .catch(() => status("That file isn't a checklist backup. Choose a first-berserker-khazan-progress.json file."));
+  fileInput.value = "";
+});
+
+render();
+})();
+</script>
+<!-- hub:body -->
+<script src="../sync.js" defer></script>
+<script src="../steam-sync.js" defer></script>
+<script>
+(function () {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");
+  var page = location.pathname.split("/").pop() || "index.html";
+  var top = window.top === window;
+
+  // Slim "All games" link, lifted above any fixed bar along the bottom edge
+  document.body.appendChild(Object.assign(document.createElement("div"), { className: "hub-spacer" }));
+  if (top) {
+    var a = document.createElement("a");
+    a.className = "hub-back"; a.href = "../"; a.textContent = "← All games";
+    document.body.appendChild(a);
+    var lift = function () {
+      var h = 0, vh = innerHeight, all = document.body.getElementsByTagName("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === a) continue;
+        var cs = getComputedStyle(el);
+        if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height && r.bottom >= vh - 4 && r.left < 170 && r.height < vh / 2) h = Math.max(h, vh - r.top);
+      }
+      a.style.setProperty("--hub-lift", h ? (h + 2) + "px" : "0px");
+    };
+    var lt; var queue = function () { clearTimeout(lt); lt = setTimeout(lift, 150); };
+    addEventListener("resize", queue); addEventListener("load", queue); lift();
+  }
+
+  // Mirror the page's own "x / N" readout into a shared cache for the home page
+  var RE = /(\d[\d,]*)\s*(?:\/|of)\s*(\d[\d,]*)\s*(?:unlocked|done|collectibles)/;
+  var node = null, timer;
+  function find() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) {
+      if (RE.test(n.nodeValue)) return n.parentElement;
+      var p = n.parentElement;
+      if (p && p.childElementCount && RE.test(p.textContent)) return p;
+    }
+    return null;
+  }
+  function record() {
+    if (!node || !node.isConnected) node = find();
+    if (!node) return;
+    var m = RE.exec(node.textContent); if (!m) return;
+    try {
+      var all = JSON.parse(localStorage.getItem("hub-progress-v1") || "{}") || {};
+      all[page] = { done: +m[1].replace(/,/g, ""), total: +m[2].replace(/,/g, ""), t: Date.now() };
+      localStorage.setItem("hub-progress-v1", JSON.stringify(all));
+    } catch (e) {}
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(record, 250); }
+  function start() {
+    record();
+    var host = node; for (var i = 0; host && i < 3 && host.parentElement && host.parentElement !== document.body; i++) host = host.parentElement;
+    new MutationObserver(soon).observe(host || document.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  addEventListener("pagehide", record);
+})();
+</script>
+<!-- /hub:body -->
+</body>
+</html>
